@@ -9,6 +9,8 @@ body {
 /* Enquanto o envelope estiver ativo, a página não rola. */
 body.is-gated { overflow: hidden; }
 
+.site { position: relative; isolation: isolate; }
+
 .skip-link {
   position: fixed; top: calc(var(--safe-top) + 8px); left: 8px; z-index: calc(var(--z-gate) + 20);
   padding: .7rem 1rem; background: var(--c-fuchsia-night); color: #fff; font-weight: 600;
@@ -156,14 +158,20 @@ body.is-gated { overflow: hidden; }
 
 /* --- Rodapé ---------------------------------------------------------------- */
 .footer {
-  padding: var(--sp-7) var(--gutter) calc(var(--sp-7) + var(--safe-bottom));
-  background: var(--paper-grain), var(--c-fuchsia-night);
-  color: #f9e3ec; text-align: center; font-size: var(--fs-sm);
+  position: relative;
+  padding: calc(var(--sp-5) * .9) var(--gutter) calc(var(--sp-5) + var(--safe-bottom));
+  background: color-mix(in srgb, var(--c-ivory) 88%, white 12%);
+  border-top: 1px solid rgb(165 27 96 / .12);
+  color: var(--c-fuchsia-deep);
+  text-align: center;
+  font-size: var(--fs-xs);
 }
-.footer__date { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: .25em; color: #fff4f8; }
-.footer__links { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.25rem; margin-top: var(--sp-4); }
-.footer__links button, .footer__links a { min-height: 44px; padding: 0 .25rem; color: inherit; text-decoration: underline; text-underline-offset: 3px; font-size: var(--fs-sm); }
-.footer__note { margin-top: var(--sp-3); opacity: .8; font-size: var(--fs-xs); letter-spacing: .08em; }
+.footer__credit { display: grid; gap: .4rem; max-width: 42rem; margin: 0 auto; text-align: center; }
+.footer__cta { font-family: var(--font-display); font-size: clamp(1rem, .92rem + .4vw, 1.2rem); color: var(--c-fuchsia-deep); }
+.footer__contacts { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .2rem .55rem; overflow-wrap: anywhere; line-height: 1.45; }
+.footer__contacts a { color: inherit; text-decoration: none; }
+.footer__contacts a:hover, .footer__contacts a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.footer__note { opacity: .75; font-size: .74rem; letter-spacing: .04em; }
 
 /* --- Grades de conteúdo ----------------------------------------------------- */
 .event-grid { display: grid; gap: var(--sp-5); max-width: 58rem; margin-inline: auto; }
@@ -176,8 +184,4 @@ body.is-gated { overflow: hidden; }
 
 /* Centraliza uma orientação única sem alterar a grade de várias orientações. */
 .guides > :only-child { grid-column: 1 / -1; width: min(100%, 30rem); justify-self: center; }
-
-.footer__credit { display:grid; gap:.6rem; max-width:100%; text-align:center; }
-.footer__cta { font-family:var(--font-display); font-size:1.4rem; color:#fff4f8; }
-.footer__contacts { display:flex; flex-wrap:wrap; justify-content:center; gap:0 1rem; overflow-wrap:anywhere; }
 .footer__contacts a { display:inline-flex; align-items:center; }

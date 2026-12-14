@@ -88,6 +88,8 @@
 
 /* --- Pétalas -------------------------------------------------------------- */
 .petal-field { position: absolute; inset: 0; overflow: hidden; pointer-events: none; perspective: 700px; contain: strict; }
+.petal-field--global { position: fixed; inset: 0; z-index: 2; mix-blend-mode: normal; }
+.petal-field--global .petal { opacity: .75; }
 .petal {
   position: absolute; top: -60px; left: var(--x);
   width: var(--size); height: calc(var(--size) * 1.32);

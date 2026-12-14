@@ -53,7 +53,7 @@ const services = localPreview ? createServices({ app: appConfig, wedding }) : nu
 
 // --- Pétalas (densidade conforme o aparelho) -------------------------------
 const base = appConfig.motion.petals[tier];
-const fieldShare = { gate: 1, hero: 0.85, countdown: 0.3, thanks: 0.45 };
+const fieldShare = { gate: 1, global: 0.7, hero: 0.85, countdown: 0.3, thanks: 0.45 };
 /** @type {Map<string, PetalField>} */
 const petals = new Map();
 if (!reduced) {
