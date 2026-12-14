@@ -3,16 +3,16 @@ import { money } from '../../utils/format.js';
 import { isRsvpOpen } from '../rsvp/rsvp-rules.js';
 import { formUrl, loadForms } from './config.js';
 
-import { GIFT_PHOTOS, GIFT_PAGE_SIZE } from './gift-photos.js';
+import { giftPhotoUrl, isClientPhoto, GIFT_PAGE_SIZE } from './gift-photos.js';
 
 function giftArt(g) {
   const art = h('div', { class: 'gift__art' }, icon(g.icon || 'i-gift'));
-  const id = GIFT_PHOTOS[g.id];
-  if (!id) return art;
-  const img = h('img', { class: 'gift__photo', alt: `Imagem ilustrativa — ${g.name}`, width: 1200, height: 675, loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
+  const src = giftPhotoUrl(g.id);
+  if (!src) return art;
+  const img = h('img', { class: 'gift__photo' + (isClientPhoto(g.id) ? ' gift__photo--client' : ''), alt: `Imagem ilustrativa — ${g.name}`, width: 1200, height: 675, loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
   img.addEventListener('load', () => art.classList.add('has-photo'), { once: true });
   img.addEventListener('error', () => img.remove());
-  img.src = `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=675`;
+  img.src = src;
   art.append(img);
   return art;
 }

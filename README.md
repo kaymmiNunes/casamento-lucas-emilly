@@ -60,7 +60,7 @@ Antes de distribuir o link, valide confirmações individuais e familiares, aus�
 
 ## Personalização e direitos
 
-Os dados do casamento ficam em `src/config/wedding.config.js`. O catálogo usado no site e no Apps Script deve permanecer sincronizado. As referências das fotografias do catálogo estão em `assets/images/fontes-presentes.json` (Pexels); a licença de cada recurso e os direitos de terceiros devem ser respeitados.
+Os dados do casamento ficam em `src/config/wedding.config.js`. O catálogo usado no site e no Apps Script deve permanecer sincronizado. As referências das fotografias do catálogo estão em `assets/images/fontes-presentes.json` (27 imagens Pexels selecionadas e três imagens fornecidas pelo cliente). As imagens do Pexels são carregadas sob demanda por URL; as três imagens do cliente estão em `assets/images/presentes/`. A autorização de uso comercial das imagens fornecidas pelo cliente deve ser confirmada antes da publicação.
 
 A gravação musical fornecida pelo cliente está ignorada pelo Git por padrão. Somente se houver autorização para a publicação, inclua o MP3 no repositório com `git add -f assets/audio/cant-help-falling-in-love.mp3`, ou disponibilize uma trilha devidamente licenciada e ajuste a configuração. Não publique credenciais, dados de convidados ou arquivos com informações pessoais.
 

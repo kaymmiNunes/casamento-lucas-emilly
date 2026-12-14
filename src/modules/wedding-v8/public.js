@@ -1,7 +1,7 @@
 import { h, icon, qs } from '../../utils/dom.js';
 import { cleanText, isEmail, fold } from '../../utils/text.js';
 import { loadForms } from '../google-forms/config.js';
-import { GIFT_PHOTOS, GIFT_PAGE_SIZE } from '../google-forms/gift-photos.js';
+import { giftPhotoUrl, isClientPhoto, GIFT_PAGE_SIZE } from '../google-forms/gift-photos.js';
 import { contactData, normalizeAttendance, cartRows } from './api.js';
 const button=(text,fn,cls='btn')=>h('button',{class:cls,type:'button',onclick:fn},text);
 const field=(label,node)=>h('label',{class:'v8-field'},h('span',null,label),node);
@@ -36,7 +36,7 @@ function attendance(root,api,wedding,forms){
   redraw();handle(form,status,async()=>{if(closed())throw new Error('O prazo de confirmação terminou.');const v=values(form);const data=normalizeAttendance({...v,consent:!!v.consent,adults:Array.from({length:counts.adult},(_,i)=>members.adult[i]||''),children:Array.from({length:counts.child},(_,i)=>members.child[i]||'')},wedding.rsvp.maxFamilyMembers);await api.rsvp(data);root.replaceChildren(h('div',{class:'success-card'},icon('i-heart'),h('h3',null,api.local?'Resposta salva':data.attendance==='yes'?'Presença confirmada!':'Resposta registrada'),h('p',null,`${data.name} · ${data.partySize} pessoa(s)`),localReceipt(api),button('Voltar ao formulário',()=>attendance(root,api,wedding,forms),'btn btn--ghost')));});
   root.replaceChildren(...[!api.enabled?note('O envio está indisponível no momento. Tente novamente mais tarde.'):null,form,null].filter(Boolean));
 }
-function giftArt(g){const art=h('div',{class:'gift__art'},icon(g.icon||'i-gift'));const id=GIFT_PHOTOS[g.id];const src=g.image_path|| (id?`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=675`:'');if(src){const im=h('img',{class:'gift__photo',src,alt:`Imagem ilustrativa — ${g.name}`,loading:'lazy',width:1200,height:675,referrerpolicy:'no-referrer'});im.addEventListener('load',()=>art.classList.add('has-photo'));im.addEventListener('error',()=>im.remove());art.append(im);}return art;}
+function giftArt(g){const art=h('div',{class:'gift__art'},icon(g.icon||'i-gift'));const src=g.image_path||giftPhotoUrl(g.id);if(src){const im=h('img',{class:'gift__photo'+(isClientPhoto(g.id)?' gift__photo--client':''),src,alt:`Imagem ilustrativa — ${g.name}`,loading:'lazy',decoding:'async',width:960,height:540,referrerpolicy:'no-referrer'});im.addEventListener('load',()=>art.classList.add('has-photo'));im.addEventListener('error',()=>im.remove());art.append(im);}return art;}
 async function gifts(root,api,forms){if(!root)return;let catalog=forms.catalog;let available=false;
  available=true;
  let cart=new Map(),category='Todos',limit=GIFT_PAGE_SIZE,person=null,order=null,step=0,requestId='';

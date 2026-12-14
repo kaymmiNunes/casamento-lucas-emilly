@@ -23,3 +23,6 @@
 .forms-pager[hidden] { display: none; }
 .forms-more { min-width: 12rem; }
 @media(prefers-reduced-motion: reduce) { .forms-gift-grid .gift__photo { transition: none; } }
+
+/* Fotos quadradas enviadas pelo cliente: exibir o objeto completo no quadro horizontal. */
+.forms-gift-grid .gift__photo--client { object-fit: contain; background: #f2ebe3; }
