@@ -18,6 +18,7 @@ test('recepção: local, endereço e horário oficiais', () => {
   assert.equal(wedding.reception.venue, 'Privê');
   assert.equal(wedding.reception.address, 'Rua Juscelino Kubitschek, 143');
   assert.equal(wedding.reception.timeLabel, 'Após a cerimônia');
+  assert.equal(wedding.reception.mapsLink, 'https://maps.app.goo.gl/tJYtM8SdmN6jZVR76');
 });
 
 test('RSVP: prazo 04/02/2027 até o fim do dia (Brasília), 100 convidados', () => {

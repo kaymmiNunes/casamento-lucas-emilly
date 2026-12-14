@@ -93,6 +93,7 @@ export function renderEvents(config, root) {
   if (!root) return;
   const card = (ev, iconId, when) => {
     const mapSlot = h('div', { class: 'map-slot' });
+    const directLink = ev.mapsLink || null;
     const origin = h('input', { class: 'input', type:'text', maxlength:180, placeholder:'Endereço de partida', 'aria-label':'Endereço de partida' });
     const route = h('form',{class:'v8-route'},h('label',null,'De onde você vai sair?',origin),h('button',{class:'btn btn--sm',type:'submit'},'Traçar rota'));
     route.addEventListener('submit', e=>{e.preventDefault();const q=new URLSearchParams({api:'1',destination:ev.mapsQuery,travelmode:'driving'});if(origin.value.trim())q.set('origin',origin.value.trim());window.open('https://www.google.com/maps/dir/?'+q,'_blank','noopener,noreferrer');});
@@ -116,26 +117,16 @@ export function renderEvents(config, root) {
       h('span', { class: 'eyebrow event-card__when' }, `${ev.label} · ${when}`),
       h('h3', null, ev.venue),
       h('address', null, ev.address, h('br'), ev.city ?? '', ev.city ? null : h('span', { class: 'event-card__note' }, ev.cityNote ?? '')),
-      ev.city ? h('div', { class: 'event-card__actions' },
-        h('a', { class: 'btn btn--sm', href: mapsUrl(ev.mapsQuery), target: '_blank', rel: 'noopener noreferrer' },
+      (directLink || ev.city) ? h('div', { class: 'event-card__actions' },
+        h('a', { class: 'btn btn--sm', href: directLink || mapsUrl(ev.mapsQuery), target: '_blank', rel: 'noopener noreferrer' },
           icon('i-pin'), 'Como chegar', h('span', { class: 'sr-only' }, ' (abre o Google Maps em nova aba)')),
-        showMap) : null,
-      mapSlot, ev.city ? route : h('p',{class:'muted small'},'A localização exata da recepção será confirmada pelos noivos.')); 
+        directLink ? null : showMap) : null,
+      directLink ? null : mapSlot, !directLink && ev.city ? route : null); 
   };
   root.replaceChildren(
     card(config.ceremony, 'i-church', config.ceremony.timeLabel),
     card(config.reception, 'i-cheers', config.reception.timeLabel),
   );
-}
-
-/** Orientações aos convidados. */
-export function renderGuides(config, root) {
-  if (!root) return;
-  root.replaceChildren(...config.guidance.filter((g) => g.text).map((g, i) =>
-    h('article', { class: 'card guide', 'data-reveal': 'up', style: { '--reveal-delay': `${i * 90}ms` } },
-      icon(g.icon, 'icon guide__icon'),
-      h('h3', null, g.title),
-      h('p', null, g.text))));
 }
 
 /** Separa títulos marcados com [data-reveal-words] em palavras animáveis. */

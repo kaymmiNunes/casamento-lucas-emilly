@@ -8,7 +8,7 @@ import { h, icon, qs, qsa } from './utils/dom.js';
 import { initClock } from './utils/clock.js';
 import { prefersReducedMotion, performanceTier, monitorFrames } from './utils/motion.js';
 import { createServices } from './services/data-source.js';
-import { bindText, renderMonograms, renderCoupleNames, renderCouple, renderStory, renderEvents, renderGuides, splitWords } from './modules/content/content.js';
+import { bindText, renderMonograms, renderCoupleNames, renderCouple, renderStory, renderEvents, splitWords } from './modules/content/content.js';
 import { EnvelopeController } from './modules/envelope/envelope.js';
 import { PetalField } from './modules/animations/petals.js';
 import { initReveal, initFloralVisibility, initScrollLoop } from './modules/animations/scroll-effects.js';
@@ -34,7 +34,6 @@ renderCoupleNames(wedding);
 renderCouple(wedding, qs('[data-couple]'));
 renderStory(wedding, qs('[data-timeline]'));
 renderEvents(wedding, qs('[data-events]'));
-renderGuides(wedding, qs('[data-guides]'));
 initGallery({ root: qs('[data-gallery]'), note: qs('[data-gallery-note]'), dialog: /** @type {any} */ (qs('[data-lightbox]')), gallery: wedding.gallery });
 splitWords();
 

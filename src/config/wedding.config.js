@@ -51,7 +51,7 @@ export const wedding = deepFreeze({
     mapsQuery: 'Capela Nossa Senhora das Graças, Rua Barão do Rio Branco, Esperança - PB',
   },
 
-  /** OFICIAL — recepção. A cidade não foi informada no endereço; exibida como "a confirmar". */
+  /** OFICIAL — recepção, com link do Google Maps fornecido pelo cliente. */
   reception: {
     label: 'Recepção',
     timeLabel: 'Após a cerimônia',
@@ -60,6 +60,7 @@ export const wedding = deepFreeze({
     city: null,
     cityNote: null,
     mapsQuery: 'Privê, Rua Juscelino Kubitschek, 143',
+    mapsLink: 'https://maps.app.goo.gl/tJYtM8SdmN6jZVR76',
   },
 
   /** OFICIAL — confirmação de presença. */
@@ -119,14 +120,6 @@ export const wedding = deepFreeze({
     placeholderCount: 0,
     couplePortrait: null,
   },
-
-  /** PLACEHOLDER — orientações ainda não fornecidas (`text: null`). */
-  guidance: [
-    { id: 'traje', icon: 'i-dress', title: 'Traje', text: null },
-    { id: 'acompanhantes', icon: 'i-users', title: 'Acompanhantes', text: null },
-    { id: 'criancas', icon: 'i-child', title: 'Crianças', text: null },
-    { id: 'chegada', icon: 'i-car', title: 'Como chegar', text: 'Os links “Como chegar” abrem a rota no Google Maps a partir da sua localização.' },
-  ],
 
   /** PLACEHOLDER — mensagem de agradecimento definitiva ainda não fornecida. */
   thanks: {
