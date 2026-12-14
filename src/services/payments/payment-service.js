@@ -2,7 +2,7 @@
  * Pagamentos — arquitetura preparada, integração AINDA NÃO DEFINIDA.
  *
  * O frontend nunca deve marcar um pagamento como concluído por conta própria.
- * Fluxo previsto (ver docs/ROADMAP.md):
+ * Fluxo previsto:
  *   1. Frontend chama Edge Function `create-contribution` → cria a cobrança no
  *      provedor (ex.: Pix) usando credenciais guardadas apenas no servidor.
  *   2. Provedor confirma via webhook → Edge Function atualiza o status no banco.

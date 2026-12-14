@@ -69,7 +69,7 @@ export async function settingsView(ctx) {
         h('div', { class: 'admin-actions', style: { 'margin-top': '1rem' } }, actionButton('Sair', 'i-logout', ctx.signOut))),
       h('section', { class: 'panel' },
         h('h2', { class: 'panel__title' }, 'Dados'),
-        h('p', { class: 'muted small' }, services.mode === 'remote' ? 'Exporte os registros e guarde o arquivo em local seguro.' : 'Os registros locais ficam somente neste navegador. Não insira dados pessoais reais.'),
+        h('p', { class: 'muted small' }, services.mode === 'remote' ? 'Exporte os registros e guarde o arquivo em local seguro.' : 'Os registros locais ficam somente neste navegador.'),
         h('div', { class: 'admin-actions admin-actions--stack' },
           actionButton('Exportar backup (JSON)', 'i-download', exportBackup),
           services.mode === 'local' ? h('label', { class: 'btn btn--ghost btn--sm', for: 'backup-file' }, icon('i-upload'), 'Importar backup') : null, services.mode === 'local' ? fileInput : null,

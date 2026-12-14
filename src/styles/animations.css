@@ -88,8 +88,15 @@
 
 /* --- Pétalas -------------------------------------------------------------- */
 .petal-field { position: absolute; inset: 0; overflow: hidden; pointer-events: none; perspective: 700px; contain: strict; }
-.petal-field--global { position: fixed; inset: 0; z-index: 2; mix-blend-mode: normal; }
-.petal-field--global .petal { opacity: .75; }
+/* A máscara recorta as pétalas vinho precisamente na seção de agradecimento. */
+.petal-field--global {
+  position: fixed; inset: 0; z-index: 2;
+  --thanks-start: 100%; --thanks-end: 100%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0 var(--thanks-start), transparent var(--thanks-start) var(--thanks-end), #000 var(--thanks-end) 100%);
+  mask-image: linear-gradient(to bottom, #000 0 var(--thanks-start), transparent var(--thanks-start) var(--thanks-end), #000 var(--thanks-end) 100%);
+}
+.petal-field--light { z-index: 1; }
+.petal-field--light .petal { filter: brightness(0) invert(1); }
 .petal {
   position: absolute; top: -60px; left: var(--x);
   width: var(--size); height: calc(var(--size) * 1.32);

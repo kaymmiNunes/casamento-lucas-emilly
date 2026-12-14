@@ -3,7 +3,7 @@
  *
  * ATENÇÃO: localStorage NÃO é um mecanismo seguro. Qualquer pessoa com acesso
  * ao navegador pode ler e alterar estes dados. Ele existe apenas para o modo
- * demonstrativo; dados reais devem ficar no backend (ver docs/ARCHITECTURE.md).
+ * demonstrativo; dados reais devem ficar no backend.
  *
  * @module services/storage/local-store
  */

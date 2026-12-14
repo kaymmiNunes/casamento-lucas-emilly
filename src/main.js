@@ -16,10 +16,6 @@ import { initCountdown } from './modules/countdown/countdown.js';
 import { initGallery } from './modules/gallery/gallery.js';
 import { initCalendar } from './modules/calendar/calendar.js';
 import { initNavigation } from './modules/navigation/navigation.js';
-import { initRsvp } from './modules/rsvp/rsvp-form.js';
-import { isRsvpOpen } from './modules/rsvp/rsvp-rules.js';
-import { initGifts } from './modules/gifts/gift-list.js';
-import { initGoogleForms } from './modules/google-forms/public.js';
 import { createV8Api, preview } from './modules/wedding-v8/api.js';
 import { initV8 } from './modules/wedding-v8/public.js';
 import { AudioPlayer } from './modules/audio/audio-player.js';
@@ -53,7 +49,7 @@ const services = localPreview ? createServices({ app: appConfig, wedding }) : nu
 
 // --- Pétalas (densidade conforme o aparelho) -------------------------------
 const base = appConfig.motion.petals[tier];
-const fieldShare = { gate: 1, global: 0.7, hero: 0.85, countdown: 0.3, thanks: 0.45 };
+const fieldShare = { gate: 1, global: 0.85, thanks: 0.85 };
 /** @type {Map<string, PetalField>} */
 const petals = new Map();
 if (!reduced) {
@@ -84,7 +80,17 @@ const envelope = new EnvelopeController({
     // Efeitos de rolagem só começam com o portal visível.
     if (!reduced) { initReveal(); initFloralVisibility(); }
     else qsa('[data-reveal]').forEach((el) => el.removeAttribute('data-reveal'));
-    initScrollLoop({ enabled: !reduced, onScroll: (y, max) => nav.setProgress(y, max) });
+    const globalField = qs('[data-petals="global"]');
+    const thanks = qs('#agradecimento');
+    initScrollLoop({ enabled: !reduced, onScroll: (y, max) => {
+      nav.setProgress(y, max);
+      // Recorta a camada vinho apenas na área escura visível; o rodapé mantém a cor original.
+      if (!globalField || !thanks || reduced) return;
+      const rect = thanks.getBoundingClientRect();
+      const clamp = (n) => Math.max(0, Math.min(globalField.clientHeight, n));
+      globalField.style.setProperty('--thanks-start', `${clamp(rect.top)}px`);
+      globalField.style.setProperty('--thanks-end', `${clamp(rect.bottom)}px`);
+    } });
   },
   onReset: () => {
     if (reduced) return;

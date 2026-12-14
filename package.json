@@ -1,8 +1,8 @@
 {
-  "name": "convite-casamento-tropical-elegante",
-  "version": "8.5.0",
+  "name": "lucas-e-emilly",
+  "version": "8.7.0",
   "private": true,
-  "description": "Convite digital de casamento — Tropical Elegante. JavaScript modular nativo, sem dependências em produção.",
+  "description": "Convite digital e gestão de casamento com integração Google Sheets.",
   "type": "module",
   "engines": {
     "node": ">=18"

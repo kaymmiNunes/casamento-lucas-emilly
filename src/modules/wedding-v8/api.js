@@ -1,5 +1,4 @@
-/** Portal v8: dados compartilhados pelo Supabase; prévia isolada no navegador. */
-import { RemoteClient } from '../../services/remote/client.js';
+/** Portal v8: dados compartilhados pelo Google Sheets; prévia isolada no navegador. */
 import { Collection } from '../../services/repositories/collection.js';
 import { LocalStore } from '../../services/storage/local-store.js';
 import { cleanText, isEmail, isPhoneBR, nameKey } from '../../utils/text.js';

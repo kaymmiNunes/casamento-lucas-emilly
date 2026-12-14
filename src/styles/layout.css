@@ -169,7 +169,7 @@ body.is-gated { overflow: hidden; }
 .footer__credit { display: grid; gap: .4rem; max-width: 42rem; margin: 0 auto; text-align: center; }
 .footer__cta { font-family: var(--font-display); font-size: clamp(1rem, .92rem + .4vw, 1.2rem); color: var(--c-fuchsia-deep); }
 .footer__contacts { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .2rem .55rem; overflow-wrap: anywhere; line-height: 1.45; }
-.footer__contacts a { color: inherit; text-decoration: none; }
+.footer__contacts a { display: inline-flex; align-items: center; color: inherit; text-decoration: none; }
 .footer__contacts a:hover, .footer__contacts a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 .footer__note { opacity: .75; font-size: .74rem; letter-spacing: .04em; }
 
@@ -184,4 +184,4 @@ body.is-gated { overflow: hidden; }
 
 /* Centraliza uma orientação única sem alterar a grade de várias orientações. */
 .guides > :only-child { grid-column: 1 / -1; width: min(100%, 30rem); justify-self: center; }
-.footer__contacts a { display:inline-flex; align-items:center; }
+

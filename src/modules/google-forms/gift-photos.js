@@ -1,4 +1,4 @@
-/** Fotografias temáticas — Pexels; fontes e licença em docs/FONTES-IMAGENS.md. */
+/** Fotografias temáticas — Pexels; fontes e licença em assets/images/fontes-presentes.json. */
 export const GIFT_PHOTOS = Object.freeze({
   "P01": 9707348,
   "P02": 15660335,

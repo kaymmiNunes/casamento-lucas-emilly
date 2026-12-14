@@ -36,7 +36,7 @@ export const wedding = deepFreeze({
     monogramInitials: ['E', 'L'],
     signature: 'Lucas & Emilly',
     /** Apresentação curta do casal (opcional). */
-    intro: 'Em breve, os noivos contarão um pouco sobre quem são e sobre a alegria de celebrar este momento com vocês.',
+    intro: 'É uma alegria celebrar este momento com as pessoas que amamos.',
   },
 
   /** OFICIAL — cerimônia religiosa. */
@@ -99,10 +99,10 @@ export const wedding = deepFreeze({
   /** PLACEHOLDER — história ainda não fornecida. */
   story: {
     isPlaceholder: true,
-    intro: 'Este espaço será dedicado às memórias, aos encontros e aos momentos que os trouxeram até aqui.',
+    intro: 'Cada encontro, cada caminho e cada escolha nos trouxe até este momento especial.',
     milestones: [
-      { date: 'Data a definir', title: 'O começo', text: 'Em breve, os noivos compartilharão este capítulo de sua trajetória.' },
-      { date: 'Data a definir', title: 'Um caminho a dois', text: 'Em breve, os noivos compartilharão este capítulo de sua trajetória.' },
+      { date: null, title: 'O começo', text: 'Toda história de amor tem um começo.' },
+      { date: null, title: 'Um caminho a dois', text: 'A alegria de compartilhar a vida e sonhar juntos.' },
       { date: '01 · 05 · 2027', title: 'O grande dia', text: 'O capítulo que vamos escrever juntos — e com vocês.' },
     ],
     closing: 'Uma vida inteira pela frente.',

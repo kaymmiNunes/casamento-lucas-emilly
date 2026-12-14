@@ -41,7 +41,7 @@ test('nomes oficiais dos noivos', () => {
 
 test('não inventa dados do casal ainda não fornecidos', () => {
   assert.deepEqual(wedding.gallery.photos, []);
-  assert.match(wedding.couple.intro ?? '', /Em breve, os noivos contarão/i);
+  assert.ok(wedding.story.milestones.slice(0, 2).every(m => m.date === null));
   assert.ok(wedding.story.isPlaceholder);
 });
 

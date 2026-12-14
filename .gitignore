@@ -18,3 +18,7 @@ publicacao/
 
 .dev.vars
 .dev.vars.*
+
+# HTML executável gerado para avaliação local
+Lucas-e-Emilly-v*.html
+Painel-Lucas-e-Emilly-v*.html

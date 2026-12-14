@@ -59,7 +59,7 @@ export function startAdmin({ root, services, wedding, app }) {
         h('p', { class: 'muted' }, 'Painel para acompanhar confirmações, convidados e presentes.'),
         h('div', { class: 'alert alert--warn', role: 'note', style: { 'text-align': 'left' } },
           h('strong', null, 'Acesso local sem autenticação. '),
-          'Os registros não são compartilhados entre dispositivos. Não utilize dados pessoais reais.'),
+          'Os registros ficam somente neste dispositivo.'),
         h('button', { class: 'btn btn--block', type: 'button', onclick: async () => { await services.auth.signInDemo(); renderShell(); } }, icon('i-lock'), 'Abrir painel local'),
         h('a', { class: 'link small', href: `${assetBase()}index.html` }, 'Voltar ao convite')));
     root.replaceChildren(box);
