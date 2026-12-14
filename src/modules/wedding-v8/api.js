@@ -26,29 +26,32 @@ export function normalizeAttendance(value, max=10) {
 }
 export function cartRows(cart,catalog) { return [...cart.entries()].map(([id,quantity])=>({...catalog.find(g=>g.id===id),id,quantity})).filter(g=>g.name); }
 export function cartTotal(rows) { return rows.every(r=>Number.isFinite(r.price)&&r.price>0)?rows.reduce((s,r)=>s+Math.round(r.price*100)*r.quantity,0)/100:null; }
+/** Google is the only production data source. Browser requests go through the same-origin proxy. */
+export async function googleRequest(endpoint, action, data = {}, fetcher = fetch) {
+  const response = await fetcher(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,data}),cache:'no-store',signal:AbortSignal.timeout(12000)});
+  const result = await response.json().catch(()=>null);
+  if (!response.ok || !result?.ok) throw new Error(result?.error || 'Não foi possível conectar. Tente novamente mais tarde.');
+  return result.data;
+}
 export function createV8Api(app, services, admin=false) {
-  const local=preview(app), remote=app.dataSource==='remote'&&!local;
+  const local=preview(app), remote=!local;
   const store=local?(services?.store||new LocalStore({namespace:app.storage.namespace,schemaVersion:1})):null;
   /** @type {any} */
   const orders=local?new Collection(store,'orders-v8'):null;
   /** @type {any} */
   const messages=local?new Collection(store,'wall-v8'):null;
-  const client=remote?(admin?services.auth.client:new RemoteClient(app.remote)):null;
-  const rpc=(name,body)=>client.rpc(name,body);
-  const need=()=>{if(!local&&!remote)throw new Error('O envio ainda não está disponível.');};
-  const list=async(table)=>{const all=[];for(let i=0;;i+=500){const rows=await client.rest(`${table}?select=${table==='wedding_orders'?'id,name,phone,email,message,items,total,method,status,created_at':'*'}&order=created_at.desc&limit=500&offset=${i}`);all.push(...rows);if(rows.length<500)return all;}};
+  const call=(action,data={})=>googleRequest(app.googleEndpoint,action,data);
   return {
-    local,remote,enabled:local||remote,payments:remote&&app.checkoutEnabled,
-    async rsvp(v){need();if(local){return services.rsvps.create(v);}return rpc('submit_rsvp_v8',{p_name:v.name,p_attendance:v.attendance,p_adults:v.adultMembers,p_children:v.childMembers,p_phone:v.phone,p_email:v.email,p_message:v.message,p_consent:true});},
-    async wall(){if(local)return (await messages.list()).filter(m=>m.status==='approved').map(({name,message})=>({name,message}));if(remote)return rpc('public_wall_v8',{});return [];},
-    async message(v){need();if(local)return messages.insert({...v,status:'pending'});return rpc('submit_wall_v8',{p_name:v.name,p_email:v.email,p_message:v.message,p_consent:true});},
-    async catalog(){if(remote)return (await client.rest('gift_catalog?select=*&order=sort_order,id')).map(g=>({...g,kind:g.type==='symbolic'?'Simbólico':'Físico',price:Number(g.price)}));return [];},
-    async order(rows,person,method){need();if(local)return orders.insert({name:person.name,phone:person.phone,email:person.email,message:person.message,items:rows.map(g=>({id:g.id,name:g.name,quantity:g.quantity,price:g.price??null})),total:cartTotal(rows),method,status:'requested'});return rpc('create_order_v8',{p_items:rows.map(g=>({id:g.id,quantity:g.quantity})),p_name:person.name,p_phone:person.phone,p_email:person.email,p_message:person.message,p_method:method,p_consent:true});},
-    async checkout(order){const r=await client.raw('/functions/v1/create-checkout',{method:'POST',body:{id:order.id,token:order.token}});const url=new URL(r.url);if(url.protocol!=='https:'||!['www.mercadopago.com.br','sandbox.mercadopago.com.br','www.mercadopago.com','sandbox.mercadopago.com'].includes(url.hostname))throw new Error('Endereço de pagamento inválido.');return url.href;},
-    async orderStatus(id,token){return rpc('order_status_v8',{p_id:id,p_token:token});},
-    async listOrders(){return local?orders.list():list('wedding_orders');},
-    async listMessages(){return local?messages.list():list('wedding_wall');},
-    async moderate(id,status){if(local)return messages.update(id,{status});return client.rest(`wedding_wall?id=eq.${encodeURIComponent(id)}`,{method:'PATCH',body:{status}});},
-    async deleteMessage(id){if(local)return messages.remove(id);return client.rest(`wedding_wall?id=eq.${encodeURIComponent(id)}`,{method:'DELETE'});},
+    local,remote,enabled:local,
+    async connect(){if(local)return true;try{return !!(await call('health')).ready;}catch{return false;}},
+    async rsvp(v){if(local)return services.rsvps.create(v);return call('confirmacao',{...v,consent:true});},
+    async wall(){if(local)return (await messages.list()).filter(m=>m.status==='approved').map(({name,message})=>({name,message}));return call('mural');},
+    async message(v){if(local)return messages.insert({...v,status:'pending'});return call('mensagem',{...v,consent:true});},
+    async catalog(){return [];},
+    async order(rows,person,requestId){const items=rows.map(g=>({id:g.id,name:g.name,quantity:g.quantity}));if(local){const old=(await orders.list()).find(o=>o.requestId===requestId);return old||orders.insert({...person,items,requestId,status:'requested'});}return call('intencao',{...person,items:items.map(({id,quantity})=>({id,quantity})),requestId});},
+    async listOrders(){return local?orders.list():[];},
+    async listMessages(){return local?messages.list():[];},
+    async moderate(id,status){if(local)return messages.update(id,{status});},
+    async deleteMessage(id){if(local)return messages.remove(id);},
   };
 }

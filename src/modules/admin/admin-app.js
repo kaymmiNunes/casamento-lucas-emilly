@@ -11,7 +11,6 @@ import { dashboardView } from './views/dashboard.js';
 import { guestsView } from './views/guests.js';
 import { rsvpsView } from './views/rsvps.js';
 import { giftsView } from './views/gifts.js';
-import { financeView } from './views/finance.js';
 import { messagesView } from './views/messages.js';
 import { settingsView } from './views/settings.js';
 
@@ -21,11 +20,9 @@ const ROUTES = [
   { path: '', label: 'Visão geral', icon: 'i-chart', view: dashboardView },
   { path: 'convidados', label: 'Convidados', icon: 'i-users', view: guestsView },
   { path: 'confirmacoes', label: 'Confirmações', icon: 'i-envelope', view: rsvpsView },
-  { path: 'presentes', label: 'Presentes', icon: 'i-gift', view: giftsView },
-  { path: 'pedidos', label: 'Pedidos', icon: 'i-list', view: ordersView },
+  { path: 'pedidos', label: 'Intenções de presente', icon: 'i-list', view: ordersView },
   { path: 'mural', label: 'Mural de mensagens', icon: 'i-message', view: wallView },
   { path: 'relatorios', label: 'Relatórios', icon: 'i-download', view: reportsView },
-  { path: 'financeiro', label: 'Financeiro', icon: 'i-coins', view: financeView },
   { path: 'mensagens', label: 'Mensagens', icon: 'i-message', view: messagesView },
   { path: 'configuracoes', label: 'Configurações', icon: 'i-settings', view: settingsView },
 ];

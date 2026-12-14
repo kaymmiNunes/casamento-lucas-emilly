@@ -15,3 +15,6 @@ assets/audio/*.m4a
 assets/audio/*.ogg
 
 publicacao/
+
+.dev.vars
+.dev.vars.*

@@ -176,3 +176,8 @@ body.is-gated { overflow: hidden; }
 
 /* Centraliza uma orientação única sem alterar a grade de várias orientações. */
 .guides > :only-child { grid-column: 1 / -1; width: min(100%, 30rem); justify-self: center; }
+
+.footer__credit { display:grid; gap:.6rem; max-width:100%; text-align:center; }
+.footer__cta { font-family:var(--font-display); font-size:1.4rem; color:#fff4f8; }
+.footer__contacts { display:flex; flex-wrap:wrap; justify-content:center; gap:0 1rem; overflow-wrap:anywhere; }
+.footer__contacts a { display:inline-flex; align-items:center; }

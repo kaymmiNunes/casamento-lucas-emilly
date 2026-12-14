@@ -11,18 +11,8 @@
  */
 import { seededRandom } from '../../utils/id.js';
 
-const PETAL_SVGS = [
-  ['#f9c6da', '#c25a84', '#972e59'],
-  ['#ffe3ee', '#e9afc3', '#be5b83'],
-  ['#f5a8c8', '#ad426e', '#762244'],
-  ['#fde9f0', '#f4b9cf', '#d78ba7'],
-].map(([a, b, c], i) => {
-  const shape = i % 2
-    ? 'M12 1.5C19 5 23.5 14 19.5 23.5 17 29 7 29 4.5 23.5.5 14 5 5 12 1.5Z'
-    : 'M12 1C21 7 22 17 17.5 25c-2.2 3.8-8.8 3.8-11 0C2 17 3 7 12 1Z';
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 31'><defs><linearGradient id='g' x1='.2' y1='0' x2='.8' y2='1'><stop offset='0' stop-color='${a}'/><stop offset='.55' stop-color='${b}'/><stop offset='1' stop-color='${c}'/></linearGradient></defs><path d='${shape}' fill='url(#g)'/><path d='M12 4Q11 15 12 27' stroke='#fff' stroke-opacity='.35' stroke-width='.7' fill='none'/></svg>`;
-  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-});
+// As quatro imagens foram recortadas da composição floral enviada pelo cliente.
+const PETAL_SVGS = [1, 2, 3, 4].map(i => `var(--floral-petal-${i})`);
 
 /** Planos de profundidade: distante (pequena, lenta, desfocada), média, próxima. */
 const LAYERS = [

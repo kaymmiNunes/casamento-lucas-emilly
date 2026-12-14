@@ -49,7 +49,7 @@ qsa('.hero__card > *', hero).forEach((el, i) => el.style.setProperty('--i', Stri
 const localPreview = preview(appConfig);
 
 // --- Dados ----------------------------------------------------------------------
-const services = (localPreview || appConfig.dataSource === 'remote') ? createServices({ app: appConfig, wedding }) : null;
+const services = localPreview ? createServices({ app: appConfig, wedding }) : null;
 
 // --- Pétalas (densidade conforme o aparelho) -------------------------------
 const base = appConfig.motion.petals[tier];
@@ -94,7 +94,9 @@ const envelope = new EnvelopeController({
 }).init();
 qs('[data-reopen]')?.addEventListener('click', () => envelope.reopen());
 
-// Âncora direta (ex.: link compartilhado para #rsvp): pula o envelope.
+// Compatibilidade com links compartilhados em versões anteriores.
+if (location.hash === '#rsvp') history.replaceState(null, '', '#confirmacao');
+// Âncora direta: pula o envelope.
 if (/^#[a-z][a-z0-9-]*$/i.test(location.hash) && location.hash !== '#inicio' && qs(location.hash) && !qs(location.hash).hidden) {
   const target = location.hash;
   envelope.skip(false);
@@ -105,24 +107,5 @@ if (/^#[a-z][a-z0-9-]*$/i.test(location.hash) && location.hash !== '#inicio' && 
 // --- Funcionalidades ---------------------------------------------------------
 initCountdown({ root: qs('[data-countdown]'), targetIso: wedding.ceremony.startsAt });
 initCalendar(wedding);
-if (appConfig.publicForms === 'native') {
-  initV8({api:createV8Api(appConfig,services),wedding});
-} else if (appConfig.publicForms === 'google' && !localPreview) {
-  initGoogleForms({ rsvpRoot: qs('[data-rsvp-root]'), giftsRoot: qs('[data-gifts-root]'), deadline: qs('[data-rsvp-deadline]'), rules: wedding.rsvp });
-} else if (services) {
-  initRsvp({ root: qs('[data-rsvp-root]'), rules: wedding.rsvp, services, demo: localPreview });
-  initGifts({ root: qs('[data-gifts-root]'), dialog: /** @type {any} */ (qs('[data-gift-dialog]')), services, demo: localPreview });
-} else {
-  const deadline = qs('[data-rsvp-deadline]');
-  if (deadline) { deadline.textContent = wedding.rsvp.deadlineLabel; deadline.setAttribute('datetime', wedding.rsvp.deadlineDate); }
-  const open = isRsvpOpen(Date.now(), wedding.rsvp.closesAt);
-  qs('[data-rsvp-root]')?.replaceChildren(h('div', { class: 'success-card' },
-    h('div', { class: 'success-card__seal' }, icon(open ? 'i-envelope' : 'i-clock')),
-    h('h3', null, open ? 'Sua presença é muito especial' : 'Confirmações encerradas'),
-    h('p', { class: 'muted' }, open ? 'Para confirmar sua presença, entre em contato diretamente com os noivos.' : 'O prazo de confirmação terminou. Em caso de dúvidas, fale diretamente com os noivos.')));
-  qs('[data-gifts-root]')?.replaceChildren(h('div', { class: 'card form-card success-card' },
-    h('div', { class: 'success-card__seal' }, icon('i-gift')),
-    h('p', { class: 'muted' }, 'Caso deseje nos presentear, fale diretamente conosco.')));
-}
-
+initV8({api:createV8Api(appConfig,services),wedding});
 window.__appReady = true;

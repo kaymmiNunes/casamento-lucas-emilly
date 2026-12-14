@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="src/styles/google-forms.css">
   <link rel="stylesheet" href="src/styles/identity-el.css">
   <link rel="stylesheet" href="src/styles/wedding-v8.css">
+  <link rel="stylesheet" href="src/styles/florais.css">
   <!-- endbuild -->
 
   <script src="src/compat.js"></script>
@@ -77,10 +78,10 @@
     <div class="gate__backdrop" data-gate-backdrop></div>
     <div class="gate__frame" aria-hidden="true" data-gate-frame></div>
     <div class="gate__floral gate__floral--tl" aria-hidden="true" data-gate-floral="tl">
-      <svg viewBox="0 0 320 320" focusable="false"><use href="assets/illustrations/botanicals.svg#corner-bloom"/></svg>
+      <svg viewBox="0 0 662 1133" focusable="false" data-floral-art="buque-laco" aria-hidden="true"><image href="assets/illustrations/florais/buque-laco.webp" width="662" height="1133" preserveAspectRatio="xMidYMid meet"/></svg>
     </div>
     <div class="gate__floral gate__floral--br" aria-hidden="true" data-gate-floral="br">
-      <svg viewBox="0 0 320 320" focusable="false"><use href="assets/illustrations/botanicals.svg#corner-bloom"/></svg>
+      <svg viewBox="0 0 805 1042" focusable="false" data-floral-art="petalas-vento" aria-hidden="true"><image href="assets/illustrations/florais/petalas-vento.webp" width="805" height="1042" preserveAspectRatio="xMidYMid meet"/></svg>
     </div>
     <div class="petal-field" data-petals="gate" aria-hidden="true"></div>
 
@@ -95,8 +96,8 @@
             <div class="envelope__back" aria-hidden="true"></div>
             <div class="envelope__letter" data-env-letter aria-hidden="true">
               <div class="letter paper" data-letter>
-                <svg class="letter__floral letter__floral--tl" viewBox="0 0 300 300" focusable="false"><use href="assets/illustrations/botanicals.svg#corner-fine"/></svg>
-                <svg class="letter__floral letter__floral--br" viewBox="0 0 300 300" focusable="false"><use href="assets/illustrations/botanicals.svg#corner-fine"/></svg>
+                <svg class="letter__floral letter__floral--tl" viewBox="0 0 387 521" focusable="false" data-floral-art="flor-singela" aria-hidden="true"><image href="assets/illustrations/florais/flor-singela.webp" width="387" height="521" preserveAspectRatio="xMidYMid meet"/></svg>
+                <svg class="letter__floral letter__floral--br" viewBox="0 0 475 638" focusable="false" data-floral-art="ramo-duplo" aria-hidden="true"><image href="assets/illustrations/florais/ramo-duplo.webp" width="475" height="638" preserveAspectRatio="xMidYMid meet"/></svg>
                 <span class="monogram" data-monogram></span>
                 <span class="letter__title" data-letter-names>Nosso casamento</span>
                 <span class="letter__date">01 · 05 · 2027</span>
@@ -133,22 +134,22 @@
   <div class="site" id="site" inert>
     <header class="hero is-awaiting is-card-waiting" id="inicio">
       <div class="hero__floral hero__floral--tl" data-parallax="0.09" aria-hidden="true">
-        <svg class="floral" viewBox="0 0 320 320" focusable="false"><use href="assets/illustrations/botanicals.svg#corner-bloom"/></svg>
+        <svg class="floral" viewBox="0 0 484 1320" focusable="false" data-floral-art="ramo-florido" aria-hidden="true"><image href="assets/illustrations/florais/ramo-florido.webp" width="484" height="1320" preserveAspectRatio="xMidYMid meet"/></svg>
       </div>
       <div class="hero__floral hero__floral--br" data-parallax="-0.06" aria-hidden="true">
-        <svg class="floral" style="--sway: 11s" viewBox="0 0 320 320" focusable="false"><use href="assets/illustrations/botanicals.svg#corner-bloom"/></svg>
+        <svg class="floral" style="--sway: 11s" viewBox="0 0 393 1400" focusable="false" data-floral-art="ramo-fino" aria-hidden="true"><image href="assets/illustrations/florais/ramo-fino.webp" width="393" height="1400" preserveAspectRatio="xMidYMid meet"/></svg>
       </div>
       <div class="petal-field" data-petals="hero" aria-hidden="true"></div>
 
       <div class="hero__card paper" data-hero-card>
-        <span class="monogram" data-monogram role="img"></span>
+        <div class="hero__crest"><span class="monogram" data-monogram role="img"></span></div>
         <span class="eyebrow" data-hero-eyebrow>Com alegria, convidamos você para</span>
         <h1 class="hero__title" id="hero-title" tabindex="-1">Nosso <em>casamento</em></h1>
-        <span class="rule" aria-hidden="true"></span>
+        <span class="rule floral-rule" aria-hidden="true"><img class="floral-rule__image" src="assets/illustrations/florais/divisor-floral.webp" width="1400" height="183" alt="" aria-hidden="true" decoding="async"></span>
         <p class="hero__date" data-bind="ceremony.dateLabel"></p>
         <p class="hero__meta"><span data-bind="ceremony.timeLabel"></span> · <span data-bind="ceremony.city"></span></p>
         <div class="hero__actions">
-          <a class="btn" href="#rsvp">Confirmar presença</a>
+          <a class="btn" href="#confirmacao">Confirmar presença</a>
           <a class="btn btn--ghost" href="#cerimonia">Ver detalhes</a>
         </div>
       </div>
@@ -167,7 +168,7 @@
           <a href="#presentes">Presentes</a>
           <a href="#mensagens">Mensagens</a>
         </div>
-        <a class="btn nav__cta" href="#rsvp">Confirmar presença</a>
+        <a class="btn nav__cta" href="#confirmacao">Confirmar presença</a>
         <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" data-nav-toggle>
           <svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#i-menu"/></svg>Menu
         </button>
@@ -184,20 +185,20 @@
         <a href="#orientacoes">Orientações</a>
         <a href="#presentes">Lista de presentes</a>
         <a href="#mensagens">Mensagens</a>
-        <a class="btn" href="#rsvp">Confirmar presença</a>
+        <a class="btn" href="#confirmacao">Confirmar presença</a>
       </div>
     </nav>
 
     <main id="conteudo">
       <!-- Versículo -->
       <section class="section section--ivory" id="versiculo" aria-label="Versículo escolhido pelos noivos">
-        <div class="section-floral section-floral--tl" aria-hidden="true"><svg class="floral" viewBox="0 0 320 320" focusable="false"><use href="assets/illustrations/botanicals.svg#corner-bloom"/></svg></div>
-        <div class="section-floral section-floral--br" aria-hidden="true"><svg class="floral" viewBox="0 0 300 300" focusable="false"><use href="assets/illustrations/botanicals.svg#corner-fine"/></svg></div>
+        <div class="section-floral section-floral--tl" aria-hidden="true"><svg class="floral" viewBox="0 0 475 638" focusable="false" data-floral-art="ramo-duplo" aria-hidden="true"><image href="assets/illustrations/florais/ramo-duplo.webp" width="475" height="638" preserveAspectRatio="xMidYMid meet"/></svg></div>
+        <div class="section-floral section-floral--br" aria-hidden="true"><svg class="floral" viewBox="0 0 387 521" focusable="false" data-floral-art="flor-singela" aria-hidden="true"><image href="assets/illustrations/florais/flor-singela.webp" width="387" height="521" preserveAspectRatio="xMidYMid meet"/></svg></div>
         <figure class="verse wrap">
-          <svg class="verse__ornament" viewBox="0 0 170 70" aria-hidden="true" data-reveal="scale"><use href="assets/illustrations/botanicals.svg#divider-crown"/></svg>
+          <svg class="verse__ornament" viewBox="0 0 1400 183" aria-hidden="true" data-reveal="scale" data-floral-art="divisor-floral"><image href="assets/illustrations/florais/divisor-floral.webp" width="1400" height="183" preserveAspectRatio="xMidYMid meet"/></svg>
           <blockquote data-reveal="up"><p data-bind="verse.text"></p></blockquote>
           <figcaption data-reveal="up" style="--reveal-delay: 200ms"><cite data-bind="verse.reference"></cite></figcaption>
-          <span class="rule" aria-hidden="true" data-reveal="draw" style="--reveal-delay: 350ms"></span>
+          <span class="rule floral-rule" aria-hidden="true" data-reveal="draw" style="--reveal-delay: 350ms"><img class="floral-rule__image" src="assets/illustrations/florais/divisor-floral.webp" width="1400" height="183" alt="" aria-hidden="true" decoding="async"></span>
         </figure>
       </section>
 
@@ -229,6 +230,7 @@
           <header class="section-head">
             <span class="eyebrow" data-reveal="up">Os noivos</span>
             <h2 id="couple-title" data-reveal-words data-reveal="up">Duas histórias, <em>um só caminho</em></h2>
+            <img class="couple__ornament" src="assets/illustrations/florais/divisor-floral.webp" width="1400" height="183" alt="" aria-hidden="true" decoding="async">
           </header>
           <div class="couple" data-couple></div>
           <p class="couple-intro lead" data-couple-intro data-reveal="up"></p>
@@ -237,7 +239,7 @@
 
       <!-- História -->
       <section class="section section--blush section--edge" id="historia" aria-labelledby="story-title">
-        <div class="section-floral section-floral--tr" aria-hidden="true"><svg class="floral" viewBox="0 0 320 320" focusable="false"><use href="assets/illustrations/botanicals.svg#corner-fine"/></svg></div>
+        <div class="section-floral section-floral--tr" aria-hidden="true"><svg class="floral" viewBox="0 0 484 1320" focusable="false" data-floral-art="ramo-florido" aria-hidden="true"><image href="assets/illustrations/florais/ramo-florido.webp" width="484" height="1320" preserveAspectRatio="xMidYMid meet"/></svg></div>
         <div class="wrap">
           <header class="section-head">
             <span class="eyebrow" data-reveal="up">Dois caminhos, um destino</span>
@@ -263,8 +265,8 @@
 
       <!-- Cerimônia e recepção -->
       <section class="section section--rose section--edge" id="cerimonia" aria-labelledby="events-title">
-        <div class="section-floral section-floral--tl" aria-hidden="true"><svg class="floral" viewBox="0 0 300 300" focusable="false"><use href="assets/illustrations/botanicals.svg#corner-fine"/></svg></div>
-        <div class="section-floral section-floral--br" aria-hidden="true"><svg class="floral" style="--sway: 10s" viewBox="0 0 130 320" focusable="false"><use href="assets/illustrations/botanicals.svg#side-vine"/></svg></div>
+        <div class="section-floral section-floral--tl" aria-hidden="true"><svg class="floral" viewBox="0 0 475 638" focusable="false" data-floral-art="ramo-duplo" aria-hidden="true"><image href="assets/illustrations/florais/ramo-duplo.webp" width="475" height="638" preserveAspectRatio="xMidYMid meet"/></svg></div>
+        <div class="section-floral section-floral--br" aria-hidden="true"><svg class="floral" style="--sway: 10s" viewBox="0 0 393 1400" focusable="false" data-floral-art="ramo-fino" aria-hidden="true"><image href="assets/illustrations/florais/ramo-fino.webp" width="393" height="1400" preserveAspectRatio="xMidYMid meet"/></svg></div>
         <div class="wrap">
           <header class="section-head">
             <span class="eyebrow" data-reveal="up">Celebre conosco</span>
@@ -291,10 +293,10 @@
         </div>
       </section>
 
-      <!-- RSVP -->
-      <section class="section section--rose section--edge" id="rsvp" aria-labelledby="rsvp-title">
-        <div class="section-floral section-floral--tr" aria-hidden="true"><svg class="floral" viewBox="0 0 320 320" focusable="false"><use href="assets/illustrations/botanicals.svg#corner-fine"/></svg></div>
-        <div class="section-floral section-floral--bl" aria-hidden="true"><svg class="floral" style="--sway: 12s" viewBox="0 0 130 320" focusable="false"><use href="assets/illustrations/botanicals.svg#side-vine"/></svg></div>
+      <!-- Confirmação -->
+      <section class="section section--rose section--edge" id="confirmacao" aria-labelledby="rsvp-title">
+        <div class="section-floral section-floral--tr" aria-hidden="true"><svg class="floral" viewBox="0 0 387 521" focusable="false" data-floral-art="flor-singela" aria-hidden="true"><image href="assets/illustrations/florais/flor-singela.webp" width="387" height="521" preserveAspectRatio="xMidYMid meet"/></svg></div>
+        <div class="section-floral section-floral--bl" aria-hidden="true"><svg class="floral" style="--sway: 12s" viewBox="0 0 484 1320" focusable="false" data-floral-art="ramo-florido" aria-hidden="true"><image href="assets/illustrations/florais/ramo-florido.webp" width="484" height="1320" preserveAspectRatio="xMidYMid meet"/></svg></div>
         <div class="wrap rsvp-wrap">
           <header class="section-head">
             <span class="eyebrow" data-reveal="up">Sua presença é especial</span>
@@ -308,8 +310,8 @@
 
       <!-- Presentes -->
       <section class="section section--warm section--edge" id="presentes" aria-labelledby="gifts-title">
-        <div class="section-floral section-floral--tl" aria-hidden="true"><svg class="floral" viewBox="0 0 320 320" focusable="false"><use href="assets/illustrations/botanicals.svg#corner-fine"/></svg></div>
-        <div class="section-floral section-floral--br" aria-hidden="true"><svg class="floral" viewBox="0 0 120 80" focusable="false"><use href="assets/illustrations/botanicals.svg#mini-cluster"/></svg></div>
+        <div class="section-floral section-floral--tl" aria-hidden="true"><svg class="floral" viewBox="0 0 475 638" focusable="false" data-floral-art="ramo-duplo" aria-hidden="true"><image href="assets/illustrations/florais/ramo-duplo.webp" width="475" height="638" preserveAspectRatio="xMidYMid meet"/></svg></div>
+        <div class="section-floral section-floral--br" aria-hidden="true"><svg class="floral" viewBox="0 0 387 521" focusable="false" data-floral-art="flor-singela" aria-hidden="true"><image href="assets/illustrations/florais/flor-singela.webp" width="387" height="521" preserveAspectRatio="xMidYMid meet"/></svg></div>
         <div class="wrap">
           <header class="section-head">
             <span class="eyebrow" data-reveal="up">Com carinho</span>
@@ -321,22 +323,22 @@
       </section>
 
       <section class="section section--blush section--edge" id="mensagens" aria-labelledby="wall-title">
-        <div class="section-floral section-floral--tl" aria-hidden="true"><svg class="floral" viewBox="0 0 120 80" focusable="false"><use href="assets/illustrations/botanicals.svg#mini-cluster"/></svg></div>
-        <div class="section-floral section-floral--br" aria-hidden="true"><svg class="floral" viewBox="0 0 190 70" focusable="false"><use href="assets/illustrations/botanicals.svg#divider-sprig"/></svg></div>
+        <div class="section-floral section-floral--tl" aria-hidden="true"><svg class="floral" viewBox="0 0 475 638" focusable="false" data-floral-art="ramo-duplo" aria-hidden="true"><image href="assets/illustrations/florais/ramo-duplo.webp" width="475" height="638" preserveAspectRatio="xMidYMid meet"/></svg></div>
+        <div class="section-floral section-floral--br" aria-hidden="true"><svg class="floral" viewBox="0 0 1400 183" focusable="false" data-floral-art="divisor-floral" aria-hidden="true"><image href="assets/illustrations/florais/divisor-floral.webp" width="1400" height="183" preserveAspectRatio="xMidYMid meet"/></svg></div>
         <div class="wrap wrap--narrow"><header class="section-head"><span class="eyebrow">Palavras que ficam</span><h2 id="wall-title">Deixe seu <em>carinho</em></h2><p class="lead">Suas palavras farão parte das nossas melhores lembranças.</p></header><div data-wall-root></div></div>
       </section>
 
       <!-- Agradecimento -->
       <section class="section section--thanks" id="agradecimento" aria-labelledby="thanks-title">
         <div class="petal-field" data-petals="thanks" aria-hidden="true"></div>
-        <div class="section-floral section-floral--tl" aria-hidden="true"><svg class="floral" viewBox="0 0 190 70" focusable="false"><use href="assets/illustrations/botanicals.svg#divider-sprig"/></svg></div>
-        <div class="section-floral section-floral--br" aria-hidden="true"><svg class="floral" viewBox="0 0 190 70" focusable="false"><use href="assets/illustrations/botanicals.svg#divider-sprig"/></svg></div>
+        <div class="section-floral section-floral--tl" aria-hidden="true"><svg class="floral" viewBox="0 0 393 1400" focusable="false" data-floral-art="ramo-fino" aria-hidden="true"><image href="assets/illustrations/florais/ramo-fino.webp" width="393" height="1400" preserveAspectRatio="xMidYMid meet"/></svg></div>
+        <div class="section-floral section-floral--br" aria-hidden="true"><svg class="floral" viewBox="0 0 475 638" focusable="false" data-floral-art="ramo-duplo" aria-hidden="true"><image href="assets/illustrations/florais/ramo-duplo.webp" width="475" height="638" preserveAspectRatio="xMidYMid meet"/></svg></div>
         <div class="wrap wrap--narrow">
           <span class="monogram monogram--light" data-monogram data-reveal="scale" aria-hidden="true"></span>
           <span class="eyebrow" data-reveal="up">Com todo o nosso carinho</span>
           <h2 id="thanks-title" data-bind="thanks.title" data-reveal="up"></h2>
           <p data-bind="thanks.message" data-reveal="up" style="--reveal-delay: 120ms"></p>
-          <span class="rule" aria-hidden="true" data-reveal="draw" style="--reveal-delay: 250ms"></span>
+          <span class="rule floral-rule" aria-hidden="true" data-reveal="draw" style="--reveal-delay: 250ms"><img class="floral-rule__image" src="assets/illustrations/florais/divisor-floral.webp" width="1400" height="183" alt="" aria-hidden="true" decoding="async"></span>
           <p class="signature" data-bind="couple.signature" data-reveal="up" style="--reveal-delay: 350ms"></p>
         </div>
       </section>
@@ -345,7 +347,12 @@
     <footer class="footer">
       <p class="footer__date">01 · 05 · 2027</p>
       <div class="footer__links">
-        <button type="button" data-reopen>Rever o envelope</button>
+        <div class="footer__credit">
+          <p class="footer__cta">Gostou do site? Venha garantir uma!</p>
+          <p>Desenvolvido por <strong>Kaymmi Nunes</strong></p>
+          <div class="footer__contacts"><a href="https://wa.me/5583993416591" target="_blank" rel="noopener noreferrer">(83) 99341-6591</a><a href="mailto:kaymminunes@gmail.com">kaymminunes@gmail.com</a></div>
+          <p class="footer__note">© 2026 Kaymmi Nunes. Todos os direitos reservados.</p>
+        </div>
       </div>
     </footer>
 

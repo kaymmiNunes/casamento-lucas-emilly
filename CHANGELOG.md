@@ -1,3 +1,15 @@
+## 8.5.0 — Google e intenções de presente
+
+- Gateway removido; carrinho sem cobrança ou reserva.
+- Formulários nativos conectáveis ao Google Sheets por Apps Script e proxy Cloudflare.
+- Créditos de Kaymmi Nunes no rodapé e nomenclatura Confirmação.
+- Prévia local preservada.
+
+# 8.4.0 — Refinamento floral
+
+- Removidos os arcos da capa e da seção Os noivos; monograma livre e divisor discreto abaixo do título.
+- Mantidos os recursos originais, áudio e funcionalidades.
+
 # Versão 8.2.0
 
 - Gravação completa em MP3, sem cortes, com repetição nativa.
@@ -105,3 +117,7 @@ Integração REST/Auth com Supabase, repositórios compartilhados, login de admi
 ## 7.4.0
 - Trilha configurada para iniciar no toque do selo, com solicitação de reprodução antes de aguardar a retomada do contexto de áudio.
 - Pré-carregamento e fade-in de 650 ms. MP3 autorizado ainda pendente.
+
+## 8.3.0
+- Coleção floral enviada pelo cliente aplicada no convite e nas pétalas animadas.
+- Gerador HTML atualizado para incorporar a gravação completa e as ilustrações.

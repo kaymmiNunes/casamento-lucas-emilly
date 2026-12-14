@@ -14,16 +14,11 @@ initClock({ allowOverride: appConfig.demo.enabled && appConfig.demo.allowClockOv
 
 const root = /** @type {HTMLElement} */ (document.getElementById('admin-root'));
 const localPreview = preview(appConfig);
-if (appConfig.publicForms === 'google' && !localPreview && new URLSearchParams(location.search).get('painel') !== 'supabase') {
-  renderGoogleAdmin(root, appConfig.dataSource === 'remote');
-} else if (localPreview || appConfig.dataSource === 'remote') {
+if (localPreview) {
   const services = createServices({ app: appConfig, wedding, basePath: '../', admin: true });
   services.v8 = createV8Api(appConfig, services, true);
   startAdmin({ root, services, wedding, app: appConfig });
 } else {
-  root.replaceChildren(h('main', { class: 'login', id: 'admin-main' },
-    h('div', { class: 'login__card' }, h('span', { class: 'monogram', role: 'img', 'aria-label': 'Monograma Emilly e Lucas' }), h('h1', null, 'Área dos noivos'),
-      h('p', { class: 'muted' }, 'O acesso ao painel está indisponível.'),
-      h('a', { class: 'link', href: '../index.html' }, 'Voltar ao convite'))));
+  renderGoogleAdmin(root, false);
 }
 window.__appReady = true;
