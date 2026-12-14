@@ -115,7 +115,7 @@ export class EnvelopeController {
     this.el.seal.blur();
     const reduced = prefersReducedMotion();
     // Independente do áudio e das promessas de animação.
-    this.watchdog = window.setTimeout(() => this.#finish(run), reduced || this.light ? 2400 : 6500);
+    this.watchdog = window.setTimeout(() => this.#finish(run), reduced ? 2400 : this.light ? 5600 : 6500);
     try { this.opts.onOpenStart?.(); } catch { /* áudio não pode bloquear o convite */ }
     const animation = reduced ? this.#gentle(run) : this.light ? this.#mobile(run) : this.#cinematic(run);
     animation.catch(() => this.#finish(run));
@@ -141,21 +141,51 @@ export class EnvelopeController {
     this.#finish(run);
   }
 
-  /** Abertura 2D: selo desaparece, aba se abre e carta sobe, sem clonagem FLIP. */
+  /** Coreografia leve: etapas 2D, sem FLIP, filtros animados ou clonagem. */
   async #mobile(run) {
     const E = this.el;
     const alive = () => this.run === run && this.state === 'opening';
-    this.#play(E.seal, [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.86)' }], { duration: 180, easing: 'ease-out' });
-    E.ribbons.forEach(rb => this.#play(rb, [{ opacity: 1 }, { opacity: 0 }], { duration: 180 }));
-    await this.#play(E.flap, [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], { duration: 260, easing: EASE.inOut });
+    // Se não há WAAPI, a carta não deve bloquear o acesso ao conteúdo.
+    if (typeof E.seal.animate !== 'function') { this.#finish(run); return; }
+    const play = (el, frames, duration, easing = EASE.inOut) =>
+      this.#play(el, frames, { duration, easing });
+
+    // 1 — uma pequena pressão dá resposta imediata ao toque.
+    E.texts.forEach(t => play(t, [{ opacity: 1 }, { opacity: 0 }], 480, EASE.out));
+    await play(E.seal, [{ transform: 'scale(1)' }, { transform: 'scale(.94)' }], 220, EASE.out);
+    if (!alive()) return;
+
+    // 2 — as duas partes do selo se afastam; a fita se recolhe.
+    const [l, r] = E.halves;
+    play(E.seal, [{ transform: 'scale(.94)' }, { transform: 'scale(1)' }], 260, EASE.out);
+    play(l, [{ transform: 'none', opacity: 1 }, { transform: 'translate(-35%, 85%) rotate(-22deg)', opacity: 0 }], 680, EASE.paper);
+    play(r, [{ transform: 'none', opacity: 1 }, { transform: 'translate(35%, 85%) rotate(22deg)', opacity: 0 }], 680, EASE.paper);
+    await Promise.all(E.ribbons.map(rb => play(rb, [{ transform: 'scaleX(1)', opacity: 1 }, { transform: 'scaleX(0)', opacity: 0 }], 680)));
+    if (!alive()) return;
+
+    // 3 — a aba abre em dois tempos, simulando a dobra com escala 2D.
+    await play(E.flap, [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], 420, EASE.flapIn);
     if (!alive()) return;
     E.flap.classList.add('is-open');
-    this.#play(E.flap, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(-1)' }], { duration: 220, easing: EASE.out });
-    await this.#play(E.letterWrap, [{ transform: 'translateY(0)' }, { transform: 'translateY(-70%)' }], { duration: 420, easing: EASE.out });
+    await play(E.flap, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(-1)' }], 460, EASE.flapOut);
     if (!alive()) return;
+
+    // 4 — mede o espaço apenas uma vez, e anima somente transform.
+    const bounds = E.envelope.getBoundingClientRect();
+    const rise = bounds.height * .95;
+    const needed = rise - bounds.height * .05 - bounds.top + 12;
+    const room = Math.max(0, window.innerHeight - bounds.bottom - 12);
+    const shift = Math.min(Math.max(bounds.height * .12, needed), room);
+    play(E.stage, [{ transform: 'none' }, { transform: `translateY(${shift}px)` }], 1040, EASE.paper);
+    await play(E.letterWrap, [{ transform: 'translateY(0)' }, { transform: `translateY(${-rise}px)` }], 1040, EASE.paper);
+    if (!alive()) return;
+    await wait(260); // deixa o convite legível antes da transição
+    if (!alive()) return;
+
+    // 5 — dissolve o envelope para o convite já renderizado, sem cloná-lo.
     this.opts.onRevealStart?.();
     this.#prepareHero('instant');
-    await this.#play(E.gate, [{ opacity: 1 }, { opacity: 0 }], { duration: 280, easing: 'ease-out' });
+    await play(E.gate, [{ opacity: 1 }, { opacity: 0 }], 720, EASE.inOut);
     this.#finish(run);
   }
 

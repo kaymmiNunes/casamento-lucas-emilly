@@ -179,7 +179,8 @@
 .gate.is-light .wax-seal { box-shadow: 0 3px 7px #5a12342e; touch-action: manipulation; }
 .gate.is-light .envelope-stage, .gate.is-light .envelope { perspective: none; }
 .gate.is-light.is-opening .petal-field { display: none; }
+.gate.is-light.is-opening .wax-seal { box-shadow: none; }
 @media (max-width: 900px), (pointer: coarse) {
   .petal { will-change: translate; animation: petal-fall var(--fall) linear var(--delay) infinite; }
-  .motion .hero.is-card-entering .hero__card > * { animation-duration: .5s; animation-delay: 0s; }
+  .motion .hero.is-card-entering .hero__card > * { animation-duration: .8s; animation-delay: 0s; }
 }
