@@ -1,0 +1,56 @@
+/* Tipografia: Cormorant (títulos e narrativa), Montserrat (interface), Pinyon (assinaturas) */
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: 1.65;
+  color: var(--c-ink);
+  font-feature-settings: 'kern', 'liga';
+}
+
+h1, h2, h3, .display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: var(--c-fuchsia-deep);
+  text-wrap: balance;
+}
+h1 { font-size: var(--fs-h1); letter-spacing: -0.035em; }
+h2 { font-size: var(--fs-h2); letter-spacing: -0.025em; }
+h3 { font-size: var(--fs-h3); font-weight: 500; }
+h1 em, h2 em, .display em { font-style: italic; }
+
+p { text-wrap: pretty; }
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--c-fuchsia-ink);
+  text-wrap: balance;
+}
+
+.lead {
+  font-family: var(--font-display);
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--c-muted);
+}
+
+.prose { font-family: var(--font-display); font-size: 1.2rem; line-height: 1.6; }
+.muted { color: var(--c-muted); }
+.small { font-size: var(--fs-sm); }
+.script { font-family: var(--font-script); font-weight: 400; letter-spacing: 0; }
+.gold { color: var(--c-gold-ink); }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+
+.link {
+  color: var(--c-fuchsia-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color var(--dur-fast);
+}
+.link:hover { color: var(--c-fuchsia); }

@@ -1,0 +1,279 @@
+{
+  "rsvpIndividualUrl": "",
+  "rsvpFamilyUrl": "",
+  "giftFormUrl": "",
+  "spreadsheetUrl": "",
+  "giftUrls": {},
+  "catalog": [
+    {
+      "id": "P01",
+      "name": "Aparelho de jantar",
+      "category": "Mesa e cozinha",
+      "kind": "Físico",
+      "icon": "i-plate",
+      "description": "Para compartilhar refeições especiais.",
+      "price": null
+    },
+    {
+      "id": "P02",
+      "name": "Jogo de talheres",
+      "category": "Mesa e cozinha",
+      "kind": "Físico",
+      "icon": "i-plate",
+      "description": "Para a mesa do novo lar.",
+      "price": null
+    },
+    {
+      "id": "P03",
+      "name": "Conjunto de panelas",
+      "category": "Mesa e cozinha",
+      "kind": "Físico",
+      "icon": "i-plate",
+      "description": "Para novas receitas a dois.",
+      "price": null
+    },
+    {
+      "id": "P04",
+      "name": "Jogo de copos",
+      "category": "Mesa e cozinha",
+      "kind": "Físico",
+      "icon": "i-cheers",
+      "description": "Para brindar os bons momentos.",
+      "price": null
+    },
+    {
+      "id": "P05",
+      "name": "Jogo de taças",
+      "category": "Mesa e cozinha",
+      "kind": "Físico",
+      "icon": "i-cheers",
+      "description": "Para celebrar ocasiões especiais.",
+      "price": null
+    },
+    {
+      "id": "P06",
+      "name": "Cafeteira",
+      "category": "Mesa e cozinha",
+      "kind": "Físico",
+      "icon": "i-cup",
+      "description": "Para começar o dia juntos.",
+      "price": null
+    },
+    {
+      "id": "P07",
+      "name": "Liquidificador",
+      "category": "Mesa e cozinha",
+      "kind": "Físico",
+      "icon": "i-home",
+      "description": "Para o dia a dia na cozinha.",
+      "price": null
+    },
+    {
+      "id": "P08",
+      "name": "Fritadeira elétrica",
+      "category": "Mesa e cozinha",
+      "kind": "Físico",
+      "icon": "i-home",
+      "description": "Para preparar refeições práticas.",
+      "price": null
+    },
+    {
+      "id": "P09",
+      "name": "Assadeiras e refratários",
+      "category": "Mesa e cozinha",
+      "kind": "Físico",
+      "icon": "i-plate",
+      "description": "Para almoços em família.",
+      "price": null
+    },
+    {
+      "id": "P10",
+      "name": "Jogo de utensílios",
+      "category": "Mesa e cozinha",
+      "kind": "Físico",
+      "icon": "i-plate",
+      "description": "Para equipar a cozinha.",
+      "price": null
+    },
+    {
+      "id": "P11",
+      "name": "Jogo de cama",
+      "category": "Cama e banho",
+      "kind": "Físico",
+      "icon": "i-bed",
+      "description": "Conforto para o novo lar.",
+      "price": null
+    },
+    {
+      "id": "P12",
+      "name": "Edredom",
+      "category": "Cama e banho",
+      "kind": "Físico",
+      "icon": "i-bed",
+      "description": "Para noites aconchegantes.",
+      "price": null
+    },
+    {
+      "id": "P13",
+      "name": "Jogo de toalhas",
+      "category": "Cama e banho",
+      "kind": "Físico",
+      "icon": "i-bed",
+      "description": "Carinho nos pequenos detalhes.",
+      "price": null
+    },
+    {
+      "id": "P14",
+      "name": "Travesseiros",
+      "category": "Cama e banho",
+      "kind": "Físico",
+      "icon": "i-bed",
+      "description": "Para noites tranquilas.",
+      "price": null
+    },
+    {
+      "id": "P15",
+      "name": "Manta decorativa",
+      "category": "Casa e decoração",
+      "kind": "Físico",
+      "icon": "i-home",
+      "description": "Para deixar a casa acolhedora.",
+      "price": null
+    },
+    {
+      "id": "P16",
+      "name": "Luminária",
+      "category": "Casa e decoração",
+      "kind": "Físico",
+      "icon": "i-sun",
+      "description": "Para iluminar o novo lar.",
+      "price": null
+    },
+    {
+      "id": "P17",
+      "name": "Vaso decorativo",
+      "category": "Casa e decoração",
+      "kind": "Físico",
+      "icon": "i-home",
+      "description": "Um toque especial na decoração.",
+      "price": null
+    },
+    {
+      "id": "P18",
+      "name": "Kit de organização",
+      "category": "Casa e decoração",
+      "kind": "Físico",
+      "icon": "i-home",
+      "description": "Para organizar a casa a dois.",
+      "price": null
+    },
+    {
+      "id": "P19",
+      "name": "Aspirador de pó",
+      "category": "Casa e decoração",
+      "kind": "Físico",
+      "icon": "i-home",
+      "description": "Para facilitar a rotina.",
+      "price": null
+    },
+    {
+      "id": "P20",
+      "name": "Ferro de passar",
+      "category": "Casa e decoração",
+      "kind": "Físico",
+      "icon": "i-home",
+      "description": "Um cuidado para o dia a dia.",
+      "price": null
+    },
+    {
+      "id": "P21",
+      "name": "Cota de hospedagem",
+      "category": "Lua de mel",
+      "kind": "Simbólico",
+      "icon": "i-bed",
+      "description": "Uma contribuição para dias inesquecíveis.",
+      "price": null
+    },
+    {
+      "id": "P22",
+      "name": "Cota de transporte",
+      "category": "Lua de mel",
+      "kind": "Simbólico",
+      "icon": "i-plane",
+      "description": "Para os caminhos da nossa viagem.",
+      "price": null
+    },
+    {
+      "id": "P23",
+      "name": "Jantar romântico",
+      "category": "Lua de mel",
+      "kind": "Simbólico",
+      "icon": "i-plate",
+      "description": "Uma noite especial para celebrar.",
+      "price": null
+    },
+    {
+      "id": "P24",
+      "name": "Passeio a dois",
+      "category": "Lua de mel",
+      "kind": "Simbólico",
+      "icon": "i-sun",
+      "description": "Uma lembrança para guardar.",
+      "price": null
+    },
+    {
+      "id": "P25",
+      "name": "Café da manhã especial",
+      "category": "Lua de mel",
+      "kind": "Simbólico",
+      "icon": "i-cup",
+      "description": "Um início de dia cheio de carinho.",
+      "price": null
+    },
+    {
+      "id": "P26",
+      "name": "Experiência de relaxamento",
+      "category": "Lua de mel",
+      "kind": "Simbólico",
+      "icon": "i-heart",
+      "description": "Um momento de descanso para o casal.",
+      "price": null
+    },
+    {
+      "id": "P27",
+      "name": "Primeira compra do mês",
+      "category": "Experiências a dois",
+      "kind": "Simbólico",
+      "icon": "i-home",
+      "description": "Uma ajuda para abastecer o novo lar.",
+      "price": null
+    },
+    {
+      "id": "P28",
+      "name": "Noite de cinema",
+      "category": "Experiências a dois",
+      "kind": "Simbólico",
+      "icon": "i-heart",
+      "description": "Um programa especial para os dois.",
+      "price": null
+    },
+    {
+      "id": "P29",
+      "name": "Almoço especial",
+      "category": "Experiências a dois",
+      "kind": "Simbólico",
+      "icon": "i-plate",
+      "description": "Um momento para celebrar juntos.",
+      "price": null
+    },
+    {
+      "id": "P30",
+      "name": "Curso de culinária a dois",
+      "category": "Experiências a dois",
+      "kind": "Simbólico",
+      "icon": "i-plate",
+      "description": "Para aprender novas receitas juntos.",
+      "price": null
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+project_id = "lucas-emilly"
+[functions.create-checkout]
+verify_jwt = false
+[functions.payment-webhook]
+verify_jwt = false

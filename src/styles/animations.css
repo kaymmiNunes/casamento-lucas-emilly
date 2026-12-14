@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Movimento — somente `transform`/`translate`/`rotate`/`scale` e `opacity`.
+   A classe `html.motion` é aplicada pelo JS quando o usuário NÃO pediu
+   movimento reduzido; sem JS ou com movimento reduzido, tudo fica estático.
+   ========================================================================== */
+
+/* --- Entrada do portal de abertura -------------------------------------- */
+.motion .gate.is-ready .gate__eyebrow,
+.motion .gate.is-ready .gate__title { animation: rise-in 1.2s var(--ease-out) both; }
+.motion .gate.is-ready .gate__title { animation-delay: .12s; }
+.motion .gate.is-ready .gate__hint { animation: rise-in 1s var(--ease-out) 1.25s both; }
+.motion .gate.is-ready .gate__skip { animation: fade-in 1s ease 1.6s both; }
+.motion .gate.is-ready .gate__floral--tl > svg { animation: floral-bloom 2.2s var(--ease-out) both, sway 9s var(--ease-sine) 2.2s infinite alternate; }
+.motion .gate.is-ready .gate__floral--br > svg { animation: floral-bloom 2.2s var(--ease-out) .15s both, sway 10s var(--ease-sine) 2.35s infinite alternate-reverse; }
+.motion .gate.is-ready .envelope-float { animation: env-arrive 1.5s var(--ease-out) .25s both; }
+.motion .gate.is-ready .envelope-shadow { animation: shadow-arrive 1.5s var(--ease-out) .25s both; }
+.motion .gate.is-ready .envelope { animation: env-float 5.5s var(--ease-sine) 1.9s infinite alternate; }
+.motion .gate.is-ready .wax-seal { animation: seal-appear .9s var(--ease-out) 1s both, seal-breathe 3.2s var(--ease-sine) 2s infinite; }
+.motion .gate.is-ready .wax-seal__halo { animation: halo 3.2s ease-out 2s infinite; }
+.motion .gate.is-ready .ribbon::after { animation: sheen 5.5s var(--ease-in-out) 2.2s infinite; }
+/* Ao abrir, as animações ociosas são PAUSADAS (não removidas) — sem saltos de posição. */
+.motion .gate.is-opening .envelope,
+.motion .gate.is-opening .envelope-float,
+.motion .gate.is-opening .wax-seal,
+.motion .gate.is-opening .ribbon::after,
+.motion .gate.is-opening .gate__floral > svg { animation-play-state: paused; }
+.motion .gate.is-opening .wax-seal__halo { animation: none; opacity: 0; }
+/* Antes das fontes carregarem, o conteúdo da abertura aguarda invisível. */
+.motion .gate:not(.is-ready) .gate__content,
+.motion .gate:not(.is-ready) .gate__floral { opacity: 0; }
+
+@keyframes rise-in { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes env-arrive {
+  0% { opacity: 0; translate: 0 70px; rotate: x -14deg; scale: .9; }
+  60% { opacity: 1; }
+  100% { opacity: 1; translate: 0 0; rotate: x 0deg; scale: 1; }
+}
+@keyframes shadow-arrive { from { opacity: 0; scale: .6 1; } to { opacity: 1; scale: 1 1; } }
+@keyframes env-float { from { translate: 0 0; rotate: x 0deg; } to { translate: 0 -6px; rotate: x 2deg; } }
+@keyframes seal-appear { from { opacity: 0; scale: 1.35; } 70% { opacity: 1; scale: .96; } to { opacity: 1; scale: 1; } }
+@keyframes seal-breathe { 0%, 100% { scale: 1; } 50% { scale: 1.045; } }
+@keyframes halo { 0%, 40% { opacity: 0; scale: .85; } 55% { opacity: .9; } 100% { opacity: 0; scale: 1.35; } }
+@keyframes sheen { 0%, 55% { translate: -110% 0; } 100% { translate: 110% 0; } }
+@keyframes floral-bloom { from { opacity: 0; scale: .82; rotate: -6deg; } to { opacity: 1; scale: 1; rotate: 0deg; } }
+
+/* --- Entrada do portal principal (após o envelope) ---------------------- */
+.motion .hero.is-card-entering .hero__card > * { animation: rise-in 1.1s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 95ms + 60ms); }
+.motion .hero.is-card-entering .hero__card .rule { animation: rule-draw 1.2s var(--ease-out) .5s both; }
+/* Sem animação (movimento reduzido), o conteúdo aparece direto. */
+.hero.is-card-entering .hero__card > * { opacity: 1; }
+.motion .hero.is-card-entering .hero__card > * { opacity: 0; }
+.motion .hero.is-entering .hero__floral { animation: floral-bloom 2s var(--ease-out) .1s both; }
+.motion .hero.is-entering .hero__floral--br { animation-delay: .25s; }
+.motion .hero.is-entering .petal-field { animation: fade-in 2.5s ease .4s both; }
+.motion .hero.is-entering .scroll-cue { animation: fade-in 1.2s ease 1.4s both; }
+@keyframes rule-draw { from { opacity: 0; scale: 0 1; } to { opacity: 1; scale: 1 1; } }
+
+.motion .scroll-cue::after { animation: scroll-dot 2.2s var(--ease-in-out) infinite; }
+@keyframes scroll-dot { 0% { translate: 0 0; opacity: 0; } 20% { opacity: 1; } 70% { translate: 0 14px; opacity: 0; } 100% { opacity: 0; } }
+
+/* --- Balanço orgânico das folhagens (pausado fora da tela) ------------- */
+.motion .floral { transform-origin: 0 0; animation: sway var(--sway, 9s) var(--ease-sine) infinite alternate; animation-play-state: paused; }
+.motion .floral.is-inview { animation-play-state: running; }
+@keyframes sway { from { rotate: -1.8deg; } to { rotate: 1.6deg; } }
+
+[data-parallax] { translate: 0 var(--py, 0px); }
+
+/* --- Revelação ao rolar ------------------------------------------------- */
+.motion [data-reveal] {
+  transition: opacity .9s var(--ease-out), translate 1.05s var(--ease-out), scale 1.05s var(--ease-out), clip-path 1.25s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.motion [data-reveal]:not(.is-revealed) { opacity: 0; }
+.motion [data-reveal='up']:not(.is-revealed) { translate: 0 30px; }
+.motion [data-reveal='down']:not(.is-revealed) { translate: 0 -20px; }
+.motion [data-reveal='left']:not(.is-revealed) { translate: -36px 0; }
+.motion [data-reveal='right']:not(.is-revealed) { translate: 36px 0; }
+.motion [data-reveal='scale']:not(.is-revealed) { scale: .94; }
+.motion [data-reveal='photo']:not(.is-revealed) { clip-path: inset(10% 8% 10% 8%); scale: 1.03; }
+.motion [data-reveal='draw']:not(.is-revealed) { scale: 0 1; }
+.motion [data-reveal='photo'].is-revealed { clip-path: inset(0 0 0 0); }
+
+/* Palavras do título surgindo em sequência */
+.motion .split-word { display: inline-block; }
+.motion [data-reveal-words]:not(.is-revealed) .split-word { opacity: 0; translate: 0 .35em; }
+.motion [data-reveal-words] .split-word { transition: opacity .8s var(--ease-out), translate .9s var(--ease-out); transition-delay: calc(var(--w, 0) * 70ms + var(--reveal-delay, 0ms)); }
+
+/* --- Pétalas -------------------------------------------------------------- */
+.petal-field { position: absolute; inset: 0; overflow: hidden; pointer-events: none; perspective: 700px; contain: strict; }
+.petal {
+  position: absolute; top: -60px; left: var(--x);
+  width: var(--size); height: calc(var(--size) * 1.32);
+  background: var(--img) center / contain no-repeat;
+  opacity: 0;
+  will-change: translate, transform, rotate;
+  animation:
+    petal-fall var(--fall) linear var(--delay) infinite,
+    petal-sway var(--swayT) var(--ease-sine) var(--delay2) infinite alternate,
+    petal-tumble var(--tumble) linear var(--delay) infinite;
+}
+.petal--far { opacity: .8; } /* sem blur: filtros por pétala custam caro em GPUs modestas */
+.petal-field.is-paused .petal { animation-play-state: paused; }
+@keyframes petal-fall {
+  0% { translate: 0 0; opacity: 0; }
+  7% { opacity: var(--op); }
+  88% { opacity: var(--op); }
+  100% { translate: var(--drift) var(--travel, 110vh); opacity: 0; }
+}
+@keyframes petal-sway {
+  from { transform: translateX(calc(var(--amp) * -1)) rotate(-14deg); }
+  to { transform: translateX(var(--amp)) rotate(16deg); }
+}
+@keyframes petal-tumble { from { rotate: var(--ax) var(--ay) .25 0deg; } to { rotate: var(--ax) var(--ay) .25 360deg; } }
+
+/* --- Microinterações diversas ------------------------------------------ */
+@keyframes spin { to { rotate: 360deg; } }
+.motion .music.is-playing .eq i { animation: eq 1.1s var(--ease-in-out) infinite alternate; }
+.motion .music.is-playing .eq i:nth-child(2) { animation-duration: .8s; animation-delay: -.3s; }
+.motion .music.is-playing .eq i:nth-child(3) { animation-duration: 1.3s; animation-delay: -.6s; }
+.motion .music.is-playing .eq i:nth-child(4) { animation-duration: .95s; animation-delay: -.2s; }
+@keyframes eq { from { scale: 1 .25; } to { scale: 1 1; } }
+
+.motion .music__panel:not([hidden]) { animation: pop-in .35s var(--ease-out) both; }
+@keyframes pop-in { from { opacity: 0; scale: .92; translate: 0 8px; } to { opacity: 1; scale: 1; translate: 0 0; } }
+
+.motion .nav__sheet:not([hidden]) { animation: sheet-in .45s var(--ease-out) both; }
+@keyframes sheet-in { from { opacity: 0; translate: 0 -16px; } to { opacity: 1; translate: 0 0; } }
+
+/* Modais: abertura e fechamento suaves */
+.motion .modal[open] .modal__paper { animation: modal-in .5s var(--ease-out) both; }
+.motion .modal[open]::backdrop { animation: fade-in .35s ease both; }
+.motion .modal.is-closing .modal__paper { animation: modal-out .26s ease-in both; }
+.motion .modal.is-closing::backdrop { animation: fade-out .26s ease-in both; }
+.motion .lightbox[open] .lightbox__stage img { animation: modal-in .45s var(--ease-out) both; }
+@keyframes modal-in { from { opacity: 0; translate: 0 22px; scale: .965; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes modal-out { to { opacity: 0; translate: 0 12px; scale: .98; } }
+@keyframes fade-out { to { opacity: 0; } }
+
+.motion .toast { animation: toast-in .45s var(--ease-out) both; }
+.motion .toast.is-leaving { animation: fade-out .3s ease-in both; }
+@keyframes toast-in { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+
+.motion .success-card { animation: rise-in .7s var(--ease-out) both; }
+.motion .success-card__seal { animation: seal-appear .8s var(--ease-out) .1s both; }
+
+.motion .gift-grid .gift.is-new { animation: rise-in .6s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 50ms); }
+
+/* --- Movimento reduzido ---------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
+  .petal-field { display: none !important; }
+  [data-parallax] { translate: none !important; }
+}

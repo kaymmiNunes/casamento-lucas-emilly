@@ -1,0 +1,13 @@
+{
+  "_aviso": "CATÁLOGO DEMONSTRATIVO. Nomes, descrições, valores e quantidades são ilustrativos e serão substituídos pela lista definitiva dos noivos.",
+  "gifts": [
+    { "id": "jantar", "order": 1, "type": "physical", "category": "Mesa posta", "name": "Aparelho de jantar", "description": "Porcelana para receber a família e os amigos no novo lar.", "price": 249.90, "quantity": 1, "icon": "i-plate", "image": null },
+    { "id": "cama", "order": 2, "type": "physical", "category": "Quarto", "name": "Jogo de cama", "description": "Percal macio para os primeiros dias da nova rotina.", "price": 189.90, "quantity": 2, "icon": "i-bed", "image": null },
+    { "id": "tacas", "order": 3, "type": "physical", "category": "Mesa posta", "name": "Jogo de taças", "description": "Para brindar as pequenas e as grandes conquistas.", "price": 159.90, "quantity": 2, "icon": "i-cheers", "image": null },
+    { "id": "cafeteira", "order": 4, "type": "physical", "category": "Cozinha", "name": "Cafeteira", "description": "Para as manhãs sem pressa, com café passado na hora.", "price": 329.00, "quantity": 1, "icon": "i-cup", "image": null },
+    { "id": "lua-de-mel", "order": 5, "type": "symbolic", "category": "Lua de mel", "name": "Cota lua de mel", "description": "Uma contribuição simbólica para a nossa primeira viagem como casal.", "price": 200.00, "quantity": null, "icon": "i-sun", "image": null },
+    { "id": "passeio", "order": 6, "type": "symbolic", "category": "Lua de mel", "name": "Passeio a dois", "description": "Um passeio especial durante a lua de mel.", "price": 150.00, "quantity": 10, "icon": "i-plane", "image": null },
+    { "id": "jantar-romantico", "order": 7, "type": "symbolic", "category": "Experiências", "name": "Jantar romântico", "description": "Uma noite para celebrar o começo da nova história.", "price": 180.00, "quantity": 6, "icon": "i-heart", "image": null },
+    { "id": "primeiro-lar", "order": 8, "type": "symbolic", "category": "Casa", "name": "Primeiro lar", "description": "Contribuição para os detalhes que transformam a casa em lar.", "price": 300.00, "quantity": null, "icon": "i-home", "image": null }
+  ]
+}

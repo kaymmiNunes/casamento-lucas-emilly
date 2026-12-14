@@ -1,0 +1,31 @@
+﻿Código;Nome;Categoria;Tipo;Valor sugerido (R$)
+P01;Aparelho de jantar;Mesa e cozinha;Físico;280,00
+P02;Jogo de talheres;Mesa e cozinha;Físico;150,00
+P03;Conjunto de panelas;Mesa e cozinha;Físico;350,00
+P04;Jogo de copos;Mesa e cozinha;Físico;90,00
+P05;Jogo de taças;Mesa e cozinha;Físico;120,00
+P06;Cafeteira;Mesa e cozinha;Físico;220,00
+P07;Liquidificador;Mesa e cozinha;Físico;180,00
+P08;Fritadeira elétrica;Mesa e cozinha;Físico;420,00
+P09;Assadeiras e refratários;Mesa e cozinha;Físico;140,00
+P10;Jogo de utensílios;Mesa e cozinha;Físico;110,00
+P11;Jogo de cama;Cama e banho;Físico;190,00
+P12;Edredom;Cama e banho;Físico;240,00
+P13;Jogo de toalhas;Cama e banho;Físico;150,00
+P14;Travesseiros;Cama e banho;Físico;120,00
+P15;Manta decorativa;Casa e decoração;Físico;130,00
+P16;Luminária;Casa e decoração;Físico;160,00
+P17;Vaso decorativo;Casa e decoração;Físico;90,00
+P18;Kit de organização;Casa e decoração;Físico;100,00
+P19;Aspirador de pó;Casa e decoração;Físico;380,00
+P20;Ferro de passar;Casa e decoração;Físico;140,00
+P21;Cota de hospedagem;Lua de mel;Simbólico;400,00
+P22;Cota de transporte;Lua de mel;Simbólico;250,00
+P23;Jantar romântico;Lua de mel;Simbólico;200,00
+P24;Passeio a dois;Lua de mel;Simbólico;180,00
+P25;Café da manhã especial;Lua de mel;Simbólico;80,00
+P26;Experiência de relaxamento;Lua de mel;Simbólico;220,00
+P27;Primeira compra do mês;Experiências a dois;Simbólico;180,00
+P28;Noite de cinema;Experiências a dois;Simbólico;100,00
+P29;Almoço especial;Experiências a dois;Simbólico;150,00
+P30;Curso de culinária a dois;Experiências a dois;Simbólico;250,00

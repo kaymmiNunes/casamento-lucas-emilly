@@ -1,0 +1,34 @@
+/* Identidade visual E & L — monograma fornecido pelo casal */
+:root{--el-art:url("../../assets/images/monogram-el-hires.png");--el-ink:#972e59;--el-pale:#fff3e9;}
+.monogram,.monogram--initials,.monogram--light,.admin-brand .monogram{width:var(--mono-size);height:var(--mono-size);border:0;background:none;border-radius:0;box-shadow:none;position:relative;flex-shrink:0;}
+.monogram::before,.admin-brand .monogram::before{display:none;}
+.monogram > span{visibility:hidden;}
+.monogram::after{content:"";position:absolute;inset:0;background:var(--el-ink);-webkit-mask:var(--el-art) center/contain no-repeat;mask:var(--el-art) center/contain no-repeat;}
+.monogram--light::after,.admin-brand .monogram::after{background:var(--el-pale);}
+.hero__card .monogram{--mono-size:clamp(7.4rem,25vw,11rem);}
+.hero__card .eyebrow{margin-top:1rem;letter-spacing:.17em;}
+.hero__card{padding-block:clamp(2rem,4vw,3rem);}
+.hero__title--names{font-size:clamp(2.85rem,2rem + 4vw,5.4rem);}
+.hero__amp,.letter__date{color:var(--c-fuchsia-deep);}
+.hero__floral{opacity:.8;width:clamp(220px,46vw,460px);}
+.hero__floral--tl{top:0;left:-4%;} .hero__floral--br{bottom:0;right:-4%;}
+.gate__floral{opacity:.84;} .gate__floral--tl{top:0;left:-3%;} .gate__floral--br{bottom:0;right:-3%;}
+.section-floral{opacity:.22;} .letter__floral{opacity:.78;}
+.letter .monogram{--mono-size:clamp(2.8rem,22cqi,4.6rem);}
+.nav__brand .monogram,.admin-brand .monogram{--mono-size:2.9rem;}
+.section--thanks .monogram{--mono-size:8rem;}
+.login__card .monogram{--mono-size:8rem;}
+.gate__frame{border-color:#972e5955;outline-color:#972e591c;}
+.section-head .eyebrow,.eyebrow{color:var(--c-fuchsia-deep);}
+.section--countdown .eyebrow,.section--thanks .eyebrow{color:#f9e4ed;}
+.section--countdown,.section--thanks{background:var(--paper-grain),radial-gradient(ellipse at 50% 12%,#a5486d,#86264e 65%,#65203e);}
+.paper::after{border-color:#972e5938;}
+.btn:not(.btn--ghost):not(.btn--light){box-shadow:0 4px 14px #86264e20;}
+[data-seal-monogram]{display:none;}
+@media(max-width:480px){.hero__card{padding-inline:1.3rem;}.hero__actions{margin-top:1.25rem;}.hero__floral{opacity:.65;}}
+
+.admin-body { background: var(--paper-grain), #faf2f3; }
+.login__card { border-color:#972e5938; }
+
+.verse__ornament,.section-head .ornament{color:#972e59;}
+.hero__floral .floral,.gate__floral svg,.section-floral .floral,.letter__floral{filter: drop-shadow(0 10px 16px rgba(151,46,89,.06));}
