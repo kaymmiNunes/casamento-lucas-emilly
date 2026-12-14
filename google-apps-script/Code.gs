@@ -310,6 +310,7 @@ function doPost(e){
     const b=JSON.parse(raw),props=PropertiesService.getScriptProperties(),secret=props.getProperty('SYNC_SECRET');
     if(!secret||b.secret!==secret)return json_(false,null,'Acesso indisponível.');
     const ss=SpreadsheetApp.openById(props.getProperty('SHEET_ID')),v=b.data||{};
+    if(['admin_list','admin_update','admin_delete','admin_guest_add'].includes(b.action))return adminAction_(ss,b.action,v);
     if(b.action==='health')return json_(true,{ready:Object.keys(ABAS).every(n=>!!ss.getSheetByName(n))});
     if(b.action==='mural'){const rows=records_(ss.getSheetByName('Mensagens')).filter(r=>r[5]==='Aprovada').slice(-100).reverse();return json_(true,rows.map(r=>({name:r[2],message:r[4]})));}
     if(!['confirmacao','intencao','mensagem'].includes(b.action))return json_(false,null,'Operação inválida.');
@@ -339,3 +340,54 @@ function doPost(e){
   }catch(err){const msg=String(err.message||'');const allowed=['Confira','Escolha','O prazo','Já existe','Selecione','Solicitação inválida','Escreva'];return json_(false,null,allowed.some(x=>msg.startsWith(x))?msg:'Não foi possível registrar agora. Tente novamente.');}
 }
 function doGet(){return json_(false,null,'Utilize o site do casamento.');}
+
+// v8.18 — administração privada. A API pública não encaminha estas operações.
+const ADMIN_GUEST_HEADERS=['Protocolo','Data','Nome','WhatsApp','E-mail','Grupo/Família','Observações'];
+const ADMIN_TABLES={guests:'Convidados',confirmations:'Confirmações',gifts:'Intenções',messages:'Mensagens'};
+// Execute uma vez no projeto existente: não recria planilha, não muda segredo nem apaga registros.
+function atualizarPainel(){
+  const id=PropertiesService.getScriptProperties().getProperty('SHEET_ID');
+  if(!id)throw new Error('Execute configurarCasamento somente se ainda não existir uma planilha.');
+  const ss=SpreadsheetApp.openById(id);let sh=ss.getSheetByName('Convidados');
+  if(!sh){sh=ss.insertSheet('Convidados');sh.appendRow(ADMIN_GUEST_HEADERS);sh.setFrozenRows(1);sh.getRange(1,1,1,ADMIN_GUEST_HEADERS.length).setBackground('#86264e').setFontColor('#ffffff').setFontWeight('bold');sh.setColumnWidths(1,ADMIN_GUEST_HEADERS.length,150);}
+  console.log('Painel atualizado: '+ss.getUrl());
+}
+function adminSheet_(ss,table){
+  require_(Object.prototype.hasOwnProperty.call(ADMIN_TABLES,table),'Tabela inválida.');
+  const name=ADMIN_TABLES[table],sh=ss.getSheetByName(name),expected=table==='guests'?ADMIN_GUEST_HEADERS:ABAS[name];
+  require_(!!sh,'Execute atualizarPainel no Apps Script e publique a nova versão.');
+  const header=sh.getRange(1,1,1,expected.length).getValues()[0];
+  require_(expected.every((x,i)=>x===header[i]),'Cabeçalho da planilha alterado. Confira a estrutura.');
+  return {sh,width:expected.length};
+}
+function adminRows_(sh,width){const n=sh.getLastRow()-1;return n>0?sh.getRange(2,1,n,width).getValues():[];}
+function adminContact_(v){const name=text_(v.name,100),phone=text_(v.phone,30),email=text_(v.email,120);require_(name.length>=3&&/[A-Za-zÀ-ÿ]/.test(name)&&(!phone||/^\d{10,11}$/.test(phone.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'')))&&(!email||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)),'Confira nome, telefone e e-mail.');return [cell_(name),cell_(phone),cell_(email)];}
+function adminAction_(ss,action,v){
+  const lock=LockService.getScriptLock();if(!lock.tryLock(10000))return json_(false,null,'Tente novamente em instantes.');
+  try{
+    if(action==='admin_list'){
+      const result={};Object.keys(ADMIN_TABLES).forEach(t=>{const {sh,width}=adminSheet_(ss,t);result[t]=adminRows_(sh,width).filter(r=>r[0]).map(r=>t==='gifts'?r.slice(0,9):r);});return json_(true,result);
+    }
+    const table=String(v.table||''),{sh,width}=adminSheet_(ss,table),rows=adminRows_(sh,width);
+    if(action==='admin_guest_add'){
+      require_(table==='guests','Tabela inválida.');const c=adminContact_(v);require_(!rows.some(r=>key_(r[2])===key_(v.name)),'Já existe um convidado com esse nome.');const id=Utilities.getUuid();sh.appendRow([id,new Date(),...c,cell_(text_(v.group,100)),cell_(text_(v.notes,500))]);SpreadsheetApp.flush();return json_(true,{id});
+    }
+    const id=text_(v.id,100),matches=rows.map((r,i)=>r[0]===id?i:-1).filter(i=>i>=0);require_(id&&matches.length===1,'Registro não encontrado ou duplicado. Atualize o painel.');
+    const i=matches[0],r=rows[i],visible=table==='gifts'?r.slice(0,9):r;
+    require_(JSON.stringify(visible)===JSON.stringify(v.original),'Registro alterado em outro dispositivo. Atualize o painel.');
+    if(action==='admin_delete'){sh.deleteRow(i+2);}
+    else if(table==='messages'){require_(['Pendente','Aprovada','Oculta'].includes(v.status),'Situação inválida.');sh.getRange(i+2,6).setValue(v.status);}
+    else if(table==='gifts'){require_(['Aguardando contato','Concluída','Cancelada'].includes(v.status),'Situação inválida.');sh.getRange(i+2,9).setValue(v.status);}
+    else if(table==='guests'){
+      const c=adminContact_(v);require_(!rows.some((x,j)=>j!==i&&key_(x[2])===key_(v.name)),'Já existe um convidado com esse nome.');sh.getRange(i+2,3,1,5).setValues([[...c,cell_(text_(v.group,100)),cell_(text_(v.notes,500))]]);
+    }else{
+      const [name,phone,email]=adminContact_(v);require_(['Sim','Não'].includes(v.attendance),'Escolha a presença ou ausência.');
+      const yes=v.attendance==='Sim',a=yes&&Array.isArray(v.adults)?v.adults.map(x=>text_(x,100)):[],c=yes&&Array.isArray(v.children)?v.children.map(x=>text_(x,100)):[],members=a.concat(c);
+      require_(members.length<=10&&members.every(x=>x.length>=2)&&new Set([key_(v.name),...members.map(key_)]).size===members.length+1,'Confira os nomes dos acompanhantes.');
+      require_(!rows.some((x,j)=>j!==i&&key_(x[2])===key_(v.name)),'Já existe uma confirmação com esse nome.');
+      const adults=yes?1+a.length:0;sh.getRange(i+2,3,1,11).setValues([[name,v.attendance,yes&&members.length?'Familiar':'Individual',adults,c.length,adults+c.length,cell_(a.join('; ')),cell_(c.join('; ')),phone,email,cell_(text_(v.message,500))]]);
+    }
+    SpreadsheetApp.flush();return json_(true,{id});
+  }catch(err){const msg=String(err.message||'');return json_(false,null,['Confira','Escolha','Já existe','Tabela','Execute atualizarPainel','Cabeçalho','Registro','Situação'].some(x=>msg.startsWith(x))?msg:'Não foi possível concluir a operação administrativa.');}
+  finally{lock.releaseLock();}
+}

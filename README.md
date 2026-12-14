@@ -11,7 +11,7 @@ Desenvolvido por **Kaymmi Nunes**.
 - Contagem regressiva, informações sobre cerimônia e recepção, com cartões padronizados e links para o Google Maps.
 - Confirmação individual ou familiar, com registro de adultos e crianças.
 - Carrinho de intenções de presente, sem preços, cobranças ou reserva automática.
-- Mural de mensagens com moderação e gestão privada pelos noivos. Interface administrativa adaptada a celulares, com menu compacto, indicadores e registros em cartões no modo local.
+- Mural de mensagens com moderação e gestão privada pelos noivos. Painel administrativo responsivo com login Google, indicadores, cadastro de convidados, confirmações, intenções, moderação e exportação Excel.
 
 ## Tecnologias
 
@@ -50,9 +50,30 @@ npm run package:static
 
 1. Crie um projeto em [Google Apps Script](https://script.google.com/), cole `google-apps-script/Code.gs` e execute `configurarCasamento`. Autorize o acesso ao Google Sheets. A rotina cria/reutiliza uma planilha privada e gera um segredo de sincronização. Guarde-o fora do repositório.
 2. Implante o script como aplicativo da Web, executando como proprietário e permitindo acesso a qualquer pessoa (quando autorizado pela política da conta). Copie o endereço terminado em `/exec`. O script exige o segredo do servidor em todas as operações; a planilha continua privada.
-3. Preencha `spreadsheetUrl` em `data/google-forms.json` com o link de edição da planilha. Compartilhe-a apenas com as contas Google autorizadas dos noivos. O painel em `/pages/admin.html` encaminha a essa planilha; as permissões são controladas pelo Google.
+3. Preencha `spreadsheetUrl` em `data/google-forms.json` com o link de edição da planilha. Compartilhe-a apenas com as contas Google autorizadas dos noivos. O painel em `/pages/admin.html` usa login Google e mantém o link da planilha privada como alternativa.
 4. Conecte o repositório ao Cloudflare Pages. Framework: **None**. Comando de build: `npm run package:static`. Diretório de saída: `publicacao`. Mantenha `functions/` na raiz do projeto.
 5. Nas variáveis do ambiente de produção, configure `GOOGLE_SCRIPT_URL` com a URL `/exec` e `GOOGLE_SYNC_SECRET` como **Secret**. Reimplante o projeto. Não publique apenas os arquivos estáticos, pois `/api/casamento` precisa da Pages Function.
+
+### Ativação do painel administrativo (v8.18)
+
+Para uma instalação já funcional, **não crie outra planilha e não troque o segredo existente**.
+
+1. No projeto Apps Script existente, substitua o conteúdo de `Code.gs` pela versão deste repositório. Salve e execute `atualizarPainel` uma vez. A função acrescenta a aba Convidados à planilha existente, sem apagar registros. Se for uma instalação nova, execute `configurarCasamento` antes.
+2. Em **Implantar > Gerenciar implantações**, edite a implantação atual, selecione **Nova versão** e implante mantendo a URL `/exec`. Confira a URL e o segredo já cadastrados no Cloudflare.
+3. No [Google Cloud Console](https://console.cloud.google.com/), escolha/crie um projeto, configure Google Auth Platform (Branding, Audience e Data Access). Use público externo se as contas forem Gmail pessoais; em modo Testing, inclua os e-mails autorizados como usuários de teste. Solicite somente `openid` e `email`. Selecione o tipo de cliente OAuth **Web application** e cadastre o URI de redirecionamento exato `https://casamento-lucas-emilly.pages.dev/api/admin` (sem barra final). Se usar outro domínio, ajuste o URI e ADMIN_ORIGIN.
+4. Cloudflare Pages > Settings > Variables and Secrets > Production: mantenha as duas variáveis Google existentes e acrescente:
+
+| Variável | Tipo | Valor |
+|---|---|---|
+| ADMIN_ORIGIN | Text | `https://casamento-lucas-emilly.pages.dev` |
+| GOOGLE_OAUTH_CLIENT_ID | Text | ID do cliente Web |
+| GOOGLE_OAUTH_CLIENT_SECRET | Secret | Segredo do cliente Web |
+| ADMIN_ALLOWED_EMAILS | Text | E-mails autorizados, separados por vírgula, sem aspas |
+| ADMIN_SESSION_SECRET | Secret | Chave aleatória de pelo menos 32 caracteres; use `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
+
+O servidor aceita e-mails verificados do Gmail ou de organizações Google Workspace para as quais o Google é autoritativo. Não armazena o token de acesso Google no navegador. A sessão assinada usa cookie Secure/HttpOnly/SameSite=Lax e dura até oito horas; remover um e-mail da lista bloqueia novas requisições após a reimplantação. Trocar ADMIN_SESSION_SECRET invalida sessões anteriores. O cadastro de convidados é uma lista de planejamento independente das confirmações; não há correspondência automática entre as duas listas. O painel sincroniza ao entrar, ao atualizar e após alterações. Exclusões são definitivas e alterações concorrentes detectadas pela comparação do registro original; edições diretas simultâneas no Sheets não participam do bloqueio do Apps Script. Mantenha backups privados.
+
+5. Publique a versão no GitHub e reimplante em produção. Abra `/pages/admin.html`, faça login com cada conta permitida e teste uma conta não autorizada. Teste edição, moderação, exportação Excel e acesso direto à planilha. A API `/api/casamento` continua restrita às ações públicas; `/api/admin` exige autenticação. A planilha não precisa ser compartilhada publicamente. O painel HTML avulso continua uma prévia local e não é uma interface de produção.
 
 ### Homologação
 
