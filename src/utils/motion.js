@@ -48,3 +48,9 @@ export function monitorFrames({ sampleMs = 2500, thresholdMs = 26, onSlow }) {
   raf = requestAnimationFrame(tick);
   return () => cancelAnimationFrame(raf);
 }
+
+/** Celulares, tablets com toque e dispositivos de baixa capacidade usam abertura leve. */
+export function useLightEnvelope() {
+  return performanceTier() === 'low' || globalThis.innerWidth <= 900 ||
+    (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches);
+}

@@ -6,7 +6,7 @@ import { wedding } from './config/wedding.config.js';
 import { appConfig } from './config/app.config.js';
 import { h, icon, qs, qsa } from './utils/dom.js';
 import { initClock } from './utils/clock.js';
-import { prefersReducedMotion, performanceTier, monitorFrames } from './utils/motion.js';
+import { prefersReducedMotion, performanceTier, monitorFrames, useLightEnvelope } from './utils/motion.js';
 import { createServices } from './services/data-source.js';
 import { bindText, renderMonograms, renderCoupleNames, renderCouple, renderStory, renderEvents, splitWords } from './modules/content/content.js';
 import { EnvelopeController } from './modules/envelope/envelope.js';
@@ -47,18 +47,20 @@ const localPreview = preview(appConfig);
 const services = localPreview ? createServices({ app: appConfig, wedding }) : null;
 
 // --- Pétalas (densidade conforme o aparelho) -------------------------------
-const base = appConfig.motion.petals[tier];
+const lightEnvelope = useLightEnvelope();
+const base = lightEnvelope ? Math.min(8, appConfig.motion.petals[tier]) : appConfig.motion.petals[tier];
 const fieldShare = { gate: 1, global: 0.85, countdown: 0.7, thanks: 0.85 };
 /** @type {Map<string, PetalField>} */
 const petals = new Map();
-if (!reduced) {
+function startPetals(gateOnly) {
+  if (reduced || !('IntersectionObserver' in window) || !('ResizeObserver' in window)) return;
   qsa('[data-petals]').forEach((el, i) => {
     const name = el.dataset.petals ?? '';
+    if ((name === 'gate') !== gateOnly || petals.has(name)) return;
     petals.set(name, new PetalField(el, { count: Math.round(base * (fieldShare[name] ?? 0.5)), seed: 11 + i * 7 }).start());
   });
-  // Se o aparelho não sustentar a animação, reduz a densidade dinamicamente.
-  monitorFrames({ thresholdMs: appConfig.motion.slowFrameMs, onSlow: () => petals.forEach((p) => p.reduce(0.5)) });
 }
+startPetals(true);
 
 // --- Música ---------------------------------------------------------------------
 const audio = new AudioPlayer({ root: qs('[data-music]'), music: wedding.music, allowLocalPreview: false }).init();
@@ -70,12 +72,17 @@ const envelope = new EnvelopeController({
   gate: /** @type {HTMLElement} */ (qs('#gate')),
   site: /** @type {HTMLElement} */ (qs('#site')),
   hero,
-  onOpenStart: () => audio.startFromGesture(),
+  onOpenStart: () => {
+    if (lightEnvelope) { petals.get('gate')?.destroy(); petals.delete('gate'); }
+    audio.startFromGesture();
+  },
   onRevealed: () => {
     petals.get('gate')?.destroy();
     petals.delete('gate');
     if (revealed) return;
     revealed = true;
+    startPetals(false);
+    if (!reduced) monitorFrames({ thresholdMs: appConfig.motion.slowFrameMs, onSlow: () => petals.forEach(p => p.reduce(0.5)) });
     // Efeitos de rolagem só começam com o portal visível.
     if (!reduced) { initReveal(); initFloralVisibility(); }
     else qsa('[data-reveal]').forEach((el) => el.removeAttribute('data-reveal'));
@@ -95,9 +102,7 @@ const envelope = new EnvelopeController({
     } });
   },
   onReset: () => {
-    if (reduced) return;
-    const gateField = qs('[data-petals="gate"]');
-    if (gateField && !petals.has('gate')) petals.set('gate', new PetalField(gateField, { count: base, seed: 11 }).start());
+    startPetals(true);
   },
 }).init();
 qs('[data-reopen]')?.addEventListener('click', () => envelope.reopen());

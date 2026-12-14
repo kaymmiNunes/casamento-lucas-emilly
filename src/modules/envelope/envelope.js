@@ -16,7 +16,7 @@
  * @module modules/envelope
  */
 import { h, qs, qsa } from '../../utils/dom.js';
-import { prefersReducedMotion } from '../../utils/motion.js';
+import { prefersReducedMotion, useLightEnvelope } from '../../utils/motion.js';
 
 const EASE = {
   out: 'cubic-bezier(.22,1,.36,1)',
@@ -64,12 +64,21 @@ export class EnvelopeController {
     /** @type {Set<Animation>} */
     this.anims = new Set();
     this.run = 0;
+    this.watchdog = 0;
+    this.light = useLightEnvelope();
     /** @type {HTMLElement|null} */
     this.sheet = null;
   }
 
   init() {
     const { seal, envelope, skip, gate } = this.el;
+    gate.classList.toggle('is-light', this.light);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && this.state === 'opening') this.#finish(this.run);
+    });
+    window.addEventListener('pageshow', () => {
+      if (this.state === 'opening') this.#finish(this.run);
+    });
     seal.addEventListener('click', (e) => { e.stopPropagation(); this.open(); });
     envelope.addEventListener('click', () => this.open());
     skip?.addEventListener('click', () => this.skip());
@@ -77,16 +86,24 @@ export class EnvelopeController {
 
     // Só inicia a coreografia de entrada quando as fontes estiverem prontas
     // (evita a troca de fonte no meio da animação).
-    Promise.race([document.fonts?.ready ?? Promise.resolve(), wait(900)]).then(() => gate.classList.add('is-ready'));
+    if (this.light) gate.classList.add('is-ready');
+    else Promise.race([document.fonts?.ready ?? Promise.resolve(), wait(900)]).then(() => gate.classList.add('is-ready'));
     return this;
   }
 
   /** Registra uma animação para poder cancelá-la ao pular/reabrir. */
   #play(el, keyframes, options) {
     if (!el) return Promise.resolve();
-    const a = el.animate(keyframes, { fill: 'both', ...options });
-    this.anims.add(a);
-    return a.finished.then(() => true, () => false);
+    if (typeof el.animate !== 'function') return Promise.resolve(false);
+    try {
+      const a = el.animate(keyframes, { fill: 'both', ...options });
+      this.anims.add(a);
+      // Alguns navegadores suspendem a timeline sem resolver Animation.finished.
+      return new Promise((resolve) => {
+        const timer = setTimeout(() => resolve(false), Number(options.duration || 0) + Number(options.delay || 0) + 250);
+        Promise.resolve(a.finished).then(() => { clearTimeout(timer); resolve(true); }, () => { clearTimeout(timer); resolve(false); });
+      });
+    } catch { return Promise.resolve(false); }
   }
 
   /** Abre o convite (com animação, salvo preferência por menos movimento). */
@@ -94,10 +111,14 @@ export class EnvelopeController {
     if (this.state !== 'closed') return;
     this.state = 'opening';
     const run = ++this.run;
+    this.el.gate.classList.add('is-opening', 'is-ready');
     this.el.seal.blur();
-    this.opts.onOpenStart?.(); // dentro do gesto do usuário: permite iniciar o áudio
-    if (prefersReducedMotion()) this.#gentle(run);
-    else this.#cinematic(run).catch(() => this.#finish(run));
+    const reduced = prefersReducedMotion();
+    // Independente do áudio e das promessas de animação.
+    this.watchdog = window.setTimeout(() => this.#finish(run), reduced || this.light ? 2400 : 6500);
+    try { this.opts.onOpenStart?.(); } catch { /* áudio não pode bloquear o convite */ }
+    const animation = reduced ? this.#gentle(run) : this.light ? this.#mobile(run) : this.#cinematic(run);
+    animation.catch(() => this.#finish(run));
   }
 
   /**
@@ -106,7 +127,7 @@ export class EnvelopeController {
    */
   skip(fromGesture = true) {
     if (this.state === 'open') return;
-    if (this.state === 'closed' && fromGesture) this.opts.onOpenStart?.();
+    if (this.state === 'closed' && fromGesture) { try { this.opts.onOpenStart?.(); } catch { /* áudio opcional */ } }
     this.state = 'opening';
     const run = ++this.run;
     this.#finish(run);
@@ -120,9 +141,27 @@ export class EnvelopeController {
     this.#finish(run);
   }
 
+  /** Abertura 2D: selo desaparece, aba se abre e carta sobe, sem clonagem FLIP. */
+  async #mobile(run) {
+    const E = this.el;
+    const alive = () => this.run === run && this.state === 'opening';
+    this.#play(E.seal, [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.86)' }], { duration: 180, easing: 'ease-out' });
+    E.ribbons.forEach(rb => this.#play(rb, [{ opacity: 1 }, { opacity: 0 }], { duration: 180 }));
+    await this.#play(E.flap, [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], { duration: 260, easing: EASE.inOut });
+    if (!alive()) return;
+    E.flap.classList.add('is-open');
+    this.#play(E.flap, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(-1)' }], { duration: 220, easing: EASE.out });
+    await this.#play(E.letterWrap, [{ transform: 'translateY(0)' }, { transform: 'translateY(-70%)' }], { duration: 420, easing: EASE.out });
+    if (!alive()) return;
+    this.opts.onRevealStart?.();
+    this.#prepareHero('instant');
+    await this.#play(E.gate, [{ opacity: 1 }, { opacity: 0 }], { duration: 280, easing: 'ease-out' });
+    this.#finish(run);
+  }
+
   async #cinematic(run) {
     const E = this.el;
-    const alive = () => this.run === run;
+    const alive = () => this.run === run && this.state === 'opening';
     E.gate.classList.add('is-opening');
 
     // 1 — textos se recolhem; selo é pressionado
@@ -249,6 +288,8 @@ export class EnvelopeController {
   #finish(run) {
     if (run !== this.run || this.state === 'open') return;
     this.state = 'open';
+    clearTimeout(this.watchdog);
+    this.run++; // invalida etapas que ainda aguardam resolução
     const E = this.el;
     const hero = this.opts.hero;
     if (hero.classList.contains('is-awaiting')) this.#prepareHero('florals');
@@ -263,7 +304,7 @@ export class EnvelopeController {
     this.#cancelAll();
 
     const title = qs('#hero-title');
-    title?.focus({ preventScroll: true });
+    try { title?.focus({ preventScroll: true }); } catch { /* foco opcional */ }
     this.opts.onRevealed?.();
   }
 

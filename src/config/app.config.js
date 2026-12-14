@@ -10,7 +10,7 @@ import { backendConfig } from './backend.config.js';
 import { deepFreeze } from '../utils/object.js';
 
 export const appConfig = deepFreeze({
-  version: '8.7.0',
+  version: '8.15.0',
   publicForms: 'native',
   googleEndpoint: '/api/casamento',
 

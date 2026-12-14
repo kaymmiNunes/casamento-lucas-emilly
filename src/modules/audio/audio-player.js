@@ -161,7 +161,7 @@ export class AudioPlayer {
   /** Chamado no clique do envelope (gesto do usuário). */
   startFromGesture() {
     if (!this.music.startAfterEnvelope || !this.src || !this.audio.paused) return;
-    this.play();
+    this.play().catch(() => this.#status('Toque em Reproduzir para ouvir a música.'));
   }
 
   async play() {

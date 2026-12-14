@@ -162,3 +162,24 @@
   .petal-field { display: none !important; }
   [data-parallax] { translate: none !important; }
 }
+
+/* A abertura leve evita filtros compostos, pulsação e transformações 3D. */
+.motion .gate.is-light .envelope,
+.motion .gate.is-light .envelope-float,
+.motion .gate.is-light .wax-seal,
+.motion .gate.is-light .wax-seal__halo,
+.motion .gate.is-light .ribbon::after,
+.motion .gate.is-light .gate__floral > svg,
+.motion .gate.is-light .gate__eyebrow,
+.motion .gate.is-light .gate__title,
+.motion .gate.is-light .gate__hint,
+.motion .gate.is-light .envelope-shadow { animation: none; }
+.gate.is-light .wax-seal, .gate.is-light .envelope__flap,
+.gate.is-light .pocket, .gate.is-light .gate__floral svg { filter: none; }
+.gate.is-light .wax-seal { box-shadow: 0 3px 7px #5a12342e; touch-action: manipulation; }
+.gate.is-light .envelope-stage, .gate.is-light .envelope { perspective: none; }
+.gate.is-light.is-opening .petal-field { display: none; }
+@media (max-width: 900px), (pointer: coarse) {
+  .petal { will-change: translate; animation: petal-fall var(--fall) linear var(--delay) infinite; }
+  .motion .hero.is-card-entering .hero__card > * { animation-duration: .5s; animation-delay: 0s; }
+}
