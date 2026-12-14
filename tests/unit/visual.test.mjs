@@ -21,3 +21,12 @@ test('rodapé compacto sem data e com autoria',()=>{
  assert.match(footer,/Kaymmi Nunes/);
  assert.doesNotMatch(footer,/01 · 05 · 2027|footer__date/);
 });
+test('cartões dos eventos usam o mesmo componente e navegação externa',()=>{
+ const content=read('src/modules/content/content.js');
+ const events=content.slice(content.indexOf('export function renderEvents'),content.indexOf('export function splitWords'));
+ assert.match(events,/card\(config\.ceremony, 'i-church'\), card\(config\.reception, 'i-cheers'\)/);
+ assert.match(events,/href: ev\.mapsLink \|\| mapsUrl\(ev\.mapsQuery\)/);
+ assert.match(events,/Como chegar/);
+ assert.doesNotMatch(events,/iframe|Traçar rota|Ver mapa aqui/);
+ assert.match(read('src/styles/components.css'),/\.event-card::after \{ border-color:/);
+});

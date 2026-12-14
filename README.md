@@ -7,7 +7,7 @@ Desenvolvido por **Kaymmi Nunes**.
 ## Funcionalidades
 
 - Convite responsivo, monograma, elementos florais e animação contínua de pétalas.
-- Contagem regressiva, informações sobre cerimônia e recepção, com links para o Google Maps.
+- Contagem regressiva, informações sobre cerimônia e recepção, com cartões padronizados e links para o Google Maps.
 - Confirmação individual ou familiar, com registro de adultos e crianças.
 - Carrinho de intenções de presente, sem preços, cobranças ou reserva automática.
 - Mural de mensagens com moderação e gestão privada pelos noivos.
@@ -55,7 +55,7 @@ npm run package:static
 
 ### Homologação
 
-Antes de distribuir o link, valide confirmações individuais e familiares, ausências, duplicidades, intenções com múltiplos presentes e moderação do mural. Verifique que os dados pessoais não são retornados pela API pública. Configure proteção contra abuso e limitação de requisições; confirme a política de acompanhantes, o prazo de retenção dos dados e o endereço da recepção. Exclua os registros de homologação. A implantação real depende das credenciais e da configuração dos serviços externos.
+Antes de distribuir o link, valide confirmações individuais e familiares, ausências, duplicidades, intenções com múltiplos presentes e moderação do mural. Verifique que os dados pessoais não são retornados pela API pública. Configure proteção contra abuso e limitação de requisições; confirme a política de acompanhantes, o prazo de retenção dos dados e a localização exata da recepção no mapa. Exclua os registros de homologação. A implantação real depende das credenciais e da configuração dos serviços externos.
 
 ## Personalização e direitos
 

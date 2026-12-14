@@ -8,7 +8,6 @@ import { getPath } from '../../utils/object.js';
 import { monogram } from '../../components/monogram.js';
 
 const mapsUrl = (query) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
-const mapsEmbedUrl = (query) => `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
 
 /** Preenche todos os [data-bind="caminho.no.config"]. */
 export function bindText(config, root = document) {
@@ -88,45 +87,18 @@ export function renderStory(config, root) {
   root.hidden = config.story.milestones.length === 0;
 }
 
-/** Cartões da cerimônia e da recepção, com mapa carregado sob demanda. */
+/** Cartões de eventos com estrutura e ações idênticas. */
 export function renderEvents(config, root) {
   if (!root) return;
-  const card = (ev, iconId, when) => {
-    const mapSlot = h('div', { class: 'map-slot' });
-    const directLink = ev.mapsLink || null;
-    const origin = h('input', { class: 'input', type:'text', maxlength:180, placeholder:'Endereço de partida', 'aria-label':'Endereço de partida' });
-    const route = h('form',{class:'v8-route'},h('label',null,'De onde você vai sair?',origin),h('button',{class:'btn btn--sm',type:'submit'},'Traçar rota'));
-    route.addEventListener('submit', e=>{e.preventDefault();const q=new URLSearchParams({api:'1',destination:ev.mapsQuery,travelmode:'driving'});if(origin.value.trim())q.set('origin',origin.value.trim());window.open('https://www.google.com/maps/dir/?'+q,'_blank','noopener,noreferrer');});
-    const showMap = h('button', {
-      class: 'btn btn--ghost btn--sm', type: 'button', 'aria-expanded': 'false',
-      onclick: (e) => {
-        const btn = /** @type {HTMLButtonElement} */ (e.currentTarget);
-        if (mapSlot.firstChild) { mapSlot.replaceChildren(); btn.setAttribute('aria-expanded', 'false'); btn.lastChild.textContent = 'Ver mapa aqui'; return; }
-        // O iframe do Google só é carregado após a ação do convidado (privacidade e desempenho).
-        mapSlot.append(h('div', { class: 'map-embed' }, h('iframe', {
-          src: mapsEmbedUrl(ev.mapsQuery), title: `Mapa: ${ev.venue}`, loading: 'lazy',
-          referrerpolicy: 'no-referrer-when-downgrade', allowfullscreen: true,
-        })));
-        btn.setAttribute('aria-expanded', 'true');
-        btn.lastChild.textContent = 'Ocultar mapa';
-      },
-    }, icon('i-map'), h('span', null, 'Ver mapa aqui'));
-
-    return h('article', { class: 'card card--interactive event-card', 'data-reveal': 'up' },
-      icon(iconId, 'icon event-card__icon'),
-      h('span', { class: 'eyebrow event-card__when' }, `${ev.label} · ${when}`),
-      h('h3', null, ev.venue),
-      h('address', null, ev.address, h('br'), ev.city ?? '', ev.city ? null : h('span', { class: 'event-card__note' }, ev.cityNote ?? '')),
-      (directLink || ev.city) ? h('div', { class: 'event-card__actions' },
-        h('a', { class: 'btn btn--sm', href: directLink || mapsUrl(ev.mapsQuery), target: '_blank', rel: 'noopener noreferrer' },
-          icon('i-pin'), 'Como chegar', h('span', { class: 'sr-only' }, ' (abre o Google Maps em nova aba)')),
-        directLink ? null : showMap) : null,
-      directLink ? null : mapSlot, !directLink && ev.city ? route : null); 
-  };
-  root.replaceChildren(
-    card(config.ceremony, 'i-church', config.ceremony.timeLabel),
-    card(config.reception, 'i-cheers', config.reception.timeLabel),
-  );
+  const card = (ev, iconId) => h('article', { class: 'card event-card', 'data-reveal': 'up' },
+    icon(iconId, 'icon event-card__icon'),
+    h('span', { class: 'eyebrow event-card__when' }, `${ev.label} · ${ev.timeLabel}`),
+    h('h3', null, ev.venue),
+    h('address', null, h('span', null, ev.address), ev.city ? h('span', null, ev.city) : null),
+    h('div', { class: 'event-card__actions' },
+      h('a', { class: 'btn btn--sm', href: ev.mapsLink || mapsUrl(ev.mapsQuery), target: '_blank', rel: 'noopener noreferrer' },
+        icon('i-pin'), 'Como chegar', h('span', { class: 'sr-only' }, ` a ${ev.venue} (abre o Google Maps em nova aba)`))));
+  root.replaceChildren(card(config.ceremony, 'i-church'), card(config.reception, 'i-cheers'));
 }
 
 /** Separa títulos marcados com [data-reveal-words] em palavras animáveis. */
