@@ -88,12 +88,13 @@
 
 /* --- Pétalas -------------------------------------------------------------- */
 .petal-field { position: absolute; inset: 0; overflow: hidden; pointer-events: none; perspective: 700px; contain: strict; }
-/* A máscara recorta as pétalas vinho precisamente na seção de agradecimento. */
+/* A máscara recorta as pétalas vinho precisamente nas duas seções escuras. */
 .petal-field--global {
   position: fixed; inset: 0; z-index: 2;
+  --countdown-start: 100%; --countdown-end: 100%;
   --thanks-start: 100%; --thanks-end: 100%;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0 var(--thanks-start), transparent var(--thanks-start) var(--thanks-end), #000 var(--thanks-end) 100%);
-  mask-image: linear-gradient(to bottom, #000 0 var(--thanks-start), transparent var(--thanks-start) var(--thanks-end), #000 var(--thanks-end) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0 var(--countdown-start), transparent var(--countdown-start) var(--countdown-end), #000 var(--countdown-end) var(--thanks-start), transparent var(--thanks-start) var(--thanks-end), #000 var(--thanks-end) 100%);
+  mask-image: linear-gradient(to bottom, #000 0 var(--countdown-start), transparent var(--countdown-start) var(--countdown-end), #000 var(--countdown-end) var(--thanks-start), transparent var(--thanks-start) var(--thanks-end), #000 var(--thanks-end) 100%);
 }
 .petal-field--light { z-index: 1; }
 .petal-field--light .petal { filter: brightness(0) invert(1); }

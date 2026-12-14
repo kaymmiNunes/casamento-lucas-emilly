@@ -49,7 +49,7 @@ const services = localPreview ? createServices({ app: appConfig, wedding }) : nu
 
 // --- Pétalas (densidade conforme o aparelho) -------------------------------
 const base = appConfig.motion.petals[tier];
-const fieldShare = { gate: 1, global: 0.85, thanks: 0.85 };
+const fieldShare = { gate: 1, global: 0.85, countdown: 0.7, thanks: 0.85 };
 /** @type {Map<string, PetalField>} */
 const petals = new Map();
 if (!reduced) {
@@ -81,15 +81,18 @@ const envelope = new EnvelopeController({
     if (!reduced) { initReveal(); initFloralVisibility(); }
     else qsa('[data-reveal]').forEach((el) => el.removeAttribute('data-reveal'));
     const globalField = qs('[data-petals="global"]');
-    const thanks = qs('#agradecimento');
+    const darkSections = { countdown: qs('#contagem'), thanks: qs('#agradecimento') };
     initScrollLoop({ enabled: !reduced, onScroll: (y, max) => {
       nav.setProgress(y, max);
-      // Recorta a camada vinho apenas na área escura visível; o rodapé mantém a cor original.
-      if (!globalField || !thanks || reduced) return;
-      const rect = thanks.getBoundingClientRect();
+      // Recorta as pétalas vinho em cada seção escura, mesmo quando duas bordas estão visíveis.
+      if (!globalField || reduced) return;
       const clamp = (n) => Math.max(0, Math.min(globalField.clientHeight, n));
-      globalField.style.setProperty('--thanks-start', `${clamp(rect.top)}px`);
-      globalField.style.setProperty('--thanks-end', `${clamp(rect.bottom)}px`);
+      for (const [name, section] of Object.entries(darkSections)) {
+        if (!section) continue;
+        const rect = section.getBoundingClientRect();
+        globalField.style.setProperty(`--${name}-start`, `${clamp(rect.top)}px`);
+        globalField.style.setProperty(`--${name}-end`, `${clamp(rect.bottom)}px`);
+      }
     } });
   },
   onReset: () => {
