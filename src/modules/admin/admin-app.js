@@ -68,9 +68,14 @@ export function startAdmin({ root, services, wedding, app }) {
   }
 
   function renderShell() {
-    const nav = h('nav', { class: 'admin-nav', 'aria-label': 'Seções do painel' },
-      h('ul', { role: 'list' }, ROUTES.map((r) => h('li', null,
-        h('a', { href: `#/${r.path}`, 'data-route': r.path }, icon(r.icon), h('span', null, r.label))))));
+    const navList = h('ul', { role: 'list', id: 'admin-nav-list' }, ROUTES.map((r) => h('li', null,
+      h('a', { href: `#/${r.path}`, 'data-route': r.path }, icon(r.icon), h('span', null, r.label)))));
+    const navToggle = h('button', { class: 'admin-nav__toggle', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'admin-nav-list' }, icon('i-menu'), h('span', { 'data-admin-nav-label': '' }, current().label), h('span', { class: 'admin-nav__hint' }, 'Menu'));
+    const setNav = (open) => navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.addEventListener('click', () => setNav(navToggle.getAttribute('aria-expanded') !== 'true'));
+    navList.addEventListener('click', (e) => { if (e.target instanceof Element && e.target.closest('a')) { setNav(false); if (window.matchMedia('(max-width: 63.99em)').matches) navToggle.focus({ preventScroll: true }); } });
+    const nav = h('nav', { class: 'admin-nav', 'aria-label': 'Seções do painel' }, navToggle, navList);
+    nav.addEventListener('keydown', (e) => { if (e.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') { setNav(false); navToggle.focus(); } });
     const signOut = async () => { try { await services.auth.signOut(); } finally { main = null; renderToken++; location.hash = ''; renderLogin(); } };
     main = h('main', { class: 'admin-main', id: 'admin-main', tabindex: '-1' });
 
@@ -79,8 +84,8 @@ export function startAdmin({ root, services, wedding, app }) {
         h('a', { class: 'admin-brand', href: '#/' }, h('span', { class: 'monogram', 'aria-hidden': 'true' }), h('span', null, h('strong', null, 'Área dos noivos'), h('small', null, '01 · 05 · 2027'))),
         services.mode === 'local' ? h('span', { class: 'badge badge--warn admin-demo' }, 'Acesso local') : null,
         h('div', { class: 'admin-top__actions' },
-          h('a', { class: 'btn btn--ghost btn--sm', href: `${assetBase()}index.html`, target: '_blank', rel: 'noopener' }, icon('i-external'), h('span', { class: 'hide-sm' }, 'Ver convite')),
-          h('button', { class: 'btn btn--ghost btn--sm', type: 'button', onclick: signOut }, icon('i-logout'), h('span', { class: 'hide-sm' }, 'Sair')))),
+          h('a', { class: 'btn btn--ghost btn--sm', 'aria-label': 'Ver convite', href: `${assetBase()}index.html`, target: '_blank', rel: 'noopener' }, icon('i-external'), h('span', { class: 'hide-sm' }, 'Ver convite')),
+          h('button', { class: 'btn btn--ghost btn--sm', 'aria-label': 'Sair', type: 'button', onclick: signOut }, icon('i-logout'), h('span', { class: 'hide-sm' }, 'Sair')))),
       nav,
       main);
     mono.render(qs('.admin-brand .monogram', root));
@@ -95,6 +100,8 @@ export function startAdmin({ root, services, wedding, app }) {
     const route = current();
     const token = ++renderToken;
     document.title = `${route.label} · Área dos noivos`;
+    const navLabel = qs('[data-admin-nav-label]', root);
+    if (navLabel) navLabel.textContent = route.label;
     root.querySelectorAll('[data-route]').forEach((a) => {
       if (a.getAttribute('data-route') === route.path) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });

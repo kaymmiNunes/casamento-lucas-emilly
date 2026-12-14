@@ -57,9 +57,9 @@ export const wedding = deepFreeze({
     timeLabel: 'Após a cerimônia',
     venue: 'Privê',
     address: 'Rua Juscelino Kubitschek, 143',
-    city: 'Campina Grande – PB',
+    city: 'Esperança – PB',
     cityNote: null,
-    mapsQuery: 'Privê, Rua Juscelino Kubitschek, 143, Campina Grande, PB',
+    mapsQuery: 'Privê, Rua Juscelino Kubitschek, 143, Esperança, PB',
     mapsLink: 'https://maps.app.goo.gl/tJYtM8SdmN6jZVR76',
   },
 

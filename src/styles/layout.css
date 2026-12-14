@@ -140,21 +140,26 @@ body.is-gated { overflow: hidden; }
   background: linear-gradient(90deg, var(--c-fuchsia), var(--c-gold-light) 60%, var(--c-royal));
 }
 
-/* Menu móvel: folha de papel que desce */
+/* Menu móvel: painel compacto, sem rolagem interna. */
 .nav__sheet {
-  position: fixed; inset: 0; z-index: calc(var(--z-nav) + 1);
-  display: grid; align-content: start;
-  padding: calc(var(--safe-top) + 4.6rem) var(--gutter) calc(var(--safe-bottom) + 2rem);
+  position: absolute; top: 100%; right: var(--gutter); left: var(--gutter);
+  z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .3rem; padding: .65rem; max-width: 32rem; margin-left: auto;
   background: var(--paper-grain), var(--c-ivory);
-  overflow-y: auto;
+  border: 1px solid var(--c-line); border-radius: 0 0 .6rem .6rem;
+  box-shadow: 0 12px 25px rgb(85 32 55 / .16);
 }
 .nav__sheet a {
-  display: block; padding: .9rem 0; border-bottom: 1px solid var(--c-line);
-  font-family: var(--font-display); font-size: 1.7rem; color: var(--c-fuchsia-deep); text-decoration: none;
+  display: flex; align-items: center; justify-content: center; min-height: 44px;
+  padding: .4rem .35rem; border: 1px solid var(--c-line); border-radius: .3rem;
+  font-family: var(--font-display); font-size: 1.15rem; line-height: 1.15;
+  color: var(--c-fuchsia-deep); text-align: center; text-decoration: none; overflow-wrap: anywhere;
 }
-.nav__sheet a[aria-current] { font-style: italic; }
-.nav__sheet .btn { margin-top: var(--sp-6); width: 100%; }
-.nav__sheet-close { position: absolute; top: calc(var(--safe-top) + .6rem); right: var(--gutter); }
+.nav__sheet a[aria-current] { background: var(--c-blush); font-weight: 600; }
+.nav__sheet .btn { grid-column: 1 / -1; width: 100%; margin: 0; color: white; background: var(--c-fuchsia-deep); font-family: var(--font-body); font-size: .75rem; }
+@media (max-width: 22.5em) { .nav__inner { gap: .4rem; } .nav__brand-text { font-size: 1.15rem; } .nav__toggle { letter-spacing: .08em; } }
+@media (orientation: landscape) and (max-height: 32em) { .nav__sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 64em) { .nav__sheet { display: none; } }
 
 /* --- Rodapé ---------------------------------------------------------------- */
 .footer {

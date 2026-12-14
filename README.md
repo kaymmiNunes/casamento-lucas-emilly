@@ -6,11 +6,11 @@ Desenvolvido por **Kaymmi Nunes**.
 
 ## Funcionalidades
 
-- Convite responsivo, monograma, elementos florais e animação contínua de pétalas.
+- Convite responsivo com menu compacto em dispositivos móveis, monograma, elementos florais e animação contínua de pétalas.
 - Contagem regressiva, informações sobre cerimônia e recepção, com cartões padronizados e links para o Google Maps.
 - Confirmação individual ou familiar, com registro de adultos e crianças.
 - Carrinho de intenções de presente, sem preços, cobranças ou reserva automática.
-- Mural de mensagens com moderação e gestão privada pelos noivos.
+- Mural de mensagens com moderação e gestão privada pelos noivos. Interface administrativa adaptada a celulares, com menu compacto, indicadores e registros em cartões no modo local.
 
 ## Tecnologias
 

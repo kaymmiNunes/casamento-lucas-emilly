@@ -1,6 +1,6 @@
 /**
  * Navegação: link ativo por seção (IntersectionObserver), barra de progresso,
- * menu móvel acessível (foco gerenciado, Esc fecha, rolagem bloqueada).
+ * menu móvel compacto e acessível (Esc fecha, sem bloquear a página).
  * @module modules/navigation
  */
 import { qs, qsa } from '../../utils/dom.js';
@@ -10,30 +10,30 @@ export function initNavigation({ nav }) {
   if (!nav) return { setProgress: () => {} };
   const toggle = qs('[data-nav-toggle]', nav);
   const sheet = qs('[data-nav-sheet]', nav);
-  const close = qs('[data-nav-close]', nav);
   const links = qsa('a[href^="#"]', nav);
   const progress = qs('.nav__progress', nav);
 
-  const setSheet = (open) => {
+  // Divulgação compacta, sem bloquear a rolagem da página.
+  const setSheet = (open, restoreFocus = false) => {
+    if (!sheet || !toggle) return;
     sheet.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
-    document.documentElement.style.overflow = open ? 'hidden' : '';
-    if (open) qs('a', sheet)?.focus();
-    else toggle.focus({ preventScroll: true });
+    if (restoreFocus) toggle.focus({ preventScroll: true });
   };
   toggle?.addEventListener('click', () => setSheet(sheet.hidden));
-  close?.addEventListener('click', () => setSheet(false));
-  sheet?.addEventListener('click', (e) => { if (/** @type {HTMLElement} */ (e.target).closest('a')) { sheet.hidden = true; toggle.setAttribute('aria-expanded', 'false'); document.documentElement.style.overflow = ''; } });
-  sheet?.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') setSheet(false);
-    if (e.key === 'Tab') { // mantém o foco dentro do menu aberto
-      const items = qsa('a, button', sheet);
-      const first = items[0]; const last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
+  sheet?.addEventListener('click', (e) => {
+    if (/** @type {HTMLElement} */ (e.target).closest('a')) setSheet(false, true);
   });
-  window.matchMedia('(min-width: 64em)').addEventListener('change', (m) => { if (m.matches && !sheet.hidden) setSheet(false); });
+  nav.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sheet && !sheet.hidden) setSheet(false, true);
+  });
+  document.addEventListener('click', (e) => {
+    if (sheet && !sheet.hidden && e.target instanceof Node && !nav.contains(e.target)) setSheet(false);
+  });
+  nav.addEventListener('focusout', (e) => {
+    if (sheet && !sheet.hidden && e.relatedTarget instanceof Node && !nav.contains(e.relatedTarget)) setSheet(false);
+  });
+  window.matchMedia('(min-width: 64em)').addEventListener('change', (m) => { if (m.matches) setSheet(false); });
 
   // Link ativo: a seção que cruza a faixa superior da tela
   const targets = [...new Set(links.map((a) => a.getAttribute('href')))]
