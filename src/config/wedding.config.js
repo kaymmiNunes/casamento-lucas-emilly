@@ -89,6 +89,7 @@ export const wedding = deepFreeze({
     title: "Can't Help Falling in Love",
     artist: 'Elvis Presley',
     src: 'assets/audio/cant-help-falling-in-love.mp3',
+    quietSrc: 'assets/audio/cant-help-falling-in-love-15pct.mp3',
     type: 'audio/mpeg',
     referenceUrl: 'https://www.youtube.com/watch?v=vGJTaP6anOU',
     startAfterEnvelope: true,

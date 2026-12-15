@@ -22,3 +22,10 @@
 
 /data/*
   Cache-Control: no-cache
+
+/src/*
+  Cache-Control: no-cache
+
+/assets/audio/*
+  ! Cache-Control
+  Cache-Control: no-cache

@@ -3,8 +3,8 @@
  *
  * - Respeita as políticas de reprodução automática: só toca após um gesto do
  *   convidado (abrir o envelope ou apertar "Reproduzir").
- * - Usa Web Audio (GainNode) para fades — funciona inclusive no iOS, onde
- *   `audio.volume` é somente leitura. Sem Web Audio, recorre ao volume do elemento.
+ * - Usa reprodução nativa, sem AudioContext: o áudio não depende de um segundo desbloqueio.
+ * - Quando o aparelho não permite ajuste de volume por script, usa a versão atenuada.
  * - Pausa ao trocar de aba e retoma ao voltar.
  * - A gravação fornecida está em assets/audio; confirme a autorização antes de publicar.
  *
@@ -12,7 +12,23 @@
  */
 import { qs, setText, assetBase } from '../../utils/dom.js';
 
-const PREF_KEY = 'casamento:music-volume-v829';
+const PREF_KEY = 'casamento:music-volume-v831';
+
+function mediaUrl(path) {
+  if (!path) return null;
+  const url = new URL(assetBase() + path, document.baseURI || location.href);
+  if (url.protocol === 'http:' || url.protocol === 'https:') url.searchParams.set('v', '831');
+  return url.href;
+}
+
+function mediaError(error, nativeError) {
+  if (error?.name === 'NotAllowedError') return 'O navegador bloqueou a reprodução. Toque em Reproduzir novamente.';
+  if (nativeError?.code === 2 || error?.name === 'NetworkError') return 'Falha de rede ao carregar a música. Verifique a conexão e tente novamente.';
+  if (nativeError?.code === 3) return 'Não foi possível decodificar o áudio. Tente outro navegador.';
+  if (nativeError?.code === 4 || error?.name === 'NotSupportedError') return 'Arquivo de áudio indisponível ou formato não reconhecido. Verifique a publicação.';
+  if (error?.name === 'AbortError') return 'Reprodução interrompida. Toque para tentar novamente.';
+  return 'Não foi possível reproduzir a música. Tente novamente.';
+}
 
 export class AudioPlayer {
   /**
@@ -25,18 +41,20 @@ export class AudioPlayer {
     this.audio = new Audio();
     this.audio.loop = true;
     this.audio.preload = 'auto';
-    this.src = music.src ? assetBase() + music.src : null;
+    this.target = this.#loadVolume();
+    // iOS pode ignorar a propriedade volume. Nesse caso, a gravação alternativa
+    // já contém a atenuação de 15%, e o volume do aparelho continua ajustável.
+    try { this.audio.volume = 0.15; } catch { /* controle reservado ao sistema */ }
+    this.supportsVolume = Math.abs(this.audio.volume - 0.15) < 0.001;
+    this.src = mediaUrl(!this.supportsVolume && music.quietSrc ? music.quietSrc : music.src);
     if (this.src) this.audio.src = this.src;
     this.objectUrl = null;
-    this.ctx = null;
-    this.gain = null;
-    this.target = this.#loadVolume();
     this.resumeOnVisible = false;
     this.fadeRaf = 0;
-    this.fadeTimer = 0;
     this.fadeResolve = null;
     this.operation = 0;
     this.wantsPlaying = false;
+    this.failure = null;
   }
 
   init() {
@@ -53,7 +71,11 @@ export class AudioPlayer {
     if (ref && this.music.referenceUrl) ref.href = this.music.referenceUrl; else ref?.parentElement?.remove();
     if (!this.allowLocalPreview) local?.remove();
     if (!this.src && !this.allowLocalPreview) play.closest('.music__controls')?.setAttribute('hidden', '');
-    volume.value = String(Math.round(this.target * 100));
+    volume.value = String(Math.round((this.supportsVolume ? this.target : (this.music.volume ?? 0.15)) * 100));
+    if (!this.supportsVolume) {
+      volume.disabled = true;
+      volume.title = 'Ajuste o volume pelos botões do aparelho.';
+    }
 
     toggle.addEventListener('click', () => this.#setPanel(panel.hidden));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { this.#setPanel(false); toggle.focus(); } });
@@ -77,9 +99,10 @@ export class AudioPlayer {
       this.play();
     });
 
-    this.audio.addEventListener('play', () => this.#sync());
+    this.audio.addEventListener('playing', () => this.#sync());
+    this.audio.addEventListener('waiting', () => { if (this.wantsPlaying) this.#status('Carregando música…'); });
     this.audio.addEventListener('pause', () => this.#sync());
-    this.audio.addEventListener('error', () => { ++this.operation; this.wantsPlaying = false; this.#cancelFade(); this.#sync(); this.#status('Não foi possível carregar o áudio.'); });
+    this.audio.addEventListener('error', () => { ++this.operation; this.wantsPlaying = false; this.#cancelFade(); this.failure = mediaError(null, this.audio.error); this.#sync(); });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && this.wantsPlaying) { this.pause({ fade: false }); this.resumeOnVisible = true; }
       else if (document.hidden && !this.audio.paused) { this.pause({ fade: false }); }
@@ -116,67 +139,34 @@ export class AudioPlayer {
     this.ui.play.querySelector('use')?.setAttribute('href', `${assetBase()}assets/icons/icons.svg#${playing ? 'i-pause' : 'i-play'}`);
     setText(this.ui.toggleLabel, playing ? 'Música tocando — abrir controles' : 'Controles da música');
     if (!this.src) this.#status('');
-    else this.#status(playing ? 'Reproduzindo.' : 'Pausada.');
-  }
-
-  /** Cria o grafo Web Audio (precisa acontecer dentro de um gesto do usuário). */
-  #ensureGraph() {
-    if (location.protocol === 'file:' || this.ctx || !('AudioContext' in window || 'webkitAudioContext' in window)) return;
-    try {
-      const Ctx = window.AudioContext ?? /** @type {any} */ (window).webkitAudioContext;
-      this.ctx = new Ctx();
-      const source = this.ctx.createMediaElementSource(this.audio);
-      this.gain = this.ctx.createGain();
-      this.gain.gain.value = 0;
-      source.connect(this.gain).connect(this.ctx.destination);
-    } catch {
-      this.ctx = null;
-      this.gain = null;
-    }
+    else if (this.failure) this.#status(this.failure);
+    else this.#status(playing ? (this.audio.paused ? 'Carregando música…' : (this.supportsVolume ? 'Reproduzindo.' : 'Reproduzindo. Ajuste o volume no aparelho.')) : 'Pausada.');
   }
 
   #applyVolume(v) {
     this.#cancelFade();
-    if (this.gain && this.ctx) {
-      const t = this.ctx.currentTime;
-      this.gain.gain.setTargetAtTime(v, t, 0.05);
-    } else this.audio.volume = v;
+    if (this.supportsVolume) this.audio.volume = v;
   }
 
-  /** Cancela uma transição sem deixar a promessa anterior pendente. */
   #cancelFade() {
     cancelAnimationFrame(this.fadeRaf);
-    clearTimeout(this.fadeTimer);
-    if (this.gain && this.ctx) {
-      const g = this.gain.gain;
-      const t = this.ctx.currentTime;
-      if (typeof g.cancelAndHoldAtTime === 'function') g.cancelAndHoldAtTime(t);
-      else { const v = g.value; g.cancelScheduledValues(t); g.setValueAtTime(v, t); }
-    }
     const resolve = this.fadeResolve;
     this.fadeResolve = null;
     resolve?.();
   }
 
-  /** Rampa de volume suave. */
   #fade(to, ms) {
     this.#cancelFade();
+    if (!this.supportsVolume) return Promise.resolve();
+    const from = this.audio.volume;
+    const start = performance.now();
     return new Promise((resolve) => {
       this.fadeResolve = resolve;
-      const done = () => { this.fadeResolve = null; resolve(); };
-      if (this.gain && this.ctx) {
-        const g = this.gain.gain;
-        const t = this.ctx.currentTime;
-        g.linearRampToValueAtTime(to, t + ms / 1000);
-        this.fadeTimer = window.setTimeout(done, ms);
-        return;
-      }
-      const from = this.audio.volume;
-      const start = performance.now();
       const step = (now) => {
         const k = Math.max(0, Math.min(1, (now - start) / Math.max(1, ms)));
         this.audio.volume = from + (to - from) * (k * k * (3 - 2 * k));
-        if (k < 1) this.fadeRaf = requestAnimationFrame(step); else done();
+        if (k < 1) this.fadeRaf = requestAnimationFrame(step);
+        else { this.fadeResolve = null; resolve(); }
       };
       this.fadeRaf = requestAnimationFrame(step);
     });
@@ -185,32 +175,35 @@ export class AudioPlayer {
   /** Chamado no clique do envelope (gesto do usuário). */
   startFromGesture() {
     if (!this.music.startAfterEnvelope || !this.src || this.wantsPlaying) return;
-    this.play().catch(() => this.#status('Toque em Reproduzir para ouvir a música.'));
+    this.play();
   }
 
   async play() {
     if (!this.src) { this.#sync(); return; }
     const op = ++this.operation;
     this.wantsPlaying = true;
+    this.failure = null;
     this.resumeOnVisible = false;
     this.#cancelFade();
-    if (this.audio.src !== new URL(this.src, location.href).href) this.audio.src = this.src;
-    this.#ensureGraph();
-    this.#applyVolume(0);
-    this.#sync();
     try {
-      // Inicia ambos os pedidos no mesmo gesto, inclusive em dispositivos móveis.
-      const resume = this.ctx?.resume();
-      const playback = this.audio.play();
-      await Promise.all([resume, playback]);
+      if (this.audio.src !== new URL(this.src, location.href).href) this.audio.src = this.src;
+      // Recarrega somente após falha real; a pausa normal preserva currentTime.
+      if (this.audio.error) this.audio.load();
+      const startVolume = Math.min(this.target, 0.02);
+      this.#applyVolume(startVolume);
+      this.#sync();
+      // Chamada imediata no gesto, sem aguardar AudioContext, fetch ou animação.
+      await this.audio.play();
       if (op !== this.operation) return;
+      this.#sync();
       await this.#fade(this.target, this.music.fadeInMs ?? 650);
-    } catch {
+    } catch (error) {
       if (op !== this.operation) return;
       this.wantsPlaying = false;
+      this.failure = mediaError(error, this.audio.error);
       this.audio.pause();
       this.#sync();
-      this.#status('Toque em Reproduzir para ouvir a música.');
+      console.warn('[Trilha sonora]', error?.name, this.audio.error?.code, this.audio.currentSrc || this.src);
     }
   }
 

@@ -18,3 +18,13 @@ test('git permite o MP3 oficial mas continua ignorando outras gravações', () =
   assert.match(rules, /^assets\/audio\/\*\.mp3$/m);
   assert.ok(rules.indexOf('!'+wedding.music.src) > rules.indexOf('assets/audio/*.mp3'));
 });
+
+test('faixa atenuada integral presente e permitida no Git', () => {
+  const file = new URL('../../' + wedding.music.quietSrc, import.meta.url);
+  assert.ok(existsSync(file));
+  assert.ok(statSync(file).size > 2000000);
+  const rules = readFileSync(new URL('../../.gitignore', import.meta.url), 'utf8');
+  assert.ok(rules.includes('!' + wedding.music.quietSrc));
+  const player = readFileSync(new URL('../../src/modules/audio/audio-player.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(player, /createMediaElementSource|new AudioContext|\.ctx\?\.resume/);
+});

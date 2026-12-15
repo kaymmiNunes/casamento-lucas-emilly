@@ -5,10 +5,10 @@ import { wedding } from '../src/config/wedding.config.js';
 const root=join(dirname(fileURLToPath(import.meta.url)),'..');
 const out=join(root,'publicacao');
 // Não publique uma versão silenciosa por ausência da trilha configurada.
-if (wedding.music.src) {
-  const audio = await stat(join(root, wedding.music.src)).catch(() => null);
+for (const src of [wedding.music.src, wedding.music.quietSrc].filter(Boolean)) {
+  const audio = await stat(join(root, src)).catch(() => null);
   if (!audio?.isFile() || audio.size === 0) {
-    throw new Error(`Trilha sonora ausente: ${wedding.music.src}. Inclua uma gravação autorizada no Git antes de publicar (git add ${wedding.music.src}).`);
+    throw new Error(`Trilha sonora ausente: ${src}. Inclua uma gravação autorizada no Git antes de publicar (git add ${src}).`);
   }
 }
 await rm(out,{recursive:true,force:true});await mkdir(out,{recursive:true});

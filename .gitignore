@@ -12,6 +12,7 @@ assets/images/originals/
 # Áudio: só versione se houver autorização de uso
 assets/audio/*.mp3
 !assets/audio/cant-help-falling-in-love.mp3
+!assets/audio/cant-help-falling-in-love-15pct.mp3
 assets/audio/*.m4a
 assets/audio/*.ogg
 
