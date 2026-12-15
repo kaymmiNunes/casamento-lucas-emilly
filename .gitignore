@@ -10,8 +10,6 @@ Thumbs.db
 # Originais das fotos (podem conter EXIF/GPS) — publique só as versões otimizadas
 assets/images/originals/
 # Áudio: só versione se houver autorização de uso
-assets/audio/*.mp3
-assets/audio/*.m4a
 assets/audio/*.ogg
 
 publicacao/
