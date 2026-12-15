@@ -13,6 +13,10 @@ Desenvolvido por **Kaymmi Nunes**.
 - Carrinho de intenções de presente, sem preços, cobranças ou reserva automática.
 - Mural de mensagens com moderação e gestão privada pelos noivos. Painel administrativo responsivo com login Google, indicadores, cadastro de convidados, confirmações, intenções, moderação e exportação Excel.
 
+## Prévia de compartilhamento
+
+A imagem `assets/images/og-preview.jpg` (1200 × 630 px) é referenciada pelas meta tags Open Graph e Twitter Card de `index.html`, com URLs absolutas do domínio de produção. Se o domínio mudar, atualize `og:url`, `og:image`, `og:image:secure_url` e `twitter:image`. A imagem é incluída automaticamente em `publicacao/` pelo comando `npm run package:static`. Plataformas de compartilhamento podem manter a prévia anterior em cache.
+
 ## Tecnologias
 
 HTML5, CSS3, JavaScript (ES Modules), Google Apps Script, Google Sheets e Cloudflare Pages Functions. Node.js 18+ para desenvolvimento e testes.

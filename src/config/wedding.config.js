@@ -18,7 +18,7 @@ import { deepFreeze } from '../utils/object.js';
 
 export const wedding = deepFreeze({
   meta: {
-    title: 'Lucas & Emilly · 01.05.2027',
+    title: 'Emilly & Lucas · 01.05.2027',
     description: 'Convite digital do casamento de Lucas Diniz e Emilly Fernandes — 01 de maio de 2027, em Esperança, Paraíba.',
     themeColor: '#86264e',
   },
