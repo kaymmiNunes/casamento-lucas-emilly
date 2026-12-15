@@ -10,8 +10,8 @@ Desenvolvido por **Kaymmi Nunes**.
 - Convite responsivo com menu compacto em dispositivos móveis, monograma, elementos florais e animação contínua de pétalas, com rotação 2D e balanço discreto em dispositivos móveis.
 - Indicador de rolagem com setas suaves e instruções específicas para toque e mouse, sem atalhos na capa.
 - Contagem regressiva, informações sobre cerimônia e recepção, com cartões padronizados e links para o Google Maps.
+- Carrinho de intenções de presente, sem preços, cobranças ou reserva automática, exibido antes da confirmação de presença.
 - Confirmação individual ou familiar, com registro de acompanhantes adultos. Os campos de crianças permanecem na planilha e na administração para preservar registros anteriores e a compatibilidade da integração.
-- Carrinho de intenções de presente, sem preços, cobranças ou reserva automática.
 - Mural de mensagens com moderação e gestão privada pelos noivos. Painel administrativo responsivo com login Google, indicadores, cadastro de convidados, confirmações, intenções, moderação e exportação Excel.
 
 ## Prévia de compartilhamento

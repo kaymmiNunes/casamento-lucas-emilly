@@ -51,3 +51,14 @@ test("Pétalas mobile preservam queda e rotação 2D sem reativar a rotação 3D
   assert.match(css,/\.gate\.is-light\.is-opening \.petal-field \{ display: none; \}/);
   assert.match(css,/prefers-reduced-motion: reduce/);
 });
+
+
+test("Lista de presentes antes da confirmação de presença no fluxo do convite",()=>{
+  const html=read('index.html');
+  const sections=[...html.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(m=>m[1]);
+  const i=sections.indexOf('presentes');
+  assert.ok(i>=0);
+  assert.deepEqual(sections.slice(i-1,i+3),['cerimonia','presentes','confirmacao','mensagens']);
+  assert.match(html,/id="presentes"[\s\S]*?data-gifts-root/);
+  assert.match(html,/id="confirmacao"[\s\S]*?data-rsvp-root/);
+});
