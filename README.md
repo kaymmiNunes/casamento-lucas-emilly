@@ -99,3 +99,7 @@ A gravação musical fornecida pelo cliente está ignorada pelo Git por padrão.
 Todos os presentes representam contribuições em dinheiro, sem entrega física e sem pagamento pelo site. Os valores em BRL são sugestões editáveis no catálogo `data/google-forms.json` e devem ser iguais aos de `CATALOGO` no `google-apps-script/Code.gs`. O servidor calcula o valor a partir dos IDs e quantidades, e grava o resumo com os valores e o total na coluna Presentes da aba Intenções, sem mudar os cabeçalhos. Os IDs S01–S30 são novos; registros anteriores permanecem intactos.
 
 **Implantação:** antes de publicar o novo catálogo, atualize o `Code.gs` do projeto existente e publique uma nova versão na implantação utilizada por `GOOGLE_SCRIPT_URL` (mantendo URL, planilha e segredo). Não é necessário executar a função de criação da planilha. Homologue um registro com mais de uma cota e confira o total no painel. Durante a troca, o catálogo antigo deixa de aceitar novas intenções após a atualização do script; faça a publicação do site em seguida.
+
+### Trilha sonora integral (8.28)
+
+O player utiliza `assets/audio/cant-help-falling-in-love.mp3` (3 min 02 s), volume inicial de 15% e repetição da faixa inteira. O antigo WAV de trecho não é utilizado. O empacotamento falha se a trilha configurada estiver ausente ou vazia, evitando publicar um convite silencioso. O MP3 permanece ignorado por padrão: após confirmar a autorização de uso, execute `git add -f assets/audio/cant-help-falling-in-love.mp3` antes do commit.

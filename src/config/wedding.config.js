@@ -92,7 +92,7 @@ export const wedding = deepFreeze({
     type: 'audio/mpeg',
     referenceUrl: 'https://www.youtube.com/watch?v=vGJTaP6anOU',
     startAfterEnvelope: true,
-    volume: 0.30,
+    volume: 0.15,
     fadeInMs: 650,
     fadeOutMs: 900,
   },

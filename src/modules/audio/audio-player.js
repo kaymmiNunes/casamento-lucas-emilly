@@ -12,7 +12,7 @@
  */
 import { qs, setText, assetBase } from '../../utils/dom.js';
 
-const PREF_KEY = 'casamento:music-volume-v82';
+const PREF_KEY = 'casamento:music-volume-v829';
 
 export class AudioPlayer {
   /**
@@ -91,7 +91,7 @@ export class AudioPlayer {
       const v = Number.parseFloat(localStorage.getItem(PREF_KEY) ?? '');
       if (Number.isFinite(v) && v >= 0 && v <= 1) return v;
     } catch { /* sem armazenamento */ }
-    return this.music.volume ?? 0.3;
+    return this.music.volume ?? 0.15;
   }
 
   #setPanel(open) {
