@@ -28,7 +28,7 @@ export function renderMonograms(config, root = document) {
   });
 }
 
-/** "Lucas & Emilly" (ou null se os nomes ainda não foram informados). */
+/** "Emilly & Lucas" (ou null se os nomes ainda não foram informados). */
 export function coupleNames(couple) {
   const [a, b] = couple.partners.map((p) => p.name);
   return a && b ? `${a} & ${b}` : null;

@@ -19,22 +19,22 @@ import { deepFreeze } from '../utils/object.js';
 export const wedding = deepFreeze({
   meta: {
     title: 'Emilly & Lucas · 01.05.2027',
-    description: 'Convite digital do casamento de Lucas Diniz e Emilly Fernandes — 01 de maio de 2027, em Esperança, Paraíba.',
+    description: 'Convite digital do casamento de Emilly Fernandes e Lucas Diniz — 01 de maio de 2027, em Esperança, Paraíba.',
     themeColor: '#86264e',
   },
 
   couple: {
     /** OFICIAL — nomes fornecidos pelo cliente (13/12/2026). `name` = como aparece em destaque. */
     partners: [
-      { name: 'Lucas', fullName: 'Lucas Diniz' },
       { name: 'Emilly', fullName: 'Emilly Fernandes' },
+      { name: 'Lucas', fullName: 'Lucas Diniz' },
     ],
     /**
      * Iniciais na ordem do monograma fornecido pelo cliente: E & L.
      * A arte original é mantida em assets/images/monogram-original.webp.
      */
     monogramInitials: ['E', 'L'],
-    signature: 'Lucas & Emilly',
+    signature: 'Emilly & Lucas',
     /** Apresentação curta do casal (opcional). */
     intro: 'É uma alegria celebrar este momento com as pessoas que amamos.',
   },

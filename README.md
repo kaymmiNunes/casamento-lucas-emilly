@@ -1,4 +1,4 @@
-# Lucas & Emilly | Convite digital
+# Emilly & Lucas | Convite digital
 
 Convite digital de casamento com identidade visual personalizada, abertura animada do envelope, trilha sonora, confirmação de presença, lista de presentes e mural de mensagens.
 

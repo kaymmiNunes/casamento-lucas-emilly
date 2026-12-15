@@ -21,7 +21,7 @@ export async function renderGoogleAdmin(root,_hasNativePanel=false){
   const sheetLink=()=>sheet?link('Abrir planilha privada',sheet):null;
   const main=h('main',{class:'ga-page',id:'admin-main'});root.replaceChildren(main);
   function login(error=''){
-    main.replaceChildren(h('div',{class:'ga-login'},h('span',{class:'monogram',role:'img','aria-label':'Monograma Emilly e Lucas'}),h('p',{class:'ga-kicker'},'LUCAS & EMILLY'),h('h1',null,'Área dos noivos'),h('p',null,'Entre com a conta Google autorizada para gerenciar o casamento.'),error?h('p',{class:'ga-error',role:'alert'},error):null,link('Entrar com Google','/api/admin?action=login',true),sheetLink(),link('Voltar ao convite','../index.html')));
+    main.replaceChildren(h('div',{class:'ga-login'},h('span',{class:'monogram',role:'img','aria-label':'Monograma Emilly e Lucas'}),h('p',{class:'ga-kicker'},'EMILLY & LUCAS'),h('h1',null,'Área dos noivos'),h('p',null,'Entre com a conta Google autorizada para gerenciar o casamento.'),error?h('p',{class:'ga-error',role:'alert'},error):null,link('Entrar com Google','/api/admin?action=login',true),sheetLink(),link('Voltar ao convite','../index.html')));
   }
   const errorCode=new URLSearchParams(location.search).get('login');
   const loginErrors={config:'O login Google ainda precisa ser configurado.',negado:'Esta conta não está autorizada. Use uma conta Google dos noivos.',cancelado:'Login cancelado ou expirado. Tente novamente.',falha:'Não foi possível concluir o login. Tente novamente.'};
@@ -31,7 +31,7 @@ export async function renderGoogleAdmin(root,_hasNativePanel=false){
   let data=null,tab='overview',query='',filter='',busy=false,updated='',mobileOpen=false;
   const nav=h('nav',{class:'ga-nav','aria-label':'Menu administrativo'}),body=h('section',{class:'ga-content'}),notice=h('p',{class:'ga-notice',role:'status'}),menu=button('Menu',()=>{mobileOpen=!mobileOpen;nav.classList.toggle('ga-open',mobileOpen);menu.setAttribute('aria-expanded',String(mobileOpen));});menu.classList.add('ga-menu');menu.setAttribute('aria-expanded','false');
   const refresh=button('Atualizar dados',()=>load(),true);
-  const header=h('header',{class:'ga-header'},h('div',{class:'ga-brand'},h('span',{class:'monogram','aria-hidden':'true'}),h('div',null,h('p',{class:'ga-kicker'},'LUCAS & EMILLY'),h('h1',null,'Área dos noivos'))),h('div',{class:'ga-actions'},menu,refresh,button('Sair',async()=>{try{await api('logout');location.reload();}catch(e){notice.textContent=e.message;}})));
+  const header=h('header',{class:'ga-header'},h('div',{class:'ga-brand'},h('span',{class:'monogram','aria-hidden':'true'}),h('div',null,h('p',{class:'ga-kicker'},'EMILLY & LUCAS'),h('h1',null,'Área dos noivos'))),h('div',{class:'ga-actions'},menu,refresh,button('Sair',async()=>{try{await api('logout');location.reload();}catch(e){notice.textContent=e.message;}})));
   const names={overview:'Visão geral',...labels,reports:'Relatórios',settings:'Configurações'};
   main.replaceChildren(header,h('p',{class:'ga-account'},user.email),notice,h('div',{class:'ga-layout'},nav,body));
   function setTab(t){tab=t;query='';filter='';mobileOpen=false;nav.classList.remove('ga-open');menu.setAttribute('aria-expanded','false');render();}

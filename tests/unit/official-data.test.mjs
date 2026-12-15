@@ -36,8 +36,8 @@ test('versículo e música oficiais', () => {
 });
 
 test('nomes oficiais dos noivos', () => {
-  assert.deepEqual(wedding.couple.partners.map((p) => p.fullName), ['Lucas Diniz', 'Emilly Fernandes']);
-  assert.deepEqual(wedding.couple.partners.map((p) => p.name), ['Lucas', 'Emilly']);
+  assert.deepEqual(wedding.couple.partners.map((p) => p.fullName), ['Emilly Fernandes', 'Lucas Diniz']);
+  assert.deepEqual(wedding.couple.partners.map((p) => p.name), ['Emilly', 'Lucas']);
   assert.deepEqual(wedding.couple.monogramInitials, ['E', 'L']);
 });
 

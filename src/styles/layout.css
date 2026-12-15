@@ -92,7 +92,7 @@ body.is-gated { overflow: hidden; }
 /* Recebe foco programático após a abertura (leitores de tela); não é interativo. */
 .hero__title:focus { outline: none; }
 .hero__title em { display: block; font-weight: 400; }
-/* Nomes dos noivos como título: "Lucas / & / Emilly" */
+/* Nomes dos noivos como título: "Emilly / & / Lucas" */
 .hero__title--names { display: grid; justify-items: center; gap: .02em; font-size: clamp(3.2rem, 2.2rem + 5vw, 6.2rem); line-height: .92; }
 .hero__amp { font-family: var(--font-script); font-size: .62em; line-height: 1; color: var(--c-gold-ink); letter-spacing: 0; margin-block: .05em; }
 .hero__date { font-family: var(--font-display); font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem); letter-spacing: .06em; color: var(--c-ink); }
