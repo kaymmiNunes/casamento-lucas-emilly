@@ -38,3 +38,16 @@ test("Indicador de rolagem responsivo sem botão de detalhes",()=>{
   assert.doesNotMatch(read('src/styles/responsive.css'),/\.scroll-cue\s*\{\s*display:\s*none/);
   assert.match(read('src/styles/animations.css'),/scroll-nudge 1\.6s var\(--ease-in-out\) 3/);
 });
+
+
+test("Pétalas mobile preservam queda e rotação 2D sem reativar a rotação 3D",()=>{
+  const css=read('src/styles/animations.css');
+  const mobile=css.slice(css.indexOf('@media (max-width: 900px), (pointer: coarse)'));
+  const rule=mobile.match(/\.petal\s*\{[^}]+\}/)[0];
+  assert.match(rule,/petal-fall var\(--fall\)/);
+  assert.match(rule,/petal-mobile-spin var\(--tumble\)/);
+  assert.doesNotMatch(rule,/petal-tumble|rotate3d/);
+  assert.match(mobile,/rotate\(360deg\)/);
+  assert.match(css,/\.gate\.is-light\.is-opening \.petal-field \{ display: none; \}/);
+  assert.match(css,/prefers-reduced-motion: reduce/);
+});

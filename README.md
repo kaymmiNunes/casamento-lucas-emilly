@@ -7,7 +7,7 @@ Desenvolvido por **Kaymmi Nunes**.
 ## Funcionalidades
 
 - Abertura detalhada em 2D nos celulares, com transições suaves e proteção contra travamentos; coreografia 3D nos computadores compatíveis.
-- Convite responsivo com menu compacto em dispositivos móveis, monograma, elementos florais e animação contínua de pétalas.
+- Convite responsivo com menu compacto em dispositivos móveis, monograma, elementos florais e animação contínua de pétalas, com rotação 2D e balanço discreto em dispositivos móveis.
 - Indicador de rolagem com setas suaves e instruções específicas para toque e mouse, sem atalhos na capa.
 - Contagem regressiva, informações sobre cerimônia e recepção, com cartões padronizados e links para o Google Maps.
 - Confirmação individual ou familiar, com registro de acompanhantes adultos. Os campos de crianças permanecem na planilha e na administração para preservar registros anteriores e a compatibilidade da integração.

@@ -182,6 +182,20 @@
 .gate.is-light.is-opening .petal-field { display: none; }
 .gate.is-light.is-opening .wax-seal { box-shadow: none; }
 @media (max-width: 900px), (pointer: coarse) {
-  .petal { will-change: translate; animation: petal-fall var(--fall) linear var(--delay) infinite; }
+  .petal {
+    will-change: translate, transform;
+    animation:
+      petal-fall var(--fall) linear var(--delay) infinite,
+      petal-mobile-spin var(--tumble) linear var(--delay2) infinite;
+  }
   .motion .hero.is-card-entering .hero__card > * { animation-duration: .8s; animation-delay: 0s; }
+}
+
+/* Rotação plana e balanço discreto, sem composição 3D no mobile. */
+@keyframes petal-mobile-spin {
+  0% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(calc(var(--amp) * .4)) rotate(90deg); }
+  50% { transform: translateX(0) rotate(180deg); }
+  75% { transform: translateX(calc(var(--amp) * -.4)) rotate(270deg); }
+  100% { transform: translateX(0) rotate(360deg); }
 }
