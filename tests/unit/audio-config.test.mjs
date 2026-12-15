@@ -12,3 +12,9 @@ test('trilha completa: volume inicial 15%, fonte MP3, loop e início pelo selo',
   const player = readFileSync(new URL('../../src/modules/audio/audio-player.js', import.meta.url), 'utf8');
   assert.match(player, /this\.audio\.loop = true/);
 });
+
+test('git permite o MP3 oficial mas continua ignorando outras gravações', () => {
+  const rules = readFileSync(new URL('../../.gitignore', import.meta.url), 'utf8');
+  assert.match(rules, /^assets\/audio\/\*\.mp3$/m);
+  assert.ok(rules.indexOf('!'+wedding.music.src) > rules.indexOf('assets/audio/*.mp3'));
+});

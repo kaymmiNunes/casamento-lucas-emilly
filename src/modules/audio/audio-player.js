@@ -33,6 +33,10 @@ export class AudioPlayer {
     this.target = this.#loadVolume();
     this.resumeOnVisible = false;
     this.fadeRaf = 0;
+    this.fadeTimer = 0;
+    this.fadeResolve = null;
+    this.operation = 0;
+    this.wantsPlaying = false;
   }
 
   init() {
@@ -55,10 +59,10 @@ export class AudioPlayer {
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { this.#setPanel(false); toggle.focus(); } });
     document.addEventListener('pointerdown', (e) => { if (!panel.hidden && !this.root.contains(/** @type {Node} */ (e.target))) this.#setPanel(false); });
 
-    play.addEventListener('click', () => (this.audio.paused ? this.play() : this.pause()));
+    play.addEventListener('click', () => (this.wantsPlaying ? this.pause() : this.play()));
     volume.addEventListener('input', () => {
       this.target = Number(volume.value) / 100;
-      this.#applyVolume(this.target);
+      if (this.wantsPlaying) this.#applyVolume(this.target);
       try { localStorage.setItem(PREF_KEY, String(this.target)); } catch { /* preferência opcional */ }
     });
     file?.addEventListener('change', () => {
@@ -75,9 +79,10 @@ export class AudioPlayer {
 
     this.audio.addEventListener('play', () => this.#sync());
     this.audio.addEventListener('pause', () => this.#sync());
-    this.audio.addEventListener('error', () => this.#status('Não foi possível carregar o áudio.'));
+    this.audio.addEventListener('error', () => { ++this.operation; this.wantsPlaying = false; this.#cancelFade(); this.#sync(); this.#status('Não foi possível carregar o áudio.'); });
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden && !this.audio.paused) { this.resumeOnVisible = true; this.pause({ fade: false }); }
+      if (document.hidden && this.wantsPlaying) { this.pause({ fade: false }); this.resumeOnVisible = true; }
+      else if (document.hidden && !this.audio.paused) { this.pause({ fade: false }); }
       else if (!document.hidden && this.resumeOnVisible) { this.resumeOnVisible = false; this.play(); }
     });
     window.addEventListener('pagehide', () => { if (this.objectUrl) URL.revokeObjectURL(this.objectUrl); });
@@ -104,7 +109,7 @@ export class AudioPlayer {
 
   #sync() {
     if (!this.ui) return;
-    const playing = !this.audio.paused;
+    const playing = this.wantsPlaying;
     this.root.classList.toggle('is-playing', playing);
     this.ui.play.disabled = !this.src;
     this.ui.play.setAttribute('aria-label', playing ? 'Pausar' : 'Reproduzir');
@@ -131,28 +136,47 @@ export class AudioPlayer {
   }
 
   #applyVolume(v) {
-    if (this.gain && this.ctx) this.gain.gain.setTargetAtTime(v, this.ctx.currentTime, 0.05);
-    else this.audio.volume = v;
+    this.#cancelFade();
+    if (this.gain && this.ctx) {
+      const t = this.ctx.currentTime;
+      this.gain.gain.setTargetAtTime(v, t, 0.05);
+    } else this.audio.volume = v;
+  }
+
+  /** Cancela uma transição sem deixar a promessa anterior pendente. */
+  #cancelFade() {
+    cancelAnimationFrame(this.fadeRaf);
+    clearTimeout(this.fadeTimer);
+    if (this.gain && this.ctx) {
+      const g = this.gain.gain;
+      const t = this.ctx.currentTime;
+      if (typeof g.cancelAndHoldAtTime === 'function') g.cancelAndHoldAtTime(t);
+      else { const v = g.value; g.cancelScheduledValues(t); g.setValueAtTime(v, t); }
+    }
+    const resolve = this.fadeResolve;
+    this.fadeResolve = null;
+    resolve?.();
   }
 
   /** Rampa de volume suave. */
   #fade(to, ms) {
-    cancelAnimationFrame(this.fadeRaf);
-    if (this.gain && this.ctx) {
-      const g = this.gain.gain;
-      const t = this.ctx.currentTime;
-      g.cancelScheduledValues(t);
-      g.setValueAtTime(g.value, t);
-      g.linearRampToValueAtTime(to, t + ms / 1000);
-      return new Promise((r) => setTimeout(r, ms));
-    }
-    const from = this.audio.volume;
-    const start = performance.now();
+    this.#cancelFade();
     return new Promise((resolve) => {
+      this.fadeResolve = resolve;
+      const done = () => { this.fadeResolve = null; resolve(); };
+      if (this.gain && this.ctx) {
+        const g = this.gain.gain;
+        const t = this.ctx.currentTime;
+        g.linearRampToValueAtTime(to, t + ms / 1000);
+        this.fadeTimer = window.setTimeout(done, ms);
+        return;
+      }
+      const from = this.audio.volume;
+      const start = performance.now();
       const step = (now) => {
-        const k = Math.min(1, (now - start) / ms);
+        const k = Math.max(0, Math.min(1, (now - start) / Math.max(1, ms)));
         this.audio.volume = from + (to - from) * (k * k * (3 - 2 * k));
-        if (k < 1) this.fadeRaf = requestAnimationFrame(step); else resolve();
+        if (k < 1) this.fadeRaf = requestAnimationFrame(step); else done();
       };
       this.fadeRaf = requestAnimationFrame(step);
     });
@@ -160,28 +184,45 @@ export class AudioPlayer {
 
   /** Chamado no clique do envelope (gesto do usuário). */
   startFromGesture() {
-    if (!this.music.startAfterEnvelope || !this.src || !this.audio.paused) return;
+    if (!this.music.startAfterEnvelope || !this.src || this.wantsPlaying) return;
     this.play().catch(() => this.#status('Toque em Reproduzir para ouvir a música.'));
   }
 
   async play() {
     if (!this.src) { this.#sync(); return; }
+    const op = ++this.operation;
+    this.wantsPlaying = true;
+    this.resumeOnVisible = false;
+    this.#cancelFade();
     if (this.audio.src !== new URL(this.src, location.href).href) this.audio.src = this.src;
     this.#ensureGraph();
-    if (!this.gain) this.audio.volume = 0;
+    this.#applyVolume(0);
+    this.#sync();
     try {
-      // Ambos os pedidos são iniciados durante o mesmo gesto do usuário.
+      // Inicia ambos os pedidos no mesmo gesto, inclusive em dispositivos móveis.
       const resume = this.ctx?.resume();
       const playback = this.audio.play();
       await Promise.all([resume, playback]);
+      if (op !== this.operation) return;
       await this.#fade(this.target, this.music.fadeInMs ?? 650);
     } catch {
+      if (op !== this.operation) return;
+      this.wantsPlaying = false;
+      this.audio.pause();
+      this.#sync();
       this.#status('Toque em Reproduzir para ouvir a música.');
     }
   }
 
   async pause({ fade = true } = {}) {
-    if (fade) await this.#fade(0, this.music.fadeOutMs ?? 800);
+    const op = ++this.operation;
+    this.wantsPlaying = false;
+    this.resumeOnVisible = false;
+    this.#cancelFade();
+    this.#sync();
+    if (fade && !this.audio.paused) await this.#fade(0, this.music.fadeOutMs ?? 800);
+    if (op !== this.operation) return;
     this.audio.pause();
+    this.#sync();
   }
 }

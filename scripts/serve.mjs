@@ -14,7 +14,7 @@ const types = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif',
-  '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.ogg': 'audio/ogg', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8',
+  '.woff2': 'font/woff2', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.ogg': 'audio/ogg', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8',
 };
 const security = {
   'X-Content-Type-Options': 'nosniff',
@@ -34,7 +34,27 @@ createServer(async (req, res) => {
     const body = await readFile(file);
     const headers = { 'Content-Type': types[extname(file).toLowerCase()] ?? 'application/octet-stream', 'Cache-Control': 'no-cache', ...security };
     if (file.includes(`${sep}pages${sep}admin`)) headers['X-Robots-Tag'] = 'noindex, nofollow';
-    res.writeHead(200, headers).end(body);
+    // Safari/iOS e outros players podem solicitar apenas partes do MP3.
+    if (headers['Content-Type'].startsWith('audio/')) {
+      headers['Accept-Ranges'] = 'bytes';
+      const range = req.headers.range;
+      if (range) {
+        const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+        let start = 0, end = body.length - 1;
+        if (match && match[1]) {
+          start = Number(match[1]);
+          if (match[2]) end = Math.min(end, Number(match[2]));
+        } else if (match && match[2]) start = Math.max(0, body.length - Number(match[2]));
+        if (!match || (!match[1] && !match[2]) || !Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start > end || start >= body.length) {
+          res.writeHead(416, { ...headers, 'Content-Range': `bytes */${body.length}` }).end();
+          return;
+        }
+        const part = body.subarray(start, end + 1);
+        res.writeHead(206, { ...headers, 'Content-Range': `bytes ${start}-${end}/${body.length}`, 'Content-Length': part.length }).end(req.method === 'HEAD' ? undefined : part);
+        return;
+      }
+    }
+    res.writeHead(200, { ...headers, 'Content-Length': body.length }).end(req.method === 'HEAD' ? undefined : body);
   } catch {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Não encontrado');
   }

@@ -8,7 +8,7 @@ const out=join(root,'publicacao');
 if (wedding.music.src) {
   const audio = await stat(join(root, wedding.music.src)).catch(() => null);
   if (!audio?.isFile() || audio.size === 0) {
-    throw new Error(`Trilha sonora ausente: ${wedding.music.src}. Inclua uma gravação autorizada no Git antes de publicar (git add -f ${wedding.music.src}).`);
+    throw new Error(`Trilha sonora ausente: ${wedding.music.src}. Inclua uma gravação autorizada no Git antes de publicar (git add ${wedding.music.src}).`);
   }
 }
 await rm(out,{recursive:true,force:true});await mkdir(out,{recursive:true});

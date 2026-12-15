@@ -88,7 +88,7 @@ Antes de distribuir o link, valide confirmações individuais e familiares, aus�
 
 Os dados do casamento ficam em `src/config/wedding.config.js`. O catálogo usado no site e no Apps Script deve permanecer sincronizado. As referências das 30 fotografias temáticas do Pexels estão em `assets/images/fontes-presentes.json`. As imagens são carregadas sob demanda por URL. Confira o carregamento e enquadramento após publicar.
 
-A gravação musical fornecida pelo cliente está ignorada pelo Git por padrão. Somente se houver autorização para a publicação, inclua o MP3 no repositório com `git add -f assets/audio/cant-help-falling-in-love.mp3`, ou disponibilize uma trilha devidamente licenciada e ajuste a configuração. Não publique credenciais, dados de convidados ou arquivos com informações pessoais.
+A gravação musical fornecida pelo cliente está incluída no pacote. O `.gitignore` permite especificamente o MP3 configurado e continua ignorando outras gravações. Publique somente se houver autorização de uso; caso contrário, substitua por uma trilha licenciada e ajuste a configuração. Não publique credenciais, dados de convidados ou arquivos com informações pessoais.
 
 **Kaymmi Nunes** · [WhatsApp](https://wa.me/5583993416591) · [E-mail](mailto:kaymminunes@gmail.com)
 
@@ -100,6 +100,6 @@ Todos os presentes representam contribuições em dinheiro, sem entrega física 
 
 **Implantação:** antes de publicar o novo catálogo, atualize o `Code.gs` do projeto existente e publique uma nova versão na implantação utilizada por `GOOGLE_SCRIPT_URL` (mantendo URL, planilha e segredo). Não é necessário executar a função de criação da planilha. Homologue um registro com mais de uma cota e confira o total no painel. Durante a troca, o catálogo antigo deixa de aceitar novas intenções após a atualização do script; faça a publicação do site em seguida.
 
-### Trilha sonora integral (8.28)
+### Trilha sonora integral (8.30)
 
-O player utiliza `assets/audio/cant-help-falling-in-love.mp3` (3 min 02 s), volume inicial de 15% e repetição da faixa inteira. O antigo WAV de trecho não é utilizado. O empacotamento falha se a trilha configurada estiver ausente ou vazia, evitando publicar um convite silencioso. O MP3 permanece ignorado por padrão: após confirmar a autorização de uso, execute `git add -f assets/audio/cant-help-falling-in-love.mp3` antes do commit.
+O player utiliza `assets/audio/cant-help-falling-in-love.mp3` (3 min 02 s), volume inicial de 15% e repetição da faixa inteira. O antigo WAV de trecho não é utilizado. O empacotamento falha se a trilha configurada estiver ausente ou vazia, evitando publicar um convite silencioso. O MP3 configurado pode ser incluído com `git add .`. Confirme com `git ls-files assets/audio/cant-help-falling-in-love.mp3` e execute `npm test` e `npm run package:static` antes do commit. O player preserva a posição ao pausar e retomar, cancela fades anteriores e mantém o volume ajustado pelo visitante. O servidor local aceita requisições HTTP Range para permitir busca na faixa.
