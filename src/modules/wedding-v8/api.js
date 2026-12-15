@@ -47,7 +47,7 @@ export function createV8Api(app, services, admin=false) {
     async wall(){if(local)return (await messages.list()).filter(m=>m.status==='approved').map(({name,message})=>({name,message}));return call('mural');},
     async message(v){if(local)return messages.insert({...v,status:'pending'});return call('mensagem',{...v,consent:true});},
     async catalog(){return [];},
-    async order(rows,person,requestId){const items=rows.map(g=>({id:g.id,name:g.name,quantity:g.quantity}));if(local){const old=(await orders.list()).find(o=>o.requestId===requestId);return old||orders.insert({...person,items,requestId,status:'requested'});}return call('intencao',{...person,items:items.map(({id,quantity})=>({id,quantity})),requestId});},
+    async order(rows,person,requestId){const items=rows.map(g=>({id:g.id,name:g.name,quantity:g.quantity,price:g.price}));if(local){const old=(await orders.list()).find(o=>o.requestId===requestId);return old||orders.insert({...person,items,requestId,status:'requested'});}return call('intencao',{...person,items:items.map(({id,quantity})=>({id,quantity})),requestId});},
     async listOrders(){return local?orders.list():[];},
     async listMessages(){return local?messages.list():[];},
     async moderate(id,status){if(local)return messages.update(id,{status});},

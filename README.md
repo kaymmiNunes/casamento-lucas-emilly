@@ -10,7 +10,7 @@ Desenvolvido por **Kaymmi Nunes**.
 - Convite responsivo com menu compacto em dispositivos móveis, monograma, elementos florais e animação contínua de pétalas, com rotação 2D e balanço discreto em dispositivos móveis.
 - Indicador de rolagem com setas suaves e instruções específicas para toque e mouse, sem atalhos na capa.
 - Contagem regressiva, informações sobre cerimônia e recepção, com cartões padronizados e links para o Google Maps.
-- Carrinho de intenções de presente, sem preços, cobranças ou reserva automática, exibido antes da confirmação de presença.
+- Carrinho de contribuições simbólicas com valores em reais, sem cobranças ou reserva automática, exibido antes da confirmação de presença.
 - Confirmação individual ou familiar, com registro de acompanhantes adultos. Os campos de crianças permanecem na planilha e na administração para preservar registros anteriores e a compatibilidade da integração.
 - Mural de mensagens com moderação e gestão privada pelos noivos. Painel administrativo responsivo com login Google, indicadores, cadastro de convidados, confirmações, intenções, moderação e exportação Excel.
 
@@ -86,10 +86,16 @@ Antes de distribuir o link, valide confirmações individuais e familiares, aus�
 
 ## Personalização e direitos
 
-Os dados do casamento ficam em `src/config/wedding.config.js`. O catálogo usado no site e no Apps Script deve permanecer sincronizado. As referências das fotografias do catálogo estão em `assets/images/fontes-presentes.json` (27 imagens Pexels selecionadas e três imagens fornecidas pelo cliente). As imagens do Pexels são carregadas sob demanda por URL; as três imagens do cliente estão em `assets/images/presentes/`. A autorização de uso comercial das imagens fornecidas pelo cliente deve ser confirmada antes da publicação.
+Os dados do casamento ficam em `src/config/wedding.config.js`. O catálogo usado no site e no Apps Script deve permanecer sincronizado. As referências das 30 fotografias temáticas do Pexels estão em `assets/images/fontes-presentes.json`. As imagens são carregadas sob demanda por URL. Confira o carregamento e enquadramento após publicar.
 
 A gravação musical fornecida pelo cliente está ignorada pelo Git por padrão. Somente se houver autorização para a publicação, inclua o MP3 no repositório com `git add -f assets/audio/cant-help-falling-in-love.mp3`, ou disponibilize uma trilha devidamente licenciada e ajuste a configuração. Não publique credenciais, dados de convidados ou arquivos com informações pessoais.
 
 **Kaymmi Nunes** · [WhatsApp](https://wa.me/5583993416591) · [E-mail](mailto:kaymminunes@gmail.com)
 
 © 2026 Kaymmi Nunes. Todos os direitos reservados. Recursos de terceiros permanecem sujeitos às respectivas licenças.
+
+### Catálogo simbólico (8.27)
+
+Todos os presentes representam contribuições em dinheiro, sem entrega física e sem pagamento pelo site. Os valores em BRL são sugestões editáveis no catálogo `data/google-forms.json` e devem ser iguais aos de `CATALOGO` no `google-apps-script/Code.gs`. O servidor calcula o valor a partir dos IDs e quantidades, e grava o resumo com os valores e o total na coluna Presentes da aba Intenções, sem mudar os cabeçalhos. Os IDs S01–S30 são novos; registros anteriores permanecem intactos.
+
+**Implantação:** antes de publicar o novo catálogo, atualize o `Code.gs` do projeto existente e publique uma nova versão na implantação utilizada por `GOOGLE_SCRIPT_URL` (mantendo URL, planilha e segredo). Não é necessário executar a função de criação da planilha. Homologue um registro com mais de uma cota e confira o total no painel. Durante a troca, o catálogo antigo deixa de aceitar novas intenções após a atualização do script; faça a publicação do site em seguida.

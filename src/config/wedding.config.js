@@ -131,7 +131,7 @@ export const wedding = deepFreeze({
   gifts: {
     /** Catálogo demonstrativo carregado na primeira visita. */
     catalogUrl: 'data/gifts.json',
-    intro: 'Sua presença é o nosso maior presente. Agradecemos todo o carinho neste momento tão especial.',
+    intro: 'Sua presença é o nosso maior presente! Se quiser nos presentear, escolha uma contribuição simbólica em dinheiro para os nossos novos planos. Cada opção é uma forma divertida de celebrar conosco; não há entrega de produtos.',
     /** Forma de pagamento ainda NÃO definida. */
     paymentMethod: null,
   },

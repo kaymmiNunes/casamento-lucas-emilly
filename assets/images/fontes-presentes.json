@@ -1,302 +1,272 @@
 [
   {
-    "id": "P01",
-    "name": "Aparelho de jantar",
+    "id": "S01",
+    "name": "Um mês de internet sem brigas",
     "provider": "Pexels",
-    "photoId": 7674572,
-    "source": "https://www.pexels.com/photo/ceramic-plates-and-cups-on-the-table-7674572/",
+    "photoId": 4218546,
+    "source": "https://www.pexels.com/photo/wifi-router-on-yellow-background-4218546/",
     "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/7674572/pexels-photo-7674572.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "B"
+    "imageUrl": "https://images.pexels.com/photos/4218546/pexels-photo-4218546.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
   },
   {
-    "id": "P02",
-    "name": "Jogo de talheres",
+    "id": "S02",
+    "name": "Bolo de cenoura para Emilly",
     "provider": "Pexels",
-    "photoId": 40511466,
-    "source": "https://www.pexels.com/photo/elegant-silver-flatware-set-on-dark-table-40511466/",
+    "photoId": 13188972,
+    "source": "https://www.pexels.com/photo/a-sliced-of-carrot-cake-on-round-wooden-board-13188972/",
     "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/40511466/pexels-photo-40511466.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "A"
+    "imageUrl": "https://images.pexels.com/photos/13188972/pexels-photo-13188972.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
   },
   {
-    "id": "P03",
-    "name": "Conjunto de panelas",
+    "id": "S03",
+    "name": "Jantar de emergência do primeiro dia",
     "provider": "Pexels",
-    "photoId": 26545818,
-    "source": "https://www.pexels.com/photo/kitchenware-selection-in-store-26545818/",
+    "photoId": 5698323,
+    "source": "https://www.pexels.com/photo/a-pizza-in-a-box-over-the-table-5698323/",
     "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/26545818/pexels-photo-26545818.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "A"
+    "imageUrl": "https://images.pexels.com/photos/5698323/pexels-photo-5698323.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
   },
   {
-    "id": "P04",
-    "name": "Jogo de copos",
-    "provider": "Imagem fornecida pelo cliente",
-    "photoId": null,
-    "source": null,
-    "license": null,
-    "imageUrl": "assets/images/presentes/p04-cliente.webp",
-    "selection": "Imagem enviada"
-  },
-  {
-    "id": "P05",
-    "name": "Jogo de taças",
+    "id": "S04",
+    "name": "Camisa do time do coração de Lucas",
     "provider": "Pexels",
-    "photoId": 16545926,
-    "source": "https://www.pexels.com/photo/close-up-of-decorative-glasses-16545926/",
+    "photoId": 19231109,
+    "source": "https://www.pexels.com/photo/a-man-holding-a-soccer-jersey-in-the-grass-19231109/",
     "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/16545926/pexels-photo-16545926.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "A"
+    "imageUrl": "https://images.pexels.com/photos/19231109/pexels-photo-19231109.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
   },
   {
-    "id": "P06",
-    "name": "Cafeteira",
+    "id": "S05",
+    "name": "Crédito para ligar para a família",
     "provider": "Pexels",
-    "photoId": 8937258,
-    "source": "https://www.pexels.com/photo/drip-coffee-maker-on-the-table-8937258/",
+    "photoId": 8553931,
+    "source": "https://www.pexels.com/photo/close-up-shot-of-a-man-having-a-phone-call-8553931/",
     "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/8937258/pexels-photo-8937258.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "A"
+    "imageUrl": "https://images.pexels.com/photos/8553931/pexels-photo-8553931.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
   },
   {
-    "id": "P07",
-    "name": "Liquidificador",
-    "provider": "Pexels",
-    "photoId": 12689255,
-    "source": "https://www.pexels.com/photo/blenders-on-top-of-a-kitchen-counter-12689255/",
-    "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/12689255/pexels-photo-12689255.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "A"
-  },
-  {
-    "id": "P08",
-    "name": "Fritadeira elétrica",
-    "provider": "Pexels",
-    "photoId": 29461935,
-    "source": "https://www.pexels.com/photo/modern-kitchen-with-air-fryer-and-toaster-29461935/",
-    "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/29461935/pexels-photo-29461935.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "A"
-  },
-  {
-    "id": "P09",
-    "name": "Assadeiras e refratários",
-    "provider": "Imagem fornecida pelo cliente",
-    "photoId": null,
-    "source": null,
-    "license": null,
-    "imageUrl": "assets/images/presentes/p09-cliente.webp",
-    "selection": "Imagem enviada"
-  },
-  {
-    "id": "P10",
-    "name": "Jogo de utensílios",
-    "provider": "Pexels",
-    "photoId": 8640347,
-    "source": "https://www.pexels.com/photo/wooden-spoons-and-spatula-8640347/",
-    "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/8640347/pexels-photo-8640347.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "C"
-  },
-  {
-    "id": "P11",
-    "name": "Jogo de cama",
-    "provider": "Pexels",
-    "photoId": 10096462,
-    "source": "https://www.pexels.com/photo/a-white-linen-and-pillows-on-the-bed-10096462/",
-    "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/10096462/pexels-photo-10096462.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "B"
-  },
-  {
-    "id": "P12",
-    "name": "Edredom",
-    "provider": "Pexels",
-    "photoId": 12285885,
-    "source": "https://www.pexels.com/photo/minimal-cozy-bed-with-comforter-12285885/",
-    "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/12285885/pexels-photo-12285885.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "B"
-  },
-  {
-    "id": "P13",
-    "name": "Jogo de toalhas",
-    "provider": "Pexels",
-    "photoId": 6430745,
-    "source": "https://www.pexels.com/photo/stack-of-towels-in-minimalist-bathroom-6430745/",
-    "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/6430745/pexels-photo-6430745.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "A"
-  },
-  {
-    "id": "P14",
-    "name": "Travesseiros",
-    "provider": "Pexels",
-    "photoId": 7055754,
-    "source": "https://www.pexels.com/photo/pillows-on-the-bed-7055754/",
-    "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/7055754/pexels-photo-7055754.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "C"
-  },
-  {
-    "id": "P15",
-    "name": "Manta decorativa",
-    "provider": "Pexels",
-    "photoId": 12440893,
-    "source": "https://www.pexels.com/photo/photo-of-folded-blankets-lying-on-the-wooden-table-12440893/",
-    "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/12440893/pexels-photo-12440893.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "B"
-  },
-  {
-    "id": "P16",
-    "name": "Luminária",
-    "provider": "Pexels",
-    "photoId": 13806231,
-    "source": "https://www.pexels.com/photo/black-table-lamp-on-marble-table-13806231/",
-    "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/13806231/pexels-photo-13806231.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "B"
-  },
-  {
-    "id": "P17",
-    "name": "Vaso decorativo",
-    "provider": "Pexels",
-    "photoId": 8251757,
-    "source": "https://www.pexels.com/photo/gray-ceramic-vase-on-the-table-8251757/",
-    "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/8251757/pexels-photo-8251757.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "B"
-  },
-  {
-    "id": "P18",
-    "name": "Kit de organização",
-    "provider": "Imagem fornecida pelo cliente",
-    "photoId": null,
-    "source": null,
-    "license": null,
-    "imageUrl": "assets/images/presentes/p18-cliente.webp",
-    "selection": "Imagem enviada"
-  },
-  {
-    "id": "P19",
-    "name": "Aspirador de pó",
-    "provider": "Pexels",
-    "photoId": 12167649,
-    "source": "https://www.pexels.com/photo/brown-and-black-vacuum-cleaner-12167649/",
-    "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/12167649/pexels-photo-12167649.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "B"
-  },
-  {
-    "id": "P20",
-    "name": "Ferro de passar",
-    "provider": "Pexels",
-    "photoId": 7705328,
-    "source": "https://www.pexels.com/photo/photo-of-a-person-s-hand-holding-an-iron-7705328/",
-    "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/7705328/pexels-photo-7705328.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "B"
-  },
-  {
-    "id": "P21",
-    "name": "Cota de hospedagem",
-    "provider": "Pexels",
-    "photoId": 19045887,
-    "source": "https://www.pexels.com/photo/bed-in-a-hotel-room-19045887/",
-    "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/19045887/pexels-photo-19045887.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "A"
-  },
-  {
-    "id": "P22",
-    "name": "Cota de transporte",
-    "provider": "Pexels",
-    "photoId": 4004058,
-    "source": "https://www.pexels.com/photo/airplane-window-seat-view-of-white-clouds-4004058/",
-    "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/4004058/pexels-photo-4004058.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "C"
-  },
-  {
-    "id": "P23",
-    "name": "Jantar romântico",
-    "provider": "Pexels",
-    "photoId": 17746294,
-    "source": "https://www.pexels.com/photo/a-young-couple-on-a-date-at-the-restaurant-17746294/",
-    "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/17746294/pexels-photo-17746294.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "B"
-  },
-  {
-    "id": "P24",
-    "name": "Passeio a dois",
-    "provider": "Pexels",
-    "photoId": 26607885,
-    "source": "https://www.pexels.com/photo/couple-holding-hands-and-walking-26607885/",
-    "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/26607885/pexels-photo-26607885.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "B"
-  },
-  {
-    "id": "P25",
-    "name": "Café da manhã especial",
+    "id": "S06",
+    "name": "Café da manhã de recém-casados",
     "provider": "Pexels",
     "photoId": 7622607,
     "source": "https://www.pexels.com/photo/breakfast-in-bed-7622607/",
     "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/7622607/pexels-photo-7622607.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "A"
+    "imageUrl": "https://images.pexels.com/photos/7622607/pexels-photo-7622607.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
   },
   {
-    "id": "P26",
-    "name": "Experiência de relaxamento",
+    "id": "S07",
+    "name": "Gasolina para visitar a sogra",
+    "provider": "Pexels",
+    "photoId": 30020292,
+    "source": "https://www.pexels.com/photo/couple-holding-hands-in-car-on-road-trip-30020292/",
+    "license": "https://www.pexels.com/license/",
+    "imageUrl": "https://images.pexels.com/photos/30020292/pexels-photo-30020292.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
+  },
+  {
+    "id": "S08",
+    "name": "O cunhado como piloto da lua de mel",
+    "provider": "Pexels",
+    "photoId": 7235532,
+    "source": "https://www.pexels.com/photo/photograph-of-a-woman-holding-a-map-getting-out-of-a-car-7235532/",
+    "license": "https://www.pexels.com/license/",
+    "imageUrl": "https://images.pexels.com/photos/7235532/pexels-photo-7235532.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
+  },
+  {
+    "id": "S09",
+    "name": "Massagem após ver a conta do casamento",
     "provider": "Pexels",
     "photoId": 7365407,
     "source": "https://www.pexels.com/photo/a-couple-having-a-massage-7365407/",
     "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/7365407/pexels-photo-7365407.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "C"
+    "imageUrl": "https://images.pexels.com/photos/7365407/pexels-photo-7365407.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
   },
   {
-    "id": "P27",
-    "name": "Primeira compra do mês",
+    "id": "S10",
+    "name": "Primeira feira do casal",
     "provider": "Pexels",
     "photoId": 9070110,
     "source": "https://www.pexels.com/photo/a-close-up-shot-of-a-person-grocery-shopping-9070110/",
     "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/9070110/pexels-photo-9070110.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "A"
+    "imageUrl": "https://images.pexels.com/photos/9070110/pexels-photo-9070110.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
   },
   {
-    "id": "P28",
-    "name": "Noite de cinema",
-    "provider": "Pexels",
-    "photoId": 7991386,
-    "source": "https://www.pexels.com/photo/man-and-woman-eating-popcorn-while-sitting-in-a-cinema-7991386/",
-    "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/7991386/pexels-photo-7991386.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "B"
-  },
-  {
-    "id": "P29",
-    "name": "Almoço especial",
+    "id": "S11",
+    "name": "Um mês de almoço em casa",
     "provider": "Pexels",
     "photoId": 27927611,
     "source": "https://www.pexels.com/photo/a-table-with-plates-of-food-on-it-27927611/",
     "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/27927611/pexels-photo-27927611.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "B"
+    "imageUrl": "https://images.pexels.com/photos/27927611/pexels-photo-27927611.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
   },
   {
-    "id": "P30",
-    "name": "Curso de culinária a dois",
+    "id": "S12",
+    "name": "Curso de culinária para Lucas",
     "provider": "Pexels",
     "photoId": 6962219,
     "source": "https://www.pexels.com/photo/couple-cooking-together-6962219/",
     "license": "https://www.pexels.com/license/",
-    "imageUrl": "https://images.pexels.com/photos/6962219/pexels-photo-6962219.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540",
-    "selection": "B"
+    "imageUrl": "https://images.pexels.com/photos/6962219/pexels-photo-6962219.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
+  },
+  {
+    "id": "S13",
+    "name": "Curso de culinária para Emilly",
+    "provider": "Pexels",
+    "photoId": 5710564,
+    "source": "https://www.pexels.com/photo/woman-making-a-cup-of-coffee-next-to-her-husband-5710564/",
+    "license": "https://www.pexels.com/license/",
+    "imageUrl": "https://images.pexels.com/photos/5710564/pexels-photo-5710564.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
+  },
+  {
+    "id": "S14",
+    "name": "Aula de forró para os noivos",
+    "provider": "Pexels",
+    "photoId": 18812916,
+    "source": "https://www.pexels.com/photo/couple-dancing-in-a-hall-18812916/",
+    "license": "https://www.pexels.com/license/",
+    "imageUrl": "https://images.pexels.com/photos/18812916/pexels-photo-18812916.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
+  },
+  {
+    "id": "S15",
+    "name": "Dia de folga da faxina",
+    "provider": "Pexels",
+    "photoId": 5245937,
+    "source": "https://www.pexels.com/photo/a-couple-doing-house-chores-5245937/",
+    "license": "https://www.pexels.com/license/",
+    "imageUrl": "https://images.pexels.com/photos/5245937/pexels-photo-5245937.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
+  },
+  {
+    "id": "S16",
+    "name": "Vale videogame sem reclamações",
+    "provider": "Pexels",
+    "photoId": 7047305,
+    "source": "https://www.pexels.com/photo/close-up-shot-of-two-people-playing-a-video-game-7047305/",
+    "license": "https://www.pexels.com/license/",
+    "imageUrl": "https://images.pexels.com/photos/7047305/pexels-photo-7047305.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
+  },
+  {
+    "id": "S17",
+    "name": "Noite de cinema com pipoca",
+    "provider": "Pexels",
+    "photoId": 7991386,
+    "source": "https://www.pexels.com/photo/man-and-woman-eating-popcorn-while-sitting-in-a-cinema-7991386/",
+    "license": "https://www.pexels.com/license/",
+    "imageUrl": "https://images.pexels.com/photos/7991386/pexels-photo-7991386.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
+  },
+  {
+    "id": "S18",
+    "name": "Academia pós-lua de mel",
+    "provider": "Pexels",
+    "photoId": 4853936,
+    "source": "https://www.pexels.com/photo/smiling-couple-doing-sports-together-4853936/",
+    "license": "https://www.pexels.com/license/",
+    "imageUrl": "https://images.pexels.com/photos/4853936/pexels-photo-4853936.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
+  },
+  {
+    "id": "S19",
+    "name": "Jantar romântico a dois",
+    "provider": "Pexels",
+    "photoId": 17746294,
+    "source": "https://www.pexels.com/photo/a-young-couple-on-a-date-at-the-restaurant-17746294/",
+    "license": "https://www.pexels.com/license/",
+    "imageUrl": "https://images.pexels.com/photos/17746294/pexels-photo-17746294.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
+  },
+  {
+    "id": "S20",
+    "name": "Sorvete para fazer as pazes",
+    "provider": "Pexels",
+    "photoId": 8350925,
+    "source": "https://www.pexels.com/photo/couple-holding-ice-cream-8350925/",
+    "license": "https://www.pexels.com/license/",
+    "imageUrl": "https://images.pexels.com/photos/8350925/pexels-photo-8350925.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
+  },
+  {
+    "id": "S21",
+    "name": "Fundo de emergência dos recém-casados",
+    "provider": "Pexels",
+    "photoId": 6963888,
+    "source": "https://www.pexels.com/photo/a-couple-looking-at-a-paper-on-a-desk-with-a-calculator-6963888/",
+    "license": "https://www.pexels.com/license/",
+    "imageUrl": "https://images.pexels.com/photos/6963888/pexels-photo-6963888.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
+  },
+  {
+    "id": "S22",
+    "name": "Uma diária especial na lua de mel",
+    "provider": "Pexels",
+    "photoId": 19045887,
+    "source": "https://www.pexels.com/photo/bed-in-a-hotel-room-19045887/",
+    "license": "https://www.pexels.com/license/",
+    "imageUrl": "https://images.pexels.com/photos/19045887/pexels-photo-19045887.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
+  },
+  {
+    "id": "S23",
+    "name": "Uma parte das passagens da viagem",
+    "provider": "Pexels",
+    "photoId": 4004058,
+    "source": "https://www.pexels.com/photo/airplane-window-seat-view-of-white-clouds-4004058/",
+    "license": "https://www.pexels.com/license/",
+    "imageUrl": "https://images.pexels.com/photos/4004058/pexels-photo-4004058.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
+  },
+  {
+    "id": "S24",
+    "name": "Passeio surpresa na lua de mel",
+    "provider": "Pexels",
+    "photoId": 26607885,
+    "source": "https://www.pexels.com/photo/couple-holding-hands-and-walking-26607885/",
+    "license": "https://www.pexels.com/license/",
+    "imageUrl": "https://images.pexels.com/photos/26607885/pexels-photo-26607885.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
+  },
+  {
+    "id": "S25",
+    "name": "Pizza para o dia da preguiça",
+    "provider": "Pexels",
+    "photoId": 7886609,
+    "source": "https://www.pexels.com/photo/pizza-in-boxes-on-the-table-7886609/",
+    "license": "https://www.pexels.com/license/",
+    "imageUrl": "https://images.pexels.com/photos/7886609/pexels-photo-7886609.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
+  },
+  {
+    "id": "S26",
+    "name": "Café para sobreviver à vida adulta",
+    "provider": "Pexels",
+    "photoId": 8471717,
+    "source": "https://www.pexels.com/photo/sliced-fruits-and-coffee-on-a-table-8471717/",
+    "license": "https://www.pexels.com/license/",
+    "imageUrl": "https://images.pexels.com/photos/8471717/pexels-photo-8471717.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
+  },
+  {
+    "id": "S27",
+    "name": "Um brinde à vida de casados",
+    "provider": "Pexels",
+    "photoId": 16545926,
+    "source": "https://www.pexels.com/photo/close-up-of-decorative-glasses-16545926/",
+    "license": "https://www.pexels.com/license/",
+    "imageUrl": "https://images.pexels.com/photos/16545926/pexels-photo-16545926.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
+  },
+  {
+    "id": "S28",
+    "name": "Cota para um domingo sem pressa",
+    "provider": "Pexels",
+    "photoId": 12285885,
+    "source": "https://www.pexels.com/photo/minimal-cozy-bed-with-comforter-12285885/",
+    "license": "https://www.pexels.com/license/",
+    "imageUrl": "https://images.pexels.com/photos/12285885/pexels-photo-12285885.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
+  },
+  {
+    "id": "S29",
+    "name": "Ajuda especial para a nova vida",
+    "provider": "Pexels",
+    "photoId": 6962992,
+    "source": "https://www.pexels.com/photo/woman-budgeting-her-bills-6962992/",
+    "license": "https://www.pexels.com/license/",
+    "imageUrl": "https://images.pexels.com/photos/6962992/pexels-photo-6962992.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
+  },
+  {
+    "id": "S30",
+    "name": "Deus te iluminou: uma ajuda na lua de mel",
+    "provider": "Pexels",
+    "photoId": 7235565,
+    "source": "https://www.pexels.com/photo/man-and-woman-sitting-together-on-the-car-trunk-7235565/",
+    "license": "https://www.pexels.com/license/",
+    "imageUrl": "https://images.pexels.com/photos/7235565/pexels-photo-7235565.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=960&h=540"
   }
 ]

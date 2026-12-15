@@ -1,273 +1,273 @@
 const CATALOGO = [
   {
-    "id": "P01",
-    "name": "Aparelho de jantar",
-    "category": "Mesa e cozinha",
-    "kind": "Físico",
-    "icon": "i-plate",
-    "description": "Para compartilhar refeições especiais.",
-    "price": null
-  },
-  {
-    "id": "P02",
-    "name": "Jogo de talheres",
-    "category": "Mesa e cozinha",
-    "kind": "Físico",
-    "icon": "i-plate",
-    "description": "Para a mesa do novo lar.",
-    "price": null
-  },
-  {
-    "id": "P03",
-    "name": "Conjunto de panelas",
-    "category": "Mesa e cozinha",
-    "kind": "Físico",
-    "icon": "i-plate",
-    "description": "Para novas receitas a dois.",
-    "price": null
-  },
-  {
-    "id": "P04",
-    "name": "Jogo de copos",
-    "category": "Mesa e cozinha",
-    "kind": "Físico",
-    "icon": "i-cheers",
-    "description": "Para brindar os bons momentos.",
-    "price": null
-  },
-  {
-    "id": "P05",
-    "name": "Jogo de taças",
-    "category": "Mesa e cozinha",
-    "kind": "Físico",
-    "icon": "i-cheers",
-    "description": "Para celebrar ocasiões especiais.",
-    "price": null
-  },
-  {
-    "id": "P06",
-    "name": "Cafeteira",
-    "category": "Mesa e cozinha",
-    "kind": "Físico",
-    "icon": "i-cup",
-    "description": "Para começar o dia juntos.",
-    "price": null
-  },
-  {
-    "id": "P07",
-    "name": "Liquidificador",
-    "category": "Mesa e cozinha",
-    "kind": "Físico",
-    "icon": "i-home",
-    "description": "Para o dia a dia na cozinha.",
-    "price": null
-  },
-  {
-    "id": "P08",
-    "name": "Fritadeira elétrica",
-    "category": "Mesa e cozinha",
-    "kind": "Físico",
-    "icon": "i-home",
-    "description": "Para preparar refeições práticas.",
-    "price": null
-  },
-  {
-    "id": "P09",
-    "name": "Assadeiras e refratários",
-    "category": "Mesa e cozinha",
-    "kind": "Físico",
-    "icon": "i-plate",
-    "description": "Para almoços em família.",
-    "price": null
-  },
-  {
-    "id": "P10",
-    "name": "Jogo de utensílios",
-    "category": "Mesa e cozinha",
-    "kind": "Físico",
-    "icon": "i-plate",
-    "description": "Para equipar a cozinha.",
-    "price": null
-  },
-  {
-    "id": "P11",
-    "name": "Jogo de cama",
-    "category": "Cama e banho",
-    "kind": "Físico",
-    "icon": "i-bed",
-    "description": "Conforto para o novo lar.",
-    "price": null
-  },
-  {
-    "id": "P12",
-    "name": "Edredom",
-    "category": "Cama e banho",
-    "kind": "Físico",
-    "icon": "i-bed",
-    "description": "Para noites aconchegantes.",
-    "price": null
-  },
-  {
-    "id": "P13",
-    "name": "Jogo de toalhas",
-    "category": "Cama e banho",
-    "kind": "Físico",
-    "icon": "i-bed",
-    "description": "Carinho nos pequenos detalhes.",
-    "price": null
-  },
-  {
-    "id": "P14",
-    "name": "Travesseiros",
-    "category": "Cama e banho",
-    "kind": "Físico",
-    "icon": "i-bed",
-    "description": "Para noites tranquilas.",
-    "price": null
-  },
-  {
-    "id": "P15",
-    "name": "Manta decorativa",
-    "category": "Casa e decoração",
-    "kind": "Físico",
-    "icon": "i-home",
-    "description": "Para deixar a casa acolhedora.",
-    "price": null
-  },
-  {
-    "id": "P16",
-    "name": "Luminária",
-    "category": "Casa e decoração",
-    "kind": "Físico",
-    "icon": "i-sun",
-    "description": "Para iluminar o novo lar.",
-    "price": null
-  },
-  {
-    "id": "P17",
-    "name": "Vaso decorativo",
-    "category": "Casa e decoração",
-    "kind": "Físico",
-    "icon": "i-home",
-    "description": "Um toque especial na decoração.",
-    "price": null
-  },
-  {
-    "id": "P18",
-    "name": "Kit de organização",
-    "category": "Casa e decoração",
-    "kind": "Físico",
-    "icon": "i-home",
-    "description": "Para organizar a casa a dois.",
-    "price": null
-  },
-  {
-    "id": "P19",
-    "name": "Aspirador de pó",
-    "category": "Casa e decoração",
-    "kind": "Físico",
-    "icon": "i-home",
-    "description": "Para facilitar a rotina.",
-    "price": null
-  },
-  {
-    "id": "P20",
-    "name": "Ferro de passar",
-    "category": "Casa e decoração",
-    "kind": "Físico",
-    "icon": "i-home",
-    "description": "Um cuidado para o dia a dia.",
-    "price": null
-  },
-  {
-    "id": "P21",
-    "name": "Cota de hospedagem",
-    "category": "Lua de mel",
+    "id": "S01",
+    "name": "Um mês de internet sem brigas",
+    "category": "Lar e dia a dia",
     "kind": "Simbólico",
-    "icon": "i-bed",
-    "description": "Uma contribuição para dias inesquecíveis.",
-    "price": null
+    "icon": "i-heart",
+    "description": "Para o Wi-Fi funcionar melhor do que as desculpas para não lavar a louça.",
+    "price": 120
   },
   {
-    "id": "P22",
-    "name": "Cota de transporte",
-    "category": "Lua de mel",
+    "id": "S02",
+    "name": "Bolo de cenoura para Emilly",
+    "category": "Sabores a dois",
     "kind": "Simbólico",
-    "icon": "i-plane",
-    "description": "Para os caminhos da nossa viagem.",
-    "price": null
+    "icon": "i-heart",
+    "description": "Uma contribuição para adoçar a semana da noiva.",
+    "price": 80
   },
   {
-    "id": "P23",
-    "name": "Jantar romântico",
-    "category": "Lua de mel",
+    "id": "S03",
+    "name": "Jantar de emergência do primeiro dia",
+    "category": "Sabores a dois",
     "kind": "Simbólico",
-    "icon": "i-plate",
-    "description": "Uma noite especial para celebrar.",
-    "price": null
+    "icon": "i-heart",
+    "description": "Caso a primeira receita do casal não saia como planejado.",
+    "price": 150
   },
   {
-    "id": "P24",
-    "name": "Passeio a dois",
-    "category": "Lua de mel",
+    "id": "S04",
+    "name": "Camisa do time do coração de Lucas",
+    "category": "Diversão e bom humor",
     "kind": "Simbólico",
-    "icon": "i-sun",
-    "description": "Uma lembrança para guardar.",
-    "price": null
+    "icon": "i-heart",
+    "description": "Uma cota para a alegria do noivo em dia de jogo.",
+    "price": 250
   },
   {
-    "id": "P25",
-    "name": "Café da manhã especial",
-    "category": "Lua de mel",
+    "id": "S05",
+    "name": "Crédito para ligar para a família",
+    "category": "Lar e dia a dia",
     "kind": "Simbólico",
-    "icon": "i-cup",
-    "description": "Um início de dia cheio de carinho.",
-    "price": null
+    "icon": "i-heart",
+    "description": "Para manter as notícias do casamento sempre em dia.",
+    "price": 60
   },
   {
-    "id": "P26",
-    "name": "Experiência de relaxamento",
+    "id": "S06",
+    "name": "Café da manhã de recém-casados",
+    "category": "Sabores a dois",
+    "kind": "Simbólico",
+    "icon": "i-heart",
+    "description": "Para começar o dia com café, carinho e mais cinco minutinhos na cama.",
+    "price": 100
+  },
+  {
+    "id": "S07",
+    "name": "Gasolina para visitar a sogra",
+    "category": "Lar e dia a dia",
+    "kind": "Simbólico",
+    "icon": "i-heart",
+    "description": "Porque a família ganhou dois novos endereços favoritos.",
+    "price": 180
+  },
+  {
+    "id": "S08",
+    "name": "O cunhado como piloto da lua de mel",
     "category": "Lua de mel",
     "kind": "Simbólico",
     "icon": "i-heart",
-    "description": "Um momento de descanso para o casal.",
-    "price": null
+    "description": "Uma ajuda para a viagem, mesmo que o GPS discorde do cunhado.",
+    "price": 250
   },
   {
-    "id": "P27",
-    "name": "Primeira compra do mês",
-    "category": "Experiências a dois",
-    "kind": "Simbólico",
-    "icon": "i-home",
-    "description": "Uma ajuda para abastecer o novo lar.",
-    "price": null
-  },
-  {
-    "id": "P28",
-    "name": "Noite de cinema",
-    "category": "Experiências a dois",
+    "id": "S09",
+    "name": "Massagem após ver a conta do casamento",
+    "category": "Diversão e bom humor",
     "kind": "Simbólico",
     "icon": "i-heart",
-    "description": "Um programa especial para os dois.",
-    "price": null
+    "description": "Para relaxar depois de abrir a planilha dos gastos.",
+    "price": 300
   },
   {
-    "id": "P29",
-    "name": "Almoço especial",
-    "category": "Experiências a dois",
+    "id": "S10",
+    "name": "Primeira feira do casal",
+    "category": "Lar e dia a dia",
     "kind": "Simbólico",
-    "icon": "i-plate",
-    "description": "Um momento para celebrar juntos.",
-    "price": null
+    "icon": "i-heart",
+    "description": "Para abastecer a despensa e evitar o clássico “não tem nada para comer”.",
+    "price": 280
   },
   {
-    "id": "P30",
-    "name": "Curso de culinária a dois",
-    "category": "Experiências a dois",
+    "id": "S11",
+    "name": "Um mês de almoço em casa",
+    "category": "Sabores a dois",
     "kind": "Simbólico",
-    "icon": "i-plate",
-    "description": "Para aprender novas receitas juntos.",
-    "price": null
+    "icon": "i-heart",
+    "description": "Uma ajuda para o tempero e as refeições do novo lar.",
+    "price": 450
+  },
+  {
+    "id": "S12",
+    "name": "Curso de culinária para Lucas",
+    "category": "Diversão e bom humor",
+    "kind": "Simbólico",
+    "icon": "i-heart",
+    "description": "Para o noivo ir além do ovo frito.",
+    "price": 200
+  },
+  {
+    "id": "S13",
+    "name": "Curso de culinária para Emilly",
+    "category": "Diversão e bom humor",
+    "kind": "Simbólico",
+    "icon": "i-heart",
+    "description": "Para testar receitas e dividir as aventuras na cozinha.",
+    "price": 200
+  },
+  {
+    "id": "S14",
+    "name": "Aula de forró para os noivos",
+    "category": "Diversão e bom humor",
+    "kind": "Simbólico",
+    "icon": "i-heart",
+    "description": "Para os dois acertarem o passo antes do próximo arrasta-pé.",
+    "price": 180
+  },
+  {
+    "id": "S15",
+    "name": "Dia de folga da faxina",
+    "category": "Lar e dia a dia",
+    "kind": "Simbólico",
+    "icon": "i-heart",
+    "description": "Uma contribuição para deixar a casa em ordem sem perder o bom humor.",
+    "price": 150
+  },
+  {
+    "id": "S16",
+    "name": "Vale videogame sem reclamações",
+    "category": "Diversão e bom humor",
+    "kind": "Simbólico",
+    "icon": "i-heart",
+    "description": "Uma cota para uma noite de diversão do casal.",
+    "price": 220
+  },
+  {
+    "id": "S17",
+    "name": "Noite de cinema com pipoca",
+    "category": "Carinho e experiências",
+    "kind": "Simbólico",
+    "icon": "i-heart",
+    "description": "Para escolher o filme sem precisar de uma reunião familiar.",
+    "price": 90
+  },
+  {
+    "id": "S18",
+    "name": "Academia pós-lua de mel",
+    "category": "Diversão e bom humor",
+    "kind": "Simbólico",
+    "icon": "i-heart",
+    "description": "Para compensar todos os cafés da manhã e sobremesas da viagem.",
+    "price": 250
+  },
+  {
+    "id": "S19",
+    "name": "Jantar romântico a dois",
+    "category": "Carinho e experiências",
+    "kind": "Simbólico",
+    "icon": "i-heart",
+    "description": "Uma noite para celebrar o amor fora da rotina.",
+    "price": 250
+  },
+  {
+    "id": "S20",
+    "name": "Sorvete para fazer as pazes",
+    "category": "Diversão e bom humor",
+    "kind": "Simbólico",
+    "icon": "i-heart",
+    "description": "Para resolver pequenas divergências com duas bolas de sorvete.",
+    "price": 50
+  },
+  {
+    "id": "S21",
+    "name": "Fundo de emergência dos recém-casados",
+    "category": "Lar e dia a dia",
+    "kind": "Simbólico",
+    "icon": "i-heart",
+    "description": "Para os imprevistos que não aparecem no planejamento.",
+    "price": 350
+  },
+  {
+    "id": "S22",
+    "name": "Uma diária especial na lua de mel",
+    "category": "Lua de mel",
+    "kind": "Simbólico",
+    "icon": "i-heart",
+    "description": "Uma ajuda para descansar e criar lembranças inesquecíveis.",
+    "price": 500
+  },
+  {
+    "id": "S23",
+    "name": "Uma parte das passagens da viagem",
+    "category": "Lua de mel",
+    "kind": "Simbólico",
+    "icon": "i-heart",
+    "description": "Para levar o casal mais perto do próximo destino.",
+    "price": 600
+  },
+  {
+    "id": "S24",
+    "name": "Passeio surpresa na lua de mel",
+    "category": "Lua de mel",
+    "kind": "Simbólico",
+    "icon": "i-heart",
+    "description": "Para descobrir lugares e viver novas histórias juntos.",
+    "price": 300
+  },
+  {
+    "id": "S25",
+    "name": "Pizza para o dia da preguiça",
+    "category": "Sabores a dois",
+    "kind": "Simbólico",
+    "icon": "i-heart",
+    "description": "Para quando ninguém estiver disposto a encarar a cozinha.",
+    "price": 100
+  },
+  {
+    "id": "S26",
+    "name": "Café para sobreviver à vida adulta",
+    "category": "Lar e dia a dia",
+    "kind": "Simbólico",
+    "icon": "i-heart",
+    "description": "Porque amor é essencial, mas café também ajuda.",
+    "price": 70
+  },
+  {
+    "id": "S27",
+    "name": "Um brinde à vida de casados",
+    "category": "Carinho e experiências",
+    "kind": "Simbólico",
+    "icon": "i-heart",
+    "description": "Para comemorar as pequenas e grandes conquistas.",
+    "price": 120
+  },
+  {
+    "id": "S28",
+    "name": "Cota para um domingo sem pressa",
+    "category": "Carinho e experiências",
+    "kind": "Simbólico",
+    "icon": "i-heart",
+    "description": "Para aproveitar um dia tranquilo e fazer planos juntos.",
+    "price": 150
+  },
+  {
+    "id": "S29",
+    "name": "Ajuda especial para a nova vida",
+    "category": "Lar e dia a dia",
+    "kind": "Simbólico",
+    "icon": "i-heart",
+    "description": "Uma contribuição generosa para os planos do casal.",
+    "price": 1000
+  },
+  {
+    "id": "S30",
+    "name": "Deus te iluminou: uma ajuda na lua de mel",
+    "category": "Lua de mel",
+    "kind": "Simbólico",
+    "icon": "i-heart",
+    "description": "Uma contribuição especial para tornar esse sonho ainda mais memorável.",
+    "price": 2500
   }
 ];
 
@@ -296,6 +296,7 @@ function configurarCasamento() {
   let secret=props.getProperty('SYNC_SECRET');if(!secret){secret=Utilities.getUuid()+Utilities.getUuid();props.setProperty('SYNC_SECRET',secret);}
   console.log('PLANILHA: '+ss.getUrl());console.log('SYNC_SECRET (privado; não cole no site): '+secret);
 }
+function moneyBR_(v){const cents=Math.round(v*100);return 'R$ '+(Math.floor(cents/100)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+String(cents%100).padStart(2,'0');}
 function json_(ok,data,error){return ContentService.createTextOutput(JSON.stringify({ok,data,error})).setMimeType(ContentService.MimeType.JSON);}
 function text_(v,max){return typeof v==='string'?v.normalize('NFC').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g,'').trim().slice(0,max):'';}
 function key_(v){return text_(v,100).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();}
@@ -328,9 +329,9 @@ function doPost(e){
       } else if(b.action==='intencao'){
         const c=contact_(v,true),requestId=text_(v.requestId,100);require_(/^[\w-]{8,100}$/.test(requestId),'Solicitação inválida.');
         require_(Array.isArray(v.items)&&v.items.length>0&&v.items.length<=30,'Selecione presentes.');
-        const ids=new Set();const items=v.items.map(g=>{const item=CATALOGO.find(x=>x.id===g.id);require_(item&&!ids.has(g.id)&&Number.isInteger(g.quantity)&&g.quantity>=1&&g.quantity<=10,'Confira os presentes selecionados.');ids.add(g.id);return {name:item.name,quantity:g.quantity};});
+        const ids=new Set();const items=v.items.map(g=>{const item=CATALOGO.find(x=>x.id===g.id);require_(item&&!ids.has(g.id)&&Number.isInteger(g.quantity)&&g.quantity>=1&&g.quantity<=10,'Confira os presentes selecionados.');ids.add(g.id);return {name:item.name,quantity:g.quantity,price:item.price};});
         const sh=ss.getSheetByName('Intenções'),prev=records_(sh).find(r=>r[9]===requestId);if(prev)return json_(true,{id:prev[0]});
-        sh.appendRow([id,stamp,cell_(c.name),cell_(c.phone),cell_(c.email),cell_(items.map(g=>`${g.quantity} × ${g.name}`).join('; ')),items.reduce((n,g)=>n+g.quantity,0),cell_(c.message),'Aguardando contato',cell_(requestId)]);
+        sh.appendRow([id,stamp,cell_(c.name),cell_(c.phone),cell_(c.email),cell_(items.map(g=>`${g.quantity} × ${g.name} (${moneyBR_(g.price)} por cota; subtotal ${moneyBR_(g.price*g.quantity)})`).join('; ')+' | Total da intenção: '+moneyBR_(items.reduce((n,g)=>n+Math.round(g.price*100)*g.quantity,0)/100)),items.reduce((n,g)=>n+g.quantity,0),cell_(c.message),'Aguardando contato',cell_(requestId)]);
       }else{
         const c=contact_(v,false);require_(c.message.length>=3,'Escreva sua mensagem.');
         ss.getSheetByName('Mensagens').appendRow([id,stamp,cell_(c.name),cell_(c.email),cell_(c.message),'Pendente']);
