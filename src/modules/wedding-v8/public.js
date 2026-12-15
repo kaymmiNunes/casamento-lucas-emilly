@@ -20,20 +20,20 @@ function attendance(root,api,wedding,forms){
   if(closed()){root.replaceChildren(note('Confirmações encerradas. Entre em contato com os noivos.'));return;}
   const mode=h('select',{class:'input',name:'type'},h('option',{value:'individual'},'Individual'),h('option',{value:'family'},'Em família'));
   const answer=h('select',{class:'input',name:'attendance',required:true},h('option',{value:''},'Selecione sua resposta'),h('option',{value:'yes'},'Sim, estarei presente'),h('option',{value:'no'},'Não poderei comparecer'));
-  const counts={adult:0,child:0}, members={adult:[],child:[]};
+  let adultCount=0; const adultMembers=[];
   const family=h('fieldset',{class:'v8-family'},h('legend',null,'Acompanhantes convidados'));
   const total=h('p',{class:'v8-total','aria-live':'polite'});
   function redraw(){
     family.hidden=mode.value!=='family'||answer.value!=='yes';
     if(family.hidden){family.querySelectorAll('input').forEach(x=>x.disabled=true);return;}
-    const groups=['adult','child'].map(kind=>{const title=kind==='adult'?'Adultos':'Crianças';const change=delta=>{counts[kind]=Math.max(0,counts[kind]+delta);members[kind].length=counts[kind];redraw();};
-      return h('div',{class:'v8-family-group'},h('div',{class:'v8-qty'},h('strong',null,title),button('−',()=>change(-1),'btn btn--ghost btn--sm'),h('span',null,counts[kind]),button('+',()=>{if(counts.adult+counts.child<wedding.rsvp.maxFamilyMembers)change(1);},'btn btn--ghost btn--sm')),
-        Array.from({length:counts[kind]},(_,i)=>{const el=input(`${kind}${i}`,'text',true,members[kind][i]||'');el.addEventListener('input',()=>members[kind][i]=el.value);return field(`${kind==='adult'?'Adulto':'Criança'} ${i+1} — nome completo`,el);}));});
-    total.textContent=`Total: ${1+counts.adult+counts.child} pessoa(s), incluindo você.`;family.replaceChildren(h('legend',null,'Acompanhantes convidados'),h('p',{class:'muted small'},'Inclua apenas pessoas que receberam convite.'),...groups,total);
+    const change=delta=>{adultCount=Math.max(0,Math.min(wedding.rsvp.maxFamilyMembers,adultCount+delta));adultMembers.length=adultCount;redraw();};
+    const group=h('div',{class:'v8-family-group'},h('div',{class:'v8-qty'},h('strong',null,'Adultos acompanhantes'),button('−',()=>change(-1),'btn btn--ghost btn--sm'),h('span',null,adultCount),button('+',()=>change(1),'btn btn--ghost btn--sm')),
+      Array.from({length:adultCount},(_,i)=>{const el=input(`adult${i}`,'text',true,adultMembers[i]||'');el.addEventListener('input',()=>adultMembers[i]=el.value);return field(`Adulto ${i+1} — nome completo`,el);}));
+    total.textContent=`Total: ${1+adultCount} pessoa(s), incluindo você.`;family.replaceChildren(h('legend',null,'Acompanhantes convidados'),h('p',{class:'muted small'},'Inclua apenas pessoas que receberam convite.'),group,total);
   }
   mode.addEventListener('change',redraw);answer.addEventListener('change',redraw);
   const status=h('p',{class:'field-error',role:'alert'}), form=h('form',{class:'v8-form'},field('Tipo de confirmação',mode),field('Você irá ao casamento? *',answer),family,...contact(),status,h('button',{class:'btn btn--block',type:'submit',disabled:!api.enabled},'Enviar confirmação'));
-  redraw();handle(form,status,async()=>{if(closed())throw new Error('O prazo de confirmação terminou.');const v=values(form);const data=normalizeAttendance({...v,consent:!!v.consent,adults:Array.from({length:counts.adult},(_,i)=>members.adult[i]||''),children:Array.from({length:counts.child},(_,i)=>members.child[i]||'')},wedding.rsvp.maxFamilyMembers);await api.rsvp(data);root.replaceChildren(h('div',{class:'success-card'},icon('i-heart'),h('h3',null,api.local?'Resposta salva':data.attendance==='yes'?'Presença confirmada!':'Resposta registrada'),h('p',null,`${data.name} · ${data.partySize} pessoa(s)`),localReceipt(api),button('Voltar ao formulário',()=>attendance(root,api,wedding,forms),'btn btn--ghost')));});
+  redraw();handle(form,status,async()=>{if(closed())throw new Error('O prazo de confirmação terminou.');const v=values(form);const data=normalizeAttendance({...v,consent:!!v.consent,adults:Array.from({length:adultCount},(_,i)=>adultMembers[i]||''),children:[]},wedding.rsvp.maxFamilyMembers);await api.rsvp(data);root.replaceChildren(h('div',{class:'success-card'},icon('i-heart'),h('h3',null,api.local?'Resposta salva':data.attendance==='yes'?'Presença confirmada!':'Resposta registrada'),h('p',null,`${data.name} · ${data.partySize} pessoa(s)`),localReceipt(api),button('Voltar ao formulário',()=>attendance(root,api,wedding,forms),'btn btn--ghost')));});
   root.replaceChildren(...[!api.enabled?note('O envio está indisponível no momento. Tente novamente mais tarde.'):null,form,null].filter(Boolean));
 }
 function giftArt(g){const art=h('div',{class:'gift__art'},icon(g.icon||'i-gift'));const src=g.image_path||giftPhotoUrl(g.id);if(src){const im=h('img',{class:'gift__photo'+(isClientPhoto(g.id)?' gift__photo--client':''),src,alt:`Imagem ilustrativa — ${g.name}`,loading:'lazy',decoding:'async',width:960,height:540,referrerpolicy:'no-referrer'});im.addEventListener('load',()=>art.classList.add('has-photo'));im.addEventListener('error',()=>im.remove());art.append(im);}return art;}
