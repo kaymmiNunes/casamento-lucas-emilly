@@ -19,3 +19,11 @@ test("Marca do menu contém somente monograma, com nome acessível",()=>{
   assert.doesNotMatch(nav,/nav__brand-text/);
   assert.match(nav,/data-nav-toggle/); assert.match(nav,/href="#confirmacao"/);
 });
+
+test("Capa sem atalho para confirmar; navegação e formulário permanecem",()=>{
+  const html=read('index.html');
+  const hero=html.match(/<header class="hero[\s\S]*?<\/header>/)[0];
+  assert.doesNotMatch(hero,/href="#confirmacao"|Confirmar presença/);
+  assert.match(hero,/href="#cerimonia"/); assert.match(hero,/class="scroll-cue"/);
+  assert.match(html,/class="btn nav__cta" href="#confirmacao"/);assert.match(html,/id="confirmacao"/);
+});
