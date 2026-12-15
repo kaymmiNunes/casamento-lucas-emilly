@@ -12,3 +12,10 @@ test("Confirmação pública sem contador infantil; contrato anterior preservado
   const r=normalizeAttendance({name:'Pessoa Teste',phone:'83999999999',email:'',consent:true,attendance:'yes',type:'family',adults:['Outro Adulto'],children:[]});
   assert.equal(r.partySize,2);assert.equal(r.childCount,0);assert.deepEqual(r.childMembers,[]);
 });
+
+test("Marca do menu contém somente monograma, com nome acessível",()=>{
+  const nav=read('index.html').match(/<nav class="nav"[\s\S]*?<\/nav>/)[0];
+  assert.match(nav,/<a class="nav__brand" href="#inicio" aria-label="Emilly e Lucas — início do convite"><span class="monogram" data-monogram aria-hidden="true"><\/span><\/a>/);
+  assert.doesNotMatch(nav,/nav__brand-text/);
+  assert.match(nav,/data-nav-toggle/); assert.match(nav,/href="#confirmacao"/);
+});

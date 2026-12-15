@@ -123,9 +123,8 @@ body.is-gated { overflow: hidden; }
   display: flex; align-items: center; gap: var(--sp-4);
   width: min(100% - 2 * var(--gutter), 76rem); margin-inline: auto; min-height: 3.6rem;
 }
-.nav__brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--c-fuchsia-deep); }
+.nav__brand { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--c-fuchsia-deep); }
 .nav__brand .monogram { --mono-size: 2.1rem; }
-.nav__brand-text { font-family: var(--font-display); font-style: italic; font-size: 1.35rem; white-space: nowrap; }
 .nav__links { display: none; }
 .nav .nav__cta { display: none; }
 .nav__toggle {
@@ -157,7 +156,7 @@ body.is-gated { overflow: hidden; }
 }
 .nav__sheet a[aria-current] { background: var(--c-blush); font-weight: 600; }
 .nav__sheet .btn { grid-column: 1 / -1; width: 100%; margin: 0; color: white; background: var(--c-fuchsia-deep); font-family: var(--font-body); font-size: .75rem; }
-@media (max-width: 22.5em) { .nav__inner { gap: .4rem; } .nav__brand-text { font-size: 1.15rem; } .nav__toggle { letter-spacing: .08em; } }
+@media (max-width: 22.5em) { .nav__inner { gap: .4rem; } .nav__toggle { letter-spacing: .08em; } }
 @media (orientation: landscape) and (max-height: 32em) { .nav__sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 64em) { .nav__sheet { display: none; } }
 
