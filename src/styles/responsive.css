@@ -65,14 +65,12 @@
   .envelope-stage { --env-w: min(54vw, 340px, calc((100svh - 9rem) * 1.45)); margin-top: var(--sp-3); }
   .gate__hint { margin-top: var(--sp-3); }
   .gate__floral { width: clamp(150px, 26vw, 260px); }
-  .hero { padding-block: 3.5rem 3.5rem; }
-  .scroll-cue { display: none; }
+  .hero { padding-block: calc(var(--safe-top) + .75rem) calc(var(--safe-bottom) + .75rem); }
 }
 
 /* Telas muito estreitas (≤ 360px) */
 @media (max-width: 22.5em) {
   .countdown__label { letter-spacing: .12em; font-size: .5625rem; }
-  .hero__actions .btn { width: 100%; }
   .gate__title { font-size: 2.15rem; }
 }
 

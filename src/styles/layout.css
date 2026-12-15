@@ -67,8 +67,8 @@ body.is-gated { overflow: hidden; }
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
   min-height: 100svh;
-  display: grid; place-items: center;
-  padding: calc(var(--safe-top) + 4.5rem) var(--gutter) 5.5rem;
+  display: grid; justify-items: center; align-content: center; gap: clamp(.65rem, 2vh, 1.4rem);
+  padding: calc(var(--safe-top) + 2rem) var(--gutter) calc(var(--safe-bottom) + 1.5rem);
   background:
     var(--paper-grain),
     radial-gradient(120% 80% at 50% 38%, #fff8fa 0%, #f5e3eb 55%, #e8cbd8 100%);
@@ -97,16 +97,20 @@ body.is-gated { overflow: hidden; }
 .hero__amp { font-family: var(--font-script); font-size: .62em; line-height: 1; color: var(--c-gold-ink); letter-spacing: 0; margin-block: .05em; }
 .hero__date { font-family: var(--font-display); font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem); letter-spacing: .06em; color: var(--c-ink); }
 .hero__meta { margin-top: var(--sp-2); color: var(--c-muted); font-size: var(--fs-sm); letter-spacing: .08em; }
-.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-3); margin-top: var(--sp-6); }
-
 .scroll-cue {
-  position: absolute; z-index: 5; left: 50%; bottom: calc(var(--safe-bottom) + 1.4rem); translate: -50% 0;
-  width: 26px; height: 42px; border: 1px solid rgb(117 96 62 / .55); border-radius: 14px;
+  position: relative; z-index: 5; display: inline-flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: .25rem; min-height: 48px;
+  padding: .35rem .8rem; color: var(--c-fuchsia-deep); text-decoration: none;
+  font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  touch-action: manipulation;
 }
-.scroll-cue::after {
-  content: ''; position: absolute; left: 50%; top: 8px; width: 3px; height: 8px; margin-left: -1.5px;
-  border-radius: 3px; background: var(--c-gold);
+.scroll-cue__mobile { display: none; }
+.scroll-cue__arrows { flex: none; }
+@media (pointer: coarse), (hover: none) {
+  .scroll-cue__desktop { display: none; }
+  .scroll-cue__mobile { display: inline; }
 }
+@media (hover: hover) { .scroll-cue:hover { color: var(--c-fuchsia-night); } }
 
 /* --- Navegação ------------------------------------------------------------ */
 .nav {

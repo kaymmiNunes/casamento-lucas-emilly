@@ -56,8 +56,9 @@
 .motion .hero.is-entering .scroll-cue { animation: fade-in 1.2s ease 1.4s both; }
 @keyframes rule-draw { from { opacity: 0; scale: 0 1; } to { opacity: 1; scale: 1 1; } }
 
-.motion .scroll-cue::after { animation: scroll-dot 2.2s var(--ease-in-out) infinite; }
-@keyframes scroll-dot { 0% { translate: 0 0; opacity: 0; } 20% { opacity: 1; } 70% { translate: 0 14px; opacity: 0; } 100% { opacity: 0; } }
+/* Apenas o pequeno SVG se move; não há JavaScript nem filtros por quadro. */
+.motion .hero:not(.is-card-waiting) .scroll-cue__arrows { animation: scroll-nudge 1.6s var(--ease-in-out) 3; }
+@keyframes scroll-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
 
 /* --- Balanço orgânico das folhagens (pausado fora da tela) ------------- */
 .motion .floral { transform-origin: 0 0; animation: sway var(--sway, 9s) var(--ease-sine) infinite alternate; animation-play-state: paused; }

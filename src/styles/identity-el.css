@@ -25,7 +25,7 @@
 .paper::after{border-color:#972e5938;}
 .btn:not(.btn--ghost):not(.btn--light){box-shadow:0 4px 14px #86264e20;}
 [data-seal-monogram]{display:none;}
-@media(max-width:480px){.hero__card{padding-inline:1.3rem;}.hero__actions{margin-top:1.25rem;}.hero__floral{opacity:.65;}}
+@media(max-width:480px){.hero__card{padding-inline:1.3rem;}.hero__floral{opacity:.65;}}
 
 .admin-body { background: var(--paper-grain), #faf2f3; }
 .login__card { border-color:#972e5938; }

@@ -24,6 +24,17 @@ test("Capa sem atalho para confirmar; navegação e formulário permanecem",()=>
   const html=read('index.html');
   const hero=html.match(/<header class="hero[\s\S]*?<\/header>/)[0];
   assert.doesNotMatch(hero,/href="#confirmacao"|Confirmar presença/);
-  assert.match(hero,/href="#cerimonia"/); assert.match(hero,/class="scroll-cue"/);
+  assert.doesNotMatch(hero,/href="#cerimonia"|Ver detalhes/); assert.match(hero,/class="scroll-cue" href="#versiculo"/);
   assert.match(html,/class="btn nav__cta" href="#confirmacao"/);assert.match(html,/id="confirmacao"/);
+});
+
+test("Indicador de rolagem responsivo sem botão de detalhes",()=>{
+  const html=read('index.html');
+  assert.match(html,/scroll-cue__desktop">Role para continuar/);
+  assert.match(html,/scroll-cue__mobile">Deslize para cima/);
+  assert.match(html,/class="scroll-cue__arrows"/);
+  assert.match(html,/id="versiculo"/);
+  assert.match(read('src/styles/layout.css'),/\(pointer: coarse\), \(hover: none\)/);
+  assert.doesNotMatch(read('src/styles/responsive.css'),/\.scroll-cue\s*\{\s*display:\s*none/);
+  assert.match(read('src/styles/animations.css'),/scroll-nudge 1\.6s var\(--ease-in-out\) 3/);
 });
