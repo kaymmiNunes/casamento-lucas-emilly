@@ -12,12 +12,12 @@ test('Google Sheets: aceita apenas URL da planilha privada',()=>{
   assert.ok(sheetUrl('https://docs.google.com/spreadsheets/d/abc123/edit#gid=0'));
   assert.equal(sheetUrl('https://example.com/spreadsheets/d/x/edit'),'');
 });
-test('catálogo contém 30 contribuições simbólicas com valores positivos',()=>{
+test('catálogo contém 30 contribuições simbólicas com valores a partir de R$ 200 e centavos não nulos',()=>{
   assert.equal(config.catalog.length,30);
   assert.equal(new Set(config.catalog.map(g=>g.id)).size,30);
   assert.ok(config.catalog.every(g=>/^S\d{2}$/.test(g.id)));
   assert.ok(config.catalog.every(g=>g.kind==='Simbólico'));
-  assert.ok(config.catalog.every(g=>Number.isFinite(g.price)&&g.price>0));
+  assert.ok(config.catalog.every(g=>Number.isFinite(g.price)&&g.price>=200&&!Number.isInteger(g.price)&&Math.abs(g.price*100-Math.round(g.price*100))<1e-7));
 });
 test('catálogo do gerador e do portal são iguais',()=>{
   const script=readFileSync(new URL('../../google-apps-script/Code.gs',import.meta.url),'utf8');

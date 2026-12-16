@@ -6,7 +6,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Para o Wi-Fi funcionar melhor do que as desculpas para não lavar a louça.",
-    "price": 120
+    "price": 218.67
   },
   {
     "id": "S02",
@@ -15,7 +15,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Uma contribuição para adoçar a semana da noiva.",
-    "price": 80
+    "price": 207.39
   },
   {
     "id": "S03",
@@ -24,7 +24,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Caso a primeira receita do casal não saia como planejado.",
-    "price": 150
+    "price": 229.48
   },
   {
     "id": "S04",
@@ -33,7 +33,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Uma cota para a alegria do noivo em dia de jogo.",
-    "price": 250
+    "price": 250.59
   },
   {
     "id": "S05",
@@ -42,7 +42,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Para manter as notícias do casamento sempre em dia.",
-    "price": 60
+    "price": 203.28
   },
   {
     "id": "S06",
@@ -51,7 +51,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Para começar o dia com café, carinho e mais cinco minutinhos na cama.",
-    "price": 100
+    "price": 212.76
   },
   {
     "id": "S07",
@@ -60,7 +60,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Porque a família ganhou dois novos endereços favoritos.",
-    "price": 180
+    "price": 239.44
   },
   {
     "id": "S08",
@@ -69,7 +69,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Uma ajuda para a viagem, mesmo que o GPS discorde do cunhado.",
-    "price": 250
+    "price": 250.83
   },
   {
     "id": "S09",
@@ -78,7 +78,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Para relaxar depois de abrir a planilha dos gastos.",
-    "price": 300
+    "price": 300.16
   },
   {
     "id": "S10",
@@ -87,7 +87,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Para abastecer a despensa e evitar o clássico “não tem nada para comer”.",
-    "price": 280
+    "price": 280.74
   },
   {
     "id": "S11",
@@ -96,7 +96,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Uma ajuda para o tempero e as refeições do novo lar.",
-    "price": 450
+    "price": 450.71
   },
   {
     "id": "S12",
@@ -105,7 +105,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Para o noivo ir além do ovo frito.",
-    "price": 200
+    "price": 200.93
   },
   {
     "id": "S13",
@@ -114,7 +114,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Para testar receitas e dividir as aventuras na cozinha.",
-    "price": 200
+    "price": 200.74
   },
   {
     "id": "S14",
@@ -123,7 +123,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Para os dois acertarem o passo antes do próximo arrasta-pé.",
-    "price": 180
+    "price": 239.87
   },
   {
     "id": "S15",
@@ -132,7 +132,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Uma contribuição para deixar a casa em ordem sem perder o bom humor.",
-    "price": 150
+    "price": 230.54
   },
   {
     "id": "S16",
@@ -141,7 +141,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Uma cota para uma noite de diversão do casal.",
-    "price": 220
+    "price": 220.49
   },
   {
     "id": "S17",
@@ -150,7 +150,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Para escolher o filme sem precisar de uma reunião familiar.",
-    "price": 90
+    "price": 210.38
   },
   {
     "id": "S18",
@@ -159,7 +159,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Para compensar todos os cafés da manhã e sobremesas da viagem.",
-    "price": 250
+    "price": 250.11
   },
   {
     "id": "S19",
@@ -168,7 +168,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Uma noite para celebrar o amor fora da rotina.",
-    "price": 250
+    "price": 250.73
   },
   {
     "id": "S20",
@@ -177,7 +177,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Para resolver pequenas divergências com duas bolas de sorvete.",
-    "price": 50
+    "price": 201.57
   },
   {
     "id": "S21",
@@ -186,7 +186,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Para os imprevistos que não aparecem no planejamento.",
-    "price": 350
+    "price": 350.07
   },
   {
     "id": "S22",
@@ -195,7 +195,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Uma ajuda para descansar e criar lembranças inesquecíveis.",
-    "price": 500
+    "price": 500.89
   },
   {
     "id": "S23",
@@ -204,7 +204,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Para levar o casal mais perto do próximo destino.",
-    "price": 600
+    "price": 600.42
   },
   {
     "id": "S24",
@@ -213,7 +213,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Para descobrir lugares e viver novas histórias juntos.",
-    "price": 300
+    "price": 300.62
   },
   {
     "id": "S25",
@@ -222,7 +222,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Para quando ninguém estiver disposto a encarar a cozinha.",
-    "price": 100
+    "price": 213.54
   },
   {
     "id": "S26",
@@ -231,7 +231,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Porque amor é essencial, mas café também ajuda.",
-    "price": 70
+    "price": 205.86
   },
   {
     "id": "S27",
@@ -240,7 +240,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Para comemorar as pequenas e grandes conquistas.",
-    "price": 120
+    "price": 219.4
   },
   {
     "id": "S28",
@@ -249,7 +249,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Para aproveitar um dia tranquilo e fazer planos juntos.",
-    "price": 150
+    "price": 231.29
   },
   {
     "id": "S29",
@@ -258,7 +258,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Uma contribuição generosa para os planos do casal.",
-    "price": 1000
+    "price": 1000.87
   },
   {
     "id": "S30",
@@ -267,7 +267,7 @@ const CATALOGO = [
     "kind": "Simbólico",
     "icon": "i-heart",
     "description": "Uma contribuição especial para tornar esse sonho ainda mais memorável.",
-    "price": 2500
+    "price": 2500.68
   }
 ];
 
